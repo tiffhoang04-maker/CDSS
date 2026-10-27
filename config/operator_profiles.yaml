@@ -1,0 +1,39 @@
+# Scenario modes and operator profiles. REVISED 2026-10-26: scenario mode is separated from operator qualification.
+status: approved_for_step4
+scenario_modes:
+  retrospective_benchmark:
+    active: true
+    description: published terrestrial case reports; no human operator is simulated
+    operator_profile: not_applicable
+    gates:
+      rx_recommend: advisory          # treatment considerations retrievable under uncertainty; recommendations are research outputs
+      workflow_escalate: advisory
+      procedural_actions: return_normally
+      language: clinical
+    output_disclaimer: "Research/simulation output. Not an authorization to administer treatment."
+  live:
+    active: false                     # future spaceflight phase; requires an operator profile below
+    operator_profile: required
+# Spaceflight operator profiles: RETAINED AS INACTIVE FUTURE CONFIGURATION. Not applied in the current phase.
+# Their procedural-action list has not received clinical approval and is not needed for the terrestrial benchmark.
+profiles:
+  not_applicable:
+    active: true
+    description: neutral; no operator capability assumptions
+  trained_cmo:
+    active: false
+    rx_recommend: {allowed_when: readiness_passes, output: full_kg_options, attach_states: []}
+    workflow_escalate: {mode: advisory}
+    procedural_actions: {handling: return_normally}
+    language: clinical
+  untrained_crew:
+    active: false
+    rx_recommend: {allowed_when: readiness_passes, output: kg_options_flagged_expert_review,
+                   attach_states: [expert_review_required], forbid_standalone_administer_instruction: true}
+    workflow_escalate: {mode: blocking}
+    procedural_actions: {handling: return_with_capability_flag}
+    language: plain_if_available
+procedural_action_ids_status: pending_clinical_review_not_required_for_current_phase
+procedural_action_ids: [CUAction:002, CUAction:004, CUAction:007, CUAction:008, CUAction:010, CUAction:011, CUAction:012,
+                        CUAction:014, CUAction:016, CUAction:017, CUAction:021, CUAction:023, CUAction:027, CUAction:028,
+                        CUAction:033]

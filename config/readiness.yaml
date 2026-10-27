@@ -1,0 +1,29 @@
+# Advisory diagnostic readiness. APPROVED 2026-10-26 as ADVISORY: readiness reports limitations; it does not
+# universally block treatment planning. Implementation of the readiness/coverage tools is Step 5.
+status: approved_for_step4_advisory
+mode: advisory
+principles:
+  - results are facts (result events); interpretations are model-derived (evidence_recorded events)
+  - DIAGNOSES_AdD / ASSESSES_AaD identify relevant assessments; completion never confirms or excludes
+  - ancestor-level results may support or weaken a child etiology; never confirm or exclude it automatically
+  - a missing KG relationship is not evidence against a disease (no_kg_evidence_for != kg_evidence_against)
+  - treatment considerations are retrievable under uncertainty; provisional planning is permitted with documented limitations
+  - administration is recorded only on an explicit authorized report; outcomes are never inferred from the selection
+high_concern_candidates:
+  status: pending_clinical_review
+  entries: []                       # EMPTY MEANS NOT CONFIGURED, NOT "none are high-concern"
+  treat_empty_as: not_configured
+criteria:                           # each reports a limitation; none blocks planning in advisory mode
+  - {id: every_candidate_has_evidence, enabled: true, effect: report_limitation,
+     description: candidates without any evidence_recorded event are listed as uninterpreted}
+  - {id: high_concern_untested, enabled: false, effect: report_limitation,
+     description: disabled until high_concern_candidates is configured; reported as criteria_not_configured}
+  - {id: single_confirmed_or_all_excluded, enabled: true, effect: report_limitation,
+     description: reports whether the model has recorded CONFIRMS with a qualifying direct-path result basis, or WEAKENS/EXCLUDES for the rest}
+  - {id: discriminators_exhausted, enabled: true, effect: report_limitation,
+     description: lists remaining KG discriminating actions not yet completed/declined/unavailable}
+  - {id: no_unresolved_conflict, enabled: true, effect: report_limitation,
+     description: lists candidates with both supporting and weakening evidence}
+unconfigured_criteria_policy: report_explicitly   # never silently grant clearance; never block retrieval or planning
+outputs: [sufficient_to_act, limitations, failed_criteria, criteria_not_configured, cannot_exclude, required_actions, uncertainty_state]
+never_outputs: [probability, confidence_score]

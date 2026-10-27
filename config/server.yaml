@@ -1,0 +1,36 @@
+# Server-level settings (non-secret). Secrets come from the environment / .env only.
+status: approved_2026-10-26
+kg:
+  database: integrated2
+  version_label: integrated2-2026-10-26   # human label; count fingerprint and snapshot checksum are computed
+  query_timeout_s: 10
+  max_rows: 500
+  # APPROVED: these edge types identify potentially relevant diagnostic assessments.
+  # Neither establishes confirmation or exclusion; results must be interpreted explicitly by the LLM.
+  diagnostic_edge_types: [DIAGNOSES_AdD, ASSESSES_AaD]
+  diagnostic_edge_types_status: approved
+  isa_max_depth: 4
+  retrieval_paths:            # APPROVED: preserved and labelled separately in every response
+    direct:        "edge on the requested disease/condition/phenotype node itself"
+    isa_ancestor:  "edge on an ISA_DiD ancestor (e.g. Infectious keratitis, Bacterial keratitis, keratitis)"
+    condition:     "edge on a Condition reached via CAN_MANIFEST_AS_DmC (incl. the corneal-ulcer Condition ExMCcondition:139)"
+    phenotype:     "edge on a phenotype/symptom the disease HAS_PHENOTYPE / PRESENTS_DpS"
+    category_member: "child action reached via CONTAINS_AcA from a retrieved category action (only when expand_categories=true)"
+  expand_categories_default: false
+store:
+  backend: sqlite
+  path: var/cdss_store.sqlite3
+dynamic_cypher:
+  # APPROVED capability; DISABLED until the dedicated read-only account and all application controls are verified.
+  enabled: false
+  requires_readonly_account: true
+  max_rows: 200
+  timeout_s: 5
+  max_query_chars: 4000
+  allowed_procedures: [db.labels, db.relationshipTypes, db.propertyKeys, db.schema.nodeTypeProperties,
+                       db.schema.relTypeProperties, db.schema.visualization]
+schema_discovery:
+  enabled: true               # kg_schema tool: verified labels, relationship patterns, clinical-tier property keys, examples
+scenario:
+  default_mode: retrospective_benchmark
+  default_operator_profile: not_applicable

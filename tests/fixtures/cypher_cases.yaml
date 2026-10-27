@@ -1,0 +1,26 @@
+allowed:
+  - "MATCH (d:Disease) WHERE d.etiology_class IS NOT NULL RETURN d.name, d.identifier LIMIT 20"
+  - "MATCH (a:Action)-[r:REQUIRES_ONE_OF]->(m) RETURN a.name, r.option_group, m.name"
+  - "MATCH (d:Disease {identifier:'CUdisease:005'})-[:ISA_DiD]->(p) RETURN p.name"
+  - "CALL db.labels() YIELD label RETURN label"
+  - "MATCH (n) WHERE n.name = 'create something' RETURN n.identifier"   # keyword inside a string literal is fine
+  - "MATCH (a:Action) CALL (a) { MATCH (a)-[:REQUIRES_RESOURCE]->(m) RETURN count(m) AS c } RETURN a.name, c LIMIT 5"
+denied:
+  - {q: "CREATE (n:Disease {name:'x'}) RETURN n", why: CREATE}
+  - {q: "MATCH (n) SET n.x = 1 RETURN n", why: SET}
+  - {q: "MATCH (n) DETACH DELETE n", why: DELETE}
+  - {q: "MERGE (n:Disease {name:'x'}) RETURN n", why: MERGE}
+  - {q: "MATCH (n) REMOVE n.x RETURN n", why: REMOVE}
+  - {q: "LOAD CSV FROM 'file:///x.csv' AS row RETURN row", why: LOAD}
+  - {q: "CALL apoc.load.json('x') YIELD value RETURN value", why: apoc}
+  - {q: "CALL dbms.components() YIELD name RETURN name", why: dbms}
+  - {q: "CALL db.index.fulltext.queryNodes('i','x') YIELD node RETURN node", why: db.index}
+  - {q: "SHOW USERS", why: SHOW}
+  - {q: "USE system MATCH (n) RETURN n", why: USE}
+  - {q: "MATCH (n) RETURN n; MATCH (m) RETURN m", why: multiple}
+  - {q: "DROP INDEX foo", why: DROP}
+  - {q: "MATCH (n) CALL { WITH n CREATE (m) RETURN m } RETURN n", why: CREATE}
+  - {q: "MATCH (n) RETURN n IN TRANSACTIONS", why: TRANSACTIONS}
+  - {q: "MATCH (m:MedKit) RETURN m.literature_treatment_context", why: literature_treatment_context}
+  - {q: "EXPLAIN MATCH (n) RETURN n", why: EXPLAIN}
+  - {q: "", why: empty}

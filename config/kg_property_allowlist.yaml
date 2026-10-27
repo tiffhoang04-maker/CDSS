@@ -1,0 +1,49 @@
+# Allow-list of KG properties by label and exposure tier. APPROVED with refinements 2026-10-26.
+#   clinical   -> ordinary clinical tool responses (predefined tools AND dynamic Cypher results, nested included)
+#   provenance -> returned only inside provenance blocks
+#   internal   -> never returned to any client
+# Unknown properties are INTERNAL (deny by default). Free-text fields were inspected on 2026-10-26: only
+# literature_treatment_context carries intra-article case labels; Original/Addl_Info carry ExMC capability text only.
+status: approved_for_step4
+notes:
+  literature_fields: >
+    literature_* lists are positionally aligned observations from published cases. They are returned as aligned
+    occurrences with the note "literature-derived observation, not validated prescribing instruction"; values from
+    different occurrences are never merged into a regimen.
+  inventory_fields: >
+    in_medkit = original ExMC inventory membership (provenance), not availability. qty_in_pack/location are source
+    inventory context, not a simulated spacecraft inventory.
+  combination_products: >
+    sharing an active ingredient (e.g. tobramycin in Tobradex) never implies clinical interchangeability.
+nodes:
+  Disease:
+    clinical: [name, identifier, mondo_id, etiology_class]
+    provenance: [source_origin]
+  Condition:
+    clinical: [name, identifier, mondo_id, ontology_id, ontology_source, mapped_entity_type, notes, likelihood, number_of_events]
+    provenance: [roadmap_url, is_roadmap]
+  Action:
+    clinical: [name, identifier, canonical_name, phrase, output_type, output_params, output_format, normal_range,
+               duration, action_priority, is_category, is_action, early_action, is_monitoring, general_monitor]
+    provenance: [source_origin, origin, original_exmc]
+  MedKit:
+    clinical: [name, identifier, resource_type, generic_name, route_of_use, strength_volume, unit, formulation,
+               side_effects, comments, drugbank_id, is_category,
+               literature_route_of_use, literature_formulation, literature_dose, literature_frequency,
+               literature_duration, literature_strength_volume]
+    provenance: [in_medkit, source_origin, corneal_ulcer_enriched, literature_source_origin,
+                 literature_evidence_level, literature_occurrence_count, qty_in_pack, location]
+    internal: [literature_treatment_context, review_status, review_reason, phrase, is_action, action_priority, duration]
+  Phenotype:
+    clinical: [name, identifier, hpo_id, clinical_type, ontology_source, prime_phenotype]
+    provenance: [source, source_origin]
+  Symptom:
+    clinical: [name, identifier, hpo_id, clinical_type, ontology_source, prime_phenotype]
+    provenance: [source, source_origin]
+  GapReport:
+    clinical: [name, identifier]
+relationships:
+  "*":
+    clinical: [condition_context, option_group, route_of_use, formulation, strength_volume, route_type,
+               action_priority, Original, Addl_Info]
+    provenance: [source, source_origin, ontology_source]

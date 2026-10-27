@@ -1,0 +1,77 @@
+# Explicit disease normalization for the 13 target etiologies. APPROVED with ambiguity handling 2026-10-26.
+# identifiers, canonical names, mondo_id and etiology_class are copied from the live KG. Nothing is fabricated.
+# Ambiguous abbreviations are NOT aliases: they return candidates and require disambiguation.
+status: approved_for_step4
+ambiguous_abbreviations:
+  AK: [CUdisease:001, CUdisease:002]      # Acanthamoeba keratitis vs Adenoviral keratitis (also actinic keratosis outside scope)
+  NK: [CUdisease:007]                     # neurotrophic keratitis; also natural-killer; require confirmation
+etiologies:
+  - identifier: DOID:0080158
+    canonical_name: herpes simplex virus keratitis
+    mondo_id: MONDO:0015288
+    etiology_class: viral
+    aliases: [HSV keratitis, herpetic keratitis, herpes simplex keratitis, HSK, herpes simplex virus (HSV) keratitis]
+  - identifier: CUdisease:004
+    canonical_name: Bacterial keratitis
+    mondo_id: null
+    etiology_class: bacterial
+    aliases: [bacterial corneal ulcer]
+  - identifier: CUdisease:005
+    canonical_name: Fungal keratitis
+    mondo_id: MONDO:0033821
+    etiology_class: fungal
+    aliases: [mycotic keratitis, fungal corneal ulcer, keratomycosis]
+  - identifier: CUdisease:008
+    canonical_name: Nocardia keratitis
+    mondo_id: null
+    etiology_class: bacterial
+    aliases: [nocardial keratitis, Nocardia corneal ulcer]
+  - identifier: CUdisease:001
+    canonical_name: Acanthamoeba keratitis
+    mondo_id: MONDO:0005629
+    etiology_class: protozoal
+    aliases: [acanthamoebic keratitis, amoebic keratitis]
+  - identifier: CUdisease:011
+    canonical_name: Pythium keratitis
+    mondo_id: null
+    etiology_class: oomycete
+    aliases: [Pythium insidiosum keratitis, pythiosis keratitis, oomycete keratitis]
+  - identifier: CUdisease:009
+    canonical_name: Nontuberculous mycobacterial keratitis
+    mondo_id: null
+    etiology_class: bacterial
+    aliases: [NTM keratitis, non-tuberculous mycobacterial keratitis, atypical mycobacterial keratitis]
+  - identifier: CUdisease:002
+    canonical_name: Adenoviral keratitis
+    mondo_id: null
+    etiology_class: viral
+    aliases: [adenovirus keratitis, adenoviral keratoconjunctivitis]
+  - identifier: CUdisease:006
+    canonical_name: Mpox keratitis
+    mondo_id: null
+    etiology_class: viral
+    aliases: [monkeypox keratitis, MPXV keratitis]
+  - identifier: CUdisease:003
+    canonical_name: Atopic keratoconjunctivitis
+    mondo_id: MONDO:0015599
+    etiology_class: allergic_inflammatory
+    aliases: [AKC]
+  - identifier: DOID:10439
+    canonical_name: Mooren's ulcer
+    mondo_id: MONDO:0001032
+    etiology_class: immune_inflammatory
+    aliases: [Mooren ulcer, Mooren's corneal ulcer, Mooren’s ulcer]
+  - identifier: CUdisease:007
+    canonical_name: Neurotrophic keratitis
+    mondo_id: MONDO:0015290
+    etiology_class: neurotrophic
+    aliases: [neurotrophic keratopathy]
+  - identifier: CUdisease:010
+    canonical_name: Peripheral ulcerative keratitis
+    mondo_id: null
+    etiology_class: immune_inflammatory
+    aliases: [PUK]
+hierarchy_notes:
+  - "CUdisease:infectious_keratitis (Infectious keratitis) is a hierarchy node, not a target etiology."
+  - "Mooren's ulcer ISA Peripheral ulcerative keratitis; Nocardia and NTM keratitis ISA Bacterial keratitis."
+external_synonyms: {enabled: false, note: "KG-stored names and HPO ids only in this phase"}

@@ -1,0 +1,75 @@
+# Result modelling for obs_submit_result. APPROVED 2026-10-26 (verbatim-first, source-preserving).
+# Resolved: a negative clinical finding is a RECORDED result with negative content (documentation_status=result_recorded).
+# Resolved: no etiology-specific result enums for now.
+# All action ids below were verified to exist in integrated2 on 2026-10-26.
+status: approved_for_step4
+documentation_statuses:
+  no_result:        "no result available (never inferred as negative)"
+  result_recorded:  "a positive, negative or descriptive finding was recorded; verbatim_result or structured content required"
+  inconclusive:     "assessment performed, result inconclusive"
+  pending:          "assessment performed or sent, result awaited"
+default:
+  verbatim_required_when_recorded: true
+  structured_fields: []
+  kg_output_params_policy: offer_as_optional_mapped_value   # KG output_params/normal_range are offered, never enforced or coerced
+  unknown_structured_field_policy: reject                   # structured keys must belong to the family
+families:
+  microbiological_culture:
+    actions: [ExMCaction:39]
+    structured_fields:
+      - {name: growth, type: enum, values: [growth, no_growth, contaminated, pending]}
+      - {name: organism, type: string, note: only when explicitly documented}
+      - {name: medium, type: string}
+      - {name: susceptibility_summary, type: string}
+  molecular_detection:
+    actions: [ExMCaction:60, CUAction:029]
+    structured_fields:
+      - {name: target, type: string, note: only when explicitly documented}
+      - {name: detected, type: enum, values: [detected, not_detected, indeterminate]}
+  microscopy_and_stains:
+    actions: [ExMCaction:98, CUAction:019, CUAction:001, CUAction:022, ExMCaction:47, ExMCaction:5]
+    structured_fields:
+      - {name: finding, type: string}
+      - {name: organisms_seen, type: enum, values: [seen, not_seen, indeterminate]}
+  imaging_and_examination:
+    actions: [ExMCaction:65, CUAction:018, CUAction:003, CUAction:026, CUAction:009, ExMCaction:29, ExMCaction:53, ExMCaction:114]
+    structured_fields:
+      - {name: findings_description, type: text}
+      - {name: laterality, type: enum, values: [OD, OS, OU, not_recorded]}
+  corneal_sensation:
+    actions: [CUAction:013]
+    structured_fields:
+      - {name: finding, type: enum, values: [normal, reduced, absent, not_recorded]}
+      - {name: method, type: string}
+  visual_acuity:
+    actions: [ExMCaction:77]
+    structured_fields:
+      - {name: acuity_as_recorded, type: string}
+      - {name: laterality, type: enum, values: [OD, OS, OU, not_recorded]}
+  intraocular_pressure:
+    actions: [ExMCaction:34]
+    structured_fields:
+      - {name: value_as_recorded, type: string}
+      - {name: units, type: string}
+      - {name: laterality, type: enum, values: [OD, OS, OU, not_recorded]}
+  serology_and_autoimmune:
+    actions: [CUAction:030, CUAction:006, ExMCaction:94]
+    structured_fields:
+      - {name: test, type: string}
+      - {name: result_as_recorded, type: string}
+  therapy:
+    # Therapies take no result value. Completion/attempt is recorded via the lifecycle; clinical response is a
+    # separate observation; administration is recorded only on an explicit authorized report.
+    actions: [CUAction:005, CUAction:015, CUAction:020, CUAction:021, CUAction:031, CUAction:032, CUAction:034,
+              CUAction:035, CUAction:036, CUAction:037, CUAction:038]
+    structured_fields: []
+    result_values_allowed: false
+  procedure:
+    # Procedures may generate specimens or intra-procedural observations; an optional description is allowed.
+    # Completing a procedure never implies that downstream assessments (e.g. culture) were performed or resulted.
+    actions: [CUAction:002, CUAction:004, CUAction:007, CUAction:008, CUAction:010, CUAction:011, CUAction:012,
+              CUAction:014, CUAction:016, CUAction:017, CUAction:023, CUAction:027, CUAction:028, CUAction:033]
+    structured_fields:
+      - {name: procedure_observation, type: text}
+      - {name: specimen_obtained, type: enum, values: ["yes", "no", "not_recorded"]}
+    result_values_allowed: true

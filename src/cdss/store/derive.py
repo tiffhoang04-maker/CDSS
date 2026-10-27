@@ -1,0 +1,113 @@
+"""Deterministic replay: ordered events -> DerivedState. Pure function."""
+from __future__ import annotations
+
+import hashlib
+import json
+
+from .models import (ActionLedgerEntry, ActionLifecycle, DerivedState, Encounter, Event, EventType,
+                     EvidenceRecord, ObservationRecord, PAYLOAD_MODELS, ResultDocumentationStatus,
+                     ResultRecord, WorkflowStage)
+
+
+def _canon(obj) -> str:
+    return json.dumps(obj, sort_keys=True, separators=(",", ":"), default=str)
+
+
+def observation_key(grounded_ref, text: str) -> str:
+    from ..kg.normalize import normalize_name
+    return grounded_ref or f"text:{normalize_name(text)}"
+
+
+def derive_state(encounter: Encounter, events: list[Event]) -> DerivedState:
+    st = DerivedState(encounter_id=encounter.encounter_id, patient_id=encounter.patient_id)
+    by_id: dict[str, Event] = {}
+    for ev in sorted(events, key=lambda e: e.seq):
+        by_id[ev.event_id] = ev
+        st.last_seq = ev.seq
+        st.audit.append({"seq": ev.seq, "event_id": ev.event_id, "type": ev.type.value, "ts": ev.ts.isoformat()})
+        p = PAYLOAD_MODELS[ev.type].model_validate(ev.payload)
+        t = ev.type
+        if t == EventType.encounter_opened:
+            st.stage = WorkflowStage.intake
+        elif t == EventType.observation:
+            key = observation_key(p.grounded_ref, p.text)
+            prev = st.observations.get(key)
+            if prev is not None:
+                prev.superseded_by = ev.event_id
+                st.superseded_event_ids.append(prev.event_id)
+            st.observations[key] = ObservationRecord(key=key, text=p.text, category=p.category, status=p.status,
+                                                     grounded_ref=p.grounded_ref, event_id=ev.event_id)
+        elif t == EventType.result:
+            entry = st.actions.setdefault(p.action_ref, ActionLedgerEntry(action_ref=p.action_ref,
+                                                                           lifecycle=ActionLifecycle.proposed))
+            entry.result = ResultRecord(verbatim_result=p.verbatim_result, structured=p.structured,
+                                        documentation_status=p.documentation_status, event_id=ev.event_id)
+            entry.result_documentation_status = p.documentation_status
+            entry.lifecycle = p.lifecycle
+            entry.history.append({"event_id": ev.event_id, "lifecycle": p.lifecycle.value})
+        elif t == EventType.result_rejected:
+            st.rejected_result_count += 1
+        elif t == EventType.gap_identified:
+            st.gaps.append({"event_id": ev.event_id, "description": p.description, "related_refs": p.related_refs,
+                            "status": "open"})
+        elif t == EventType.action_proposed:
+            for ref in p.action_refs:
+                entry = st.actions.get(ref)
+                if entry is None:
+                    st.actions[ref] = ActionLedgerEntry(action_ref=ref, lifecycle=ActionLifecycle.proposed,
+                                                        history=[{"event_id": ev.event_id, "lifecycle": "proposed"}])
+        elif t == EventType.action_status_changed:
+            entry = st.actions.setdefault(p.action_ref, ActionLedgerEntry(action_ref=p.action_ref,
+                                                                           lifecycle=ActionLifecycle.proposed))
+            entry.lifecycle = p.status
+            entry.history.append({"event_id": ev.event_id, "lifecycle": p.status.value, "reason": p.reason})
+            if p.resource_availability_override:
+                entry.resource_availability.update(p.resource_availability_override)
+        elif t == EventType.differential_revised:
+            st.differential = list(p.candidates)
+        elif t == EventType.evidence_recorded:
+            st.evidence.append(EvidenceRecord(disease_ref=p.disease_ref, verdict=p.verdict,
+                                              basis_event_ids=p.basis_event_ids, event_id=ev.event_id,
+                                              rationale=p.rationale))
+        elif t == EventType.uncertainty_state:
+            st.uncertainty_states = list(p.states)
+        elif t == EventType.recommendation:
+            st.recommendations.append({"event_id": ev.event_id, "kind": p.kind, "content": p.content,
+                                       "source_tier": p.source_tier.value})
+        elif t == EventType.correction:
+            st.superseded_event_ids.append(p.target_event_id)
+            target = by_id.get(p.target_event_id)
+            if target is not None and target.type == EventType.observation:
+                tp = PAYLOAD_MODELS[EventType.observation].model_validate(target.payload)
+                key = observation_key(tp.grounded_ref, tp.text)
+                rec = st.observations.get(key)
+                if rec is not None and rec.event_id == target.event_id:
+                    data = rec.model_dump()
+                    data.update({k: v for k, v in p.correction.items() if k in ("status", "text", "category")})
+                    data["superseded_by"] = ev.event_id
+                    st.observations[key] = ObservationRecord.model_validate(data)
+            if target is not None and target.type == EventType.result:
+                tp = PAYLOAD_MODELS[EventType.result].model_validate(target.payload)
+                entry = st.actions.get(tp.action_ref)
+                if entry is not None and entry.result and entry.result.event_id == target.event_id:
+                    if "documentation_status" in p.correction:
+                        entry.result_documentation_status = ResultDocumentationStatus(p.correction["documentation_status"])
+                        entry.result.documentation_status = entry.result_documentation_status
+                    if "verbatim_result" in p.correction:
+                        entry.result.verbatim_result = p.correction["verbatim_result"]
+        elif t == EventType.workflow_transition:
+            st.stage = p.to_stage
+        elif t == EventType.escalation:
+            st.escalations.append({"event_id": ev.event_id, "reason": p.reason, "blocking": p.blocking,
+                                   "acknowledged": False})
+        elif t == EventType.escalation_acknowledged:
+            for e in st.escalations:
+                if e["event_id"] == p.escalation_event_id:
+                    e["acknowledged"] = True
+                    e["acknowledged_by"] = p.acknowledged_by
+        elif t == EventType.closure:
+            st.closed = True
+            st.stage = WorkflowStage.closure
+    st.state_hash = None
+    st.state_hash = hashlib.sha256(_canon(st.model_dump(mode="json")).encode()).hexdigest()
+    return st

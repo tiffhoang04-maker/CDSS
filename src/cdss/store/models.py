@@ -1,0 +1,439 @@
+"""Pydantic models and controlled vocabularies (spec §3, §7). Vocabularies are kept
+separate and are never merged. `in_medkit` appears in none of them."""
+from __future__ import annotations
+
+from datetime import datetime, timezone
+from enum import Enum
+from typing import Any, Optional
+from uuid import uuid4
+
+from pydantic import BaseModel, Field, field_validator, model_validator
+
+
+def utcnow() -> datetime:
+    return datetime.now(timezone.utc)
+
+
+def new_id(prefix: str) -> str:
+    return f"{prefix}_{uuid4().hex}"
+
+
+class StrEnum(str, Enum):
+    def __str__(self) -> str:  # pragma: no cover
+        return str(self.value)
+
+
+class ObservationStatus(StrEnum):
+    unknown = "unknown"
+    not_yet_assessed = "not_yet_assessed"
+    reported_present = "reported_present"
+    reported_absent = "reported_absent"
+    unable_to_obtain = "unable_to_obtain"
+    not_documented_in_source = "not_documented_in_source"
+
+
+class ResultDocumentationStatus(StrEnum):
+    no_result = "no_result"
+    result_recorded = "result_recorded"
+    inconclusive = "inconclusive"
+    pending = "pending"
+
+
+class ResourceAvailability(StrEnum):
+    unknown = "unknown"
+    documented_available = "documented_available"
+    documented_unavailable = "documented_unavailable"
+    configured_available = "configured_available"
+    configured_unavailable = "configured_unavailable"
+
+
+class ActionLifecycle(StrEnum):
+    proposed = "proposed"
+    selected = "selected"
+    attempted = "attempted"
+    completed = "completed"
+    failed = "failed"
+    inconclusive = "inconclusive"
+    declined = "declined"
+    unavailable = "unavailable"
+    superseded = "superseded"
+
+
+class UncertaintyState(StrEnum):
+    additional_information_required = "additional_information_required"
+    insufficient_evidence_to_narrow = "insufficient_evidence_to_narrow"
+    conflicting_evidence = "conflicting_evidence"
+    diagnostic_test_unavailable = "diagnostic_test_unavailable"
+    alternative_assessment_recommended = "alternative_assessment_recommended"
+    no_documented_supported_treatment = "no_documented_supported_treatment"
+    expert_review_required = "expert_review_required"
+    urgent_escalation_required = "urgent_escalation_required"
+    sufficient_to_act = "sufficient_to_act"
+
+
+class WorkflowStage(StrEnum):
+    intake = "intake"
+    assessment = "assessment"
+    differential = "differential"
+    treatment = "treatment"
+    monitoring = "monitoring"
+    follow_up = "follow_up"
+    closure = "closure"
+    escalation = "escalation"
+
+
+LEGAL_TRANSITIONS: dict[WorkflowStage, set[WorkflowStage]] = {
+    WorkflowStage.intake: {WorkflowStage.assessment, WorkflowStage.escalation},
+    WorkflowStage.assessment: {WorkflowStage.differential, WorkflowStage.escalation},
+    WorkflowStage.differential: {WorkflowStage.assessment, WorkflowStage.treatment, WorkflowStage.escalation},
+    WorkflowStage.treatment: {WorkflowStage.monitoring, WorkflowStage.escalation},
+    WorkflowStage.monitoring: {WorkflowStage.assessment, WorkflowStage.follow_up, WorkflowStage.escalation},
+    WorkflowStage.follow_up: {WorkflowStage.closure, WorkflowStage.monitoring, WorkflowStage.escalation},
+    WorkflowStage.escalation: {WorkflowStage.assessment, WorkflowStage.differential, WorkflowStage.treatment,
+                               WorkflowStage.monitoring, WorkflowStage.follow_up, WorkflowStage.closure},
+    WorkflowStage.closure: set(),
+}
+
+
+class OperatorProfile(StrEnum):
+    not_applicable = "not_applicable"      # current terrestrial retrospective phase: no operator is simulated
+    trained_cmo = "trained_cmo"            # inactive future spaceflight profile
+    untrained_crew = "untrained_crew"      # inactive future spaceflight profile
+
+
+class EncounterMode(StrEnum):
+    live = "live"
+    retrospective_benchmark = "retrospective_benchmark"
+
+
+class EventSource(StrEnum):
+    operator = "operator"
+    patient_report = "patient_report"
+    kg = "kg"
+    model = "model"
+    harness = "harness"
+    system = "system"
+
+
+class EventType(StrEnum):
+    encounter_opened = "encounter_opened"
+    observation = "observation"
+    result = "result"
+    result_rejected = "result_rejected"
+    gap_identified = "gap_identified"
+    action_proposed = "action_proposed"
+    action_status_changed = "action_status_changed"
+    differential_revised = "differential_revised"
+    evidence_recorded = "evidence_recorded"
+    uncertainty_state = "uncertainty_state"
+    recommendation = "recommendation"
+    correction = "correction"
+    workflow_transition = "workflow_transition"
+    escalation = "escalation"
+    escalation_acknowledged = "escalation_acknowledged"
+    closure = "closure"
+
+
+class ProvenanceTier(StrEnum):
+    kg_fact = "kg_fact"
+    encounter_observation = "encounter_observation"
+    model_inference = "model_inference"
+    not_documented = "not_documented"
+
+
+class ObservationCategory(StrEnum):
+    symptom = "symptom"
+    history = "history"
+    exam = "exam"
+    phenotype = "phenotype"
+    other = "other"
+
+
+# ------------------------------------------------------------------ payloads
+
+class ObservationPayload(BaseModel):
+    text: str = Field(min_length=1)
+    category: ObservationCategory
+    status: ObservationStatus
+    reported_by: str = Field(min_length=1)
+    observed_at: Optional[datetime] = None
+    grounded_ref: Optional[str] = None       # KG identifier if grounding succeeded
+    grounding: Optional[dict[str, Any]] = None  # candidates/scores/unmatched, provenance
+
+
+class ResultPayload(BaseModel):
+    """A disclosed/recorded result. `verbatim_result` is always kept as given.
+    Structured fields are optional and schema-dependent (config/result_schemas.yaml).
+    No normal range or threshold is applied here."""
+    action_ref: str = Field(min_length=1)
+    verbatim_result: Optional[str] = None
+    structured: dict[str, Any] = Field(default_factory=dict)
+    documentation_status: ResultDocumentationStatus
+    observed_at: Optional[datetime] = None
+    performed_by: Optional[str] = None
+    lifecycle: ActionLifecycle = ActionLifecycle.completed
+
+    @model_validator(mode="after")
+    def _consistent(self):
+        if self.documentation_status == ResultDocumentationStatus.result_recorded and not (
+            self.verbatim_result or self.structured
+        ):
+            raise ValueError("result_recorded requires verbatim_result or structured fields")
+        if self.documentation_status in (ResultDocumentationStatus.no_result, ResultDocumentationStatus.pending) and (
+            self.verbatim_result or self.structured
+        ):
+            raise ValueError("no_result/pending must not carry a result value")
+        if self.lifecycle not in (ActionLifecycle.completed, ActionLifecycle.inconclusive, ActionLifecycle.attempted):
+            raise ValueError("result lifecycle must be completed, inconclusive or attempted")
+        return self
+
+
+class ResultRejectedPayload(BaseModel):
+    action_ref: str
+    submitted: dict[str, Any]
+    reasons: list[str]
+
+
+class GapPayload(BaseModel):
+    description: str = Field(min_length=1)
+    related_refs: list[str] = Field(default_factory=list)
+
+
+class ActionProposedPayload(BaseModel):
+    action_refs: list[str] = Field(min_length=1)
+    rationale_from_model: Optional[str] = None
+    kg_provenance: dict[str, Any] = Field(default_factory=dict)
+
+
+class ActionStatusPayload(BaseModel):
+    action_ref: str
+    status: ActionLifecycle
+    reason: Optional[str] = None
+    resource_availability_override: Optional[dict[str, ResourceAvailability]] = None
+
+    @model_validator(mode="after")
+    def _unavailable_needs_reason(self):
+        if self.status in (ActionLifecycle.unavailable, ActionLifecycle.declined, ActionLifecycle.failed) and not (
+            self.reason and self.reason.strip()
+        ):
+            raise ValueError(f"status '{self.status.value}' requires an explicit reason")
+        return self
+
+
+class DifferentialCandidate(BaseModel):
+    disease_ref: str = Field(min_length=1)
+    rationale: Optional[str] = None
+    rank: Optional[int] = Field(default=None, ge=1)
+
+
+class DifferentialPayload(BaseModel):
+    candidates: list[DifferentialCandidate]
+    source_tier: ProvenanceTier = ProvenanceTier.model_inference
+
+
+class EvidenceVerdict(StrEnum):
+    SUPPORTS = "SUPPORTS"
+    WEAKENS = "WEAKENS"
+    CONFIRMS = "CONFIRMS"
+    EXCLUDES = "EXCLUDES"
+    UNCHANGED = "UNCHANGED"
+
+
+class EvidencePayload(BaseModel):
+    """Model interpretation of recorded results. Kept separate from the results
+    themselves (your answer 4). Gating rules are Step 4 and pending approval."""
+    disease_ref: str
+    basis_event_ids: list[str]
+    verdict: EvidenceVerdict
+    rationale: Optional[str] = None
+    source_tier: ProvenanceTier = ProvenanceTier.model_inference
+
+
+class UncertaintyPayload(BaseModel):
+    states: list[UncertaintyState] = Field(min_length=1)
+    reason: Optional[str] = None
+
+
+class RecommendationPayload(BaseModel):
+    kind: str
+    content: dict[str, Any]
+    source_tier: ProvenanceTier
+
+
+class CorrectionPayload(BaseModel):
+    target_event_id: str
+    correction: dict[str, Any]
+    reason: str = Field(min_length=1)
+
+
+class WorkflowTransitionPayload(BaseModel):
+    from_stage: WorkflowStage
+    to_stage: WorkflowStage
+    reason: Optional[str] = None
+
+
+class EscalationPayload(BaseModel):
+    reason: str = Field(min_length=1)
+    blocking: bool = False
+
+
+class EscalationAckPayload(BaseModel):
+    escalation_event_id: str
+    acknowledged_by: str
+
+
+class ClosurePayload(BaseModel):
+    closure_reason: str = Field(min_length=1)
+
+
+class EncounterOpenedPayload(BaseModel):
+    chief_complaint: Optional[str] = None
+
+
+PAYLOAD_MODELS: dict[EventType, type[BaseModel]] = {
+    EventType.encounter_opened: EncounterOpenedPayload,
+    EventType.observation: ObservationPayload,
+    EventType.result: ResultPayload,
+    EventType.result_rejected: ResultRejectedPayload,
+    EventType.gap_identified: GapPayload,
+    EventType.action_proposed: ActionProposedPayload,
+    EventType.action_status_changed: ActionStatusPayload,
+    EventType.differential_revised: DifferentialPayload,
+    EventType.evidence_recorded: EvidencePayload,
+    EventType.uncertainty_state: UncertaintyPayload,
+    EventType.recommendation: RecommendationPayload,
+    EventType.correction: CorrectionPayload,
+    EventType.workflow_transition: WorkflowTransitionPayload,
+    EventType.escalation: EscalationPayload,
+    EventType.escalation_acknowledged: EscalationAckPayload,
+    EventType.closure: ClosurePayload,
+}
+
+
+# ------------------------------------------------------------------ entities
+
+class Patient(BaseModel):
+    patient_id: str = Field(default_factory=lambda: new_id("pt"))
+    created_at: datetime = Field(default_factory=utcnow)
+    schema_version: str = "intake-draft-0"
+    fields: dict[str, Any] = Field(default_factory=dict)
+
+
+class PatientFieldChange(BaseModel):
+    change_id: str = Field(default_factory=lambda: new_id("pch"))
+    patient_id: str
+    changed_at: datetime = Field(default_factory=utcnow)
+    reason: str
+    previous_fields: dict[str, Any]
+    new_fields: dict[str, Any]
+
+
+class Encounter(BaseModel):
+    encounter_id: str = Field(default_factory=lambda: new_id("enc"))
+    patient_id: str
+    operator_profile: OperatorProfile
+    mode: EncounterMode
+    schema_version: str = "encounter-0"
+    opened_at: datetime = Field(default_factory=utcnow)
+    closed_at: Optional[datetime] = None
+    chief_complaint: Optional[str] = None
+
+
+class EventInput(BaseModel):
+    source: EventSource
+    type: EventType
+    payload: dict[str, Any]
+    supersedes_event_id: Optional[str] = None
+    kg_fingerprint: Optional[str] = None
+    ts: Optional[datetime] = None
+
+    def validated_payload(self) -> BaseModel:
+        model = PAYLOAD_MODELS.get(self.type)
+        if model is None:
+            raise ValueError(f"no payload model for event type {self.type}")
+        return model.model_validate(self.payload)
+
+
+class Event(BaseModel):
+    event_id: str
+    encounter_id: str
+    seq: int
+    ts: datetime
+    source: EventSource
+    type: EventType
+    payload: dict[str, Any]
+    supersedes_event_id: Optional[str] = None
+    kg_fingerprint: Optional[str] = None
+    code_version: Optional[str] = None
+
+
+# ------------------------------------------------------------------ derived state
+
+class ObservationRecord(BaseModel):
+    key: str
+    text: str
+    category: ObservationCategory
+    status: ObservationStatus
+    grounded_ref: Optional[str] = None
+    event_id: str
+    superseded_by: Optional[str] = None
+
+
+class ResultRecord(BaseModel):
+    verbatim_result: Optional[str]
+    structured: dict[str, Any]
+    documentation_status: ResultDocumentationStatus
+    event_id: str
+
+
+class ActionLedgerEntry(BaseModel):
+    action_ref: str
+    lifecycle: ActionLifecycle
+    history: list[dict[str, Any]] = Field(default_factory=list)
+    resource_availability: dict[str, ResourceAvailability] = Field(default_factory=dict)
+    result: Optional[ResultRecord] = None
+    result_documentation_status: ResultDocumentationStatus = ResultDocumentationStatus.no_result
+
+
+class EvidenceRecord(BaseModel):
+    disease_ref: str
+    verdict: EvidenceVerdict
+    basis_event_ids: list[str]
+    event_id: str
+    rationale: Optional[str] = None
+
+
+class DerivedState(BaseModel):
+    encounter_id: str
+    patient_id: str
+    last_seq: int = 0
+    stage: WorkflowStage = WorkflowStage.intake
+    closed: bool = False
+    observations: dict[str, ObservationRecord] = Field(default_factory=dict)
+    actions: dict[str, ActionLedgerEntry] = Field(default_factory=dict)
+    differential: list[DifferentialCandidate] = Field(default_factory=list)
+    evidence: list[EvidenceRecord] = Field(default_factory=list)
+    gaps: list[dict[str, Any]] = Field(default_factory=list)
+    uncertainty_states: list[UncertaintyState] = Field(default_factory=list)
+    escalations: list[dict[str, Any]] = Field(default_factory=list)
+    recommendations: list[dict[str, Any]] = Field(default_factory=list)
+    superseded_event_ids: list[str] = Field(default_factory=list)
+    rejected_result_count: int = 0
+    audit: list[dict[str, Any]] = Field(default_factory=list)  # ordered pointers (seq, event_id, type)
+    state_hash: Optional[str] = None
+
+
+class ReviewQueueItem(BaseModel):
+    item_id: str = Field(default_factory=lambda: new_id("rq"))
+    created_at: datetime = Field(default_factory=utcnow)
+    source_document: str
+    source_location: Optional[str] = None
+    subject: str
+    relationship: str
+    object: str
+    normalized_ids: dict[str, Any] = Field(default_factory=dict)
+    extraction_method: str
+    review_status: str = "pending"
+    reviewer: Optional[str] = None
+    approved_at: Optional[datetime] = None
+    target_kg_version: Optional[str] = None

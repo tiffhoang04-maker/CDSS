@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cdss-kg-mcp"
+version = "0.1.0a0"
+description = "Research-grade clinical decision support MCP server over the enhanced ExMC corneal-ulcer knowledge graph (new implementation)"
+requires-python = ">=3.11"
+dependencies = [
+  "neo4j>=5.20",
+  "pydantic>=2.6",
+  "PyYAML>=6.0",
+  "python-dotenv>=1.0",
+  "mcp>=1.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+markers = [
+  "live_kg: requires a reachable Neo4j integrated2 database (set CDSS_LIVE_KG_TESTS=1)",
+]
