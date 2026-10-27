@@ -21,8 +21,10 @@ store:
   backend: sqlite
   path: var/cdss_store.sqlite3
 dynamic_cypher:
-  # APPROVED capability; DISABLED until the dedicated read-only account and all application controls are verified.
-  enabled: false
+  # APPROVED capability. ENABLED 2026-10-27 after the dedicated read-only account `cdss_reader` (built-in reader role)
+  # was verified: bounded reads succeed; CREATE/MERGE/SET/REMOVE/DELETE/INDEX/CONSTRAINT writes are rejected by the DBMS
+  # (scripts/verify_readonly_account.py). kg_cypher registers only while the server runs on that account.
+  enabled: true
   requires_readonly_account: true
   max_rows: 200
   timeout_s: 5

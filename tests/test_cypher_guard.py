@@ -30,7 +30,9 @@ def test_denied_queries_rejected(case, config_dir):
 
 
 def test_all_named_queries_are_read_only(config_dir):
-    pol = GuardPolicy(denied_property_names=frozenset())
+    # internal named queries are trusted (never LLM-facing) and may use properties() for snapshot export;
+    # they must still contain no write/admin construct
+    pol = GuardPolicy(denied_property_names=frozenset(), deny_untyped_maps=False)
     for name, cy in Q.NAMED_QUERIES.items():
         v = validate_query(cy, pol)
         assert v.ok, (name, v.reasons)
@@ -59,6 +61,8 @@ def test_projection_applies_allowlist_and_masking(config_dir):
     assert "source_origin" not in pr["properties"]
     assert "Case 2" not in pr["properties"]["condition_context"]
     assert project_value({"a": ["Case 3 x", 1]}, pp) == {"a": ["[case-ref redacted] x", 1]}
+    # bare maps are scrubbed of internal keys regardless of label context
+    assert project_value({"name": "x", "literature_treatment_context": ["Case 1"], "review_status": "y"}, pp) == {"name": "x"}
 
 
 def test_executor_enforces_row_cap_and_logs(config_dir):

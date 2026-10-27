@@ -151,3 +151,38 @@ def test_live_grounding_treatments_and_findings(live_ctx):
     tob = live_ctx.resources.for_actions(["CUAction:034"])["CUAction:034"]
     t067 = next(v for g_ in tob.options.values() for v in g_ if v.ref == "CUResource:067")
     assert any(x["ref"] == "ExMCmedkit:318" for x in t067.original_kit_relations)
+
+
+@skip_live
+def test_live_dynamic_cypher_requires_and_uses_readonly_account(live_ctx):
+    from cdss.kg.cypher_guard import CypherGuardError
+    if not live_ctx.settings.has_readonly_account:
+        pytest.skip("NOT VERIFIED: read-only account not configured")
+    assert live_ctx.adapter.using_readonly_account is True
+    assert not any("no dedicated read-only" in w for w in live_ctx.startup_warnings)
+    assert live_ctx.dynamic_cypher_enabled and live_ctx.cypher_executor is not None
+    res = live_ctx.cypher_executor.execute("MATCH (d:Disease) WHERE d.etiology_class IS NOT NULL RETURN d.name AS n ORDER BY n LIMIT 3")
+    assert res.row_count == 3 and res.rows[0]["n"] == "Acanthamoeba keratitis"
+    with pytest.raises(CypherGuardError):
+        live_ctx.cypher_executor.execute("CREATE (n:__CdssWriteProbe__) RETURN n")
+    # a node returned whole is projected through the allow-list; internal props never appear
+    res2 = live_ctx.cypher_executor.execute("MATCH (m:MedKit {identifier:'CUResource:049'}) RETURN m")
+    props = res2.rows[0]["m"]["properties"]
+    assert "literature_treatment_context" not in props and "in_medkit" not in props and props["name"] == "Ciprofloxacin"
+    from cdss.server.app import build_app
+    app = build_app(live_ctx, ("clinical_llm", "admin", "harness"))
+    assert "kg_cypher" in app.registry
+    import asyncio, json as _json
+
+    async def _run():
+        m = await app.call_tool("meta_kg_version", {})
+        c = await app.call_tool("kg_cypher", {"query": "MATCH (d:Disease) WHERE d.etiology_class IS NOT NULL RETURN count(d) AS c"})
+        t = await app.call_tool("telemetry_query_log", {})
+        return [_json.loads((r[0] if isinstance(r, tuple) else r)[0].text) for r in (m, c, t)]
+    meta, cy, tel = asyncio.run(_run())
+    assert meta["data"]["kg_account"]["using_readonly_account"] is True
+    assert meta["data"]["kg_account"]["readonly_username"] == live_ctx.settings.neo4j_ro_username
+    qid = cy["data"]["query_id"]
+    assert qid and cy["data"]["rows"] == [{"c": 13}]
+    matches = [q for q in tel["data"]["queries"] if q["query_id"] == qid]
+    assert len(matches) == 1 and matches[0]["name"] == "dynamic_cypher" and matches[0]["rows"] == 1

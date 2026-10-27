@@ -148,7 +148,8 @@ def test_server_registry_tiers_and_envelope(ctx):
     app = build_app(ctx)
     names = set(app.registry)
     assert "kg_actions_for_targets" in names and "patient_create" in names
-    assert "encounter_events" not in names and "meta_kg_version" not in names and "kg_cypher" not in names  # tiers + disabled
+    assert "encounter_events" not in names and "meta_kg_version" not in names
+    assert "kg_cypher" not in names   # no live adapter / read-only account in the fixture context -> never registered
     app2 = build_app(ctx, ("clinical_llm", "admin", "harness"))
     assert {"encounter_events", "meta_kg_version", "telemetry_query_log"} <= set(app2.registry)
     out = _call(app2, "resolve_disease", text_or_id="PUK")
@@ -169,5 +170,7 @@ def test_server_registry_tiers_and_envelope(ctx):
     assert any(not t["ok"] for t in tl["data"]["tool_calls"])
     v = _call(app2, "meta_vocabularies")
     assert "in_medkit" not in json.dumps(v["data"]) and "not_documented_in_source" in v["data"]["observation_status"]
+    mk = _call(app2, "meta_kg_version")
+    assert mk["data"]["kg_account"] == {"using_readonly_account": False, "readonly_username": None, "live_adapter": False}
     sch = _call(app2, "kg_schema")
     assert "ASSESSES_AaP" in sch["data"]["relationship_types"] and "literature_treatment_context" not in json.dumps(sch["data"])

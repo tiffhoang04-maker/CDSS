@@ -21,6 +21,8 @@ ROWS = {
 class FakeRecord:
     def __init__(self, d): self._d = d
     def data(self): return self._d
+    def keys(self): return list(self._d.keys())
+    def __getitem__(self, k): return self._d[k]
 
 
 class FakeSession:
@@ -86,3 +88,67 @@ def test_snapshot_checksum_and_export(adapter, tmp_path):
     nodes, rels = ROWS[Q.SNAPSHOT_NODES], ROWS[Q.SNAPSHOT_RELS]
     assert content_checksum(nodes, rels) == content_checksum(list(reversed(nodes)), rels) == m.content_sha256
     assert content_checksum(nodes, []) != m.content_sha256
+
+
+# ---------------------------------------------------------------- query-id correlation under concurrency
+
+import threading
+import time as _time
+
+from cdss.kg.cypher_guard import BoundedCypherExecutor, GuardPolicy
+from cdss.kg.property_policy import PropertyPolicy
+
+
+class SlowFakeSession(FakeSession):
+    def run(self, query, params):
+        _time.sleep(0.02)                       # force overlap between threads
+        text = getattr(query, "text", query)
+        n = int(params.get("n", 1))
+        return [FakeRecord({"n": n, "i": i}) for i in range(n)]
+
+
+class SlowFakeDriver(FakeDriver):
+    def session(self, database=None, default_access_mode=None):
+        self.modes.append(default_access_mode); return SlowFakeSession(self.rows)
+
+
+def test_execute_with_id_returns_exact_id_under_concurrency(tmp_path):
+    from cdss.store.sqlite_store import SQLiteStore
+    store = SQLiteStore(tmp_path / "t.sqlite3")           # real SQLite telemetry sink
+    a = KGAdapter(Settings(max_rows=500), driver=SlowFakeDriver({}), telemetry=store, run_id="run-x")
+    results = {}
+
+    def worker(k):
+        r = a.execute_with_id("dyn", "RETURN $n", {"n": k}, max_rows=500, raw=True)
+        results[k] = r
+
+    threads = [threading.Thread(target=worker, args=(k,)) for k in range(1, 9)]
+    [t.start() for t in threads]; [t.join() for t in threads]
+    ids = [r.query_id for r in results.values()]
+    assert len(set(ids)) == 8 and all(ids)
+    log = {q["query_id"]: q for q in store.query_telemetry("run-x")}
+    for k, r in results.items():
+        assert r.query_id in log and log[r.query_id]["rows"] == k == len(r.rows)   # each result matches its own row
+    store.close()
+
+
+def test_bounded_executor_propagates_adapter_query_id(tmp_path, config_dir):
+    a = KGAdapter(Settings(max_rows=500), driver=SlowFakeDriver({}), telemetry=InMemoryTelemetry())
+
+    def runner(cypher, params, max_rows, timeout_s):
+        r = a.execute_with_id("dynamic_cypher", cypher, params, max_rows=max_rows, raw=True, timeout_s=timeout_s)
+        return r.rows, r.truncated, r.query_id
+
+    ex = BoundedCypherExecutor(runner, GuardPolicy(max_rows=50), PropertyPolicy.from_yaml(config_dir / "kg_property_allowlist.yaml"))
+    out = {}
+
+    def worker(k):
+        out[k] = ex.execute("MATCH (x) RETURN $n AS n", {"n": k})
+
+    threads = [threading.Thread(target=worker, args=(k,)) for k in range(1, 7)]
+    [t.start() for t in threads]; [t.join() for t in threads]
+    recs = {r.query_id: r for r in a.telemetry.records}
+    assert len({o.query_id for o in out.values()}) == 6
+    for k, o in out.items():
+        assert o.query_id in recs and recs[o.query_id].rows == k == o.row_count
+    assert a.timeout_s == 10.0                              # per-call timeout does not mutate the shared adapter

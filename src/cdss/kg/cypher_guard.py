@@ -1,4 +1,4 @@
-"""Bounded, auditable, read-only Cypher for a future LLM-facing tool (your answer 9).
+"""Bounded, auditable, read-only Cypher behind the LLM-facing `kg_cypher` tool.
 
 This module is the *application-side* part of a layered boundary. It is explicitly
 NOT sufficient on its own; the primary boundary is a read-only database account.
@@ -11,7 +11,8 @@ Layers, in order of trust:
   5. result projection through the KG property policy (allow-list by label/tier)
      and case-reference masking;
   6. full logging of query text, parameters, duration, rows, errors.
-Nothing here is exposed as an MCP tool yet.
+`kg_cypher` is registered only when config `dynamic_cypher.enabled` is true AND the adapter runs on the
+dedicated read-only account (verified 2026-10-27 with scripts/verify_readonly_account.py).
 """
 from __future__ import annotations
 
@@ -42,6 +43,10 @@ _STRING_LITERAL = re.compile(r"'(?:\\'|[^'])*'|\"(?:\\\"|[^\"])*\"")
 _LINE_COMMENT = re.compile(r"//[^\n]*")
 _BLOCK_COMMENT = re.compile(r"/\*.*?\*/", re.DOTALL)
 _CALL_PROC = re.compile(r"\bCALL\s+([A-Za-z_][\w.]*)\s*\(", re.IGNORECASE)
+# Constructs that return property maps without a label context, bypassing label-aware projection.
+_PROPERTIES_FN = re.compile(r"\bproperties\s*\(", re.IGNORECASE)
+_MAP_PROJECTION = re.compile(r"[A-Za-z_]\w*\s*\{\s*\.")          # n{.*} or n{.name}
+_DYNAMIC_PROP = re.compile(r"[A-Za-z_]\w*\s*\[")                   # n[$key] / n['key'] (also forbids list[idx])
 _CALL_SUBQUERY = re.compile(r"\bCALL\s*(\([^)]*\))?\s*\{", re.IGNORECASE)
 _WORD = re.compile(r"[A-Za-z_]\w*")
 
@@ -59,6 +64,7 @@ class GuardPolicy:
     allow_call_subqueries: bool = True
     denied_property_names: frozenset[str] = frozenset()
     required_limit: bool = False
+    deny_untyped_maps: bool = True   # properties(), n{.*}, n[expr]; always True for LLM-facing dynamic Cypher
 
 
 @dataclass
@@ -99,6 +105,13 @@ def validate_query(text: str, policy: GuardPolicy) -> ValidationResult:
             reasons.append(f"procedure not allow-listed: {proc}")
     if _CALL_SUBQUERY.search(stripped) and not policy.allow_call_subqueries:
         reasons.append("CALL subqueries are not allowed")
+    if policy.deny_untyped_maps:
+        if _PROPERTIES_FN.search(stripped):
+            reasons.append("properties() is not allowed; return nodes/relationships or named properties")
+        if _MAP_PROJECTION.search(stripped):
+            reasons.append("map projections (n{.*}) are not allowed; return nodes or named properties")
+        if _DYNAMIC_PROP.search(stripped):
+            reasons.append("dynamic property access (n[expr]) is not allowed; use named properties")
     for prop in policy.denied_property_names:
         if re.search(rf"\b{re.escape(prop)}\b", stripped):
             reasons.append(f"property not accessible: {prop}")
@@ -136,7 +149,10 @@ def project_value(v: Any, policy: PropertyPolicy, tier: Tier = Tier.CLINICAL) ->
                 "start_element_id": getattr(v.start_node, "element_id", None),
                 "end_element_id": getattr(v.end_node, "element_id", None), "properties": mask_case_refs(props)}
     if isinstance(v, dict):
-        return {k: project_value(x, policy, tier) for k, x in v.items()}
+        # defence in depth: a bare map cannot be attributed to a label, so any key that is INTERNAL for
+        # some label is dropped regardless of origin
+        internal = policy.internal_property_names()
+        return {k: project_value(x, policy, tier) for k, x in v.items() if k not in internal}
     if isinstance(v, (list, tuple)):
         return [project_value(x, policy, tier) for x in v]
     return mask_case_refs(v)

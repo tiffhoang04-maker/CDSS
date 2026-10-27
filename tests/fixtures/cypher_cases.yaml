@@ -23,4 +23,7 @@ denied:
   - {q: "MATCH (n) RETURN n IN TRANSACTIONS", why: TRANSACTIONS}
   - {q: "MATCH (m:MedKit) RETURN m.literature_treatment_context", why: literature_treatment_context}
   - {q: "EXPLAIN MATCH (n) RETURN n", why: EXPLAIN}
+  - {q: "MATCH (m:MedKit) RETURN properties(m)", why: "properties()"}
+  - {q: "MATCH (m:MedKit) RETURN m{.*}", why: "map projection"}
+  - {q: "MATCH (m:MedKit) RETURN m[$k]", why: "dynamic property"}
   - {q: "", why: empty}

@@ -1,7 +1,8 @@
 # Plan for enabling user/LLM-generated read-only Cypher (next phase)
 
-You asked for an exploratory Cypher capability for the enhanced-condition clinical LLM. It is **not** exposed yet.
-This document describes the layered boundary, what exists today, and what must be true before the tool is published.
+You asked for an exploratory Cypher capability for the enhanced-condition clinical LLM. **Status (2026-10-27): enabled** —
+`kg_cypher` is registered when the server runs on the verified read-only account `cdss_reader`. This document describes
+the layered boundary, the verification performed, and the remaining privilege-scoping recommendation.
 
 ## Threats the boundary must address
 1. Graph mutation (any write, schema change, index/constraint change).
@@ -16,7 +17,7 @@ This document describes the layered boundary, what exists today, and what must b
 ## Layers (defence in depth; none is sufficient alone)
 | # | Layer | Enforced by | Status |
 |---|---|---|---|
-| 1 | Dedicated **read-only database account** (role `reader` or equivalent, scoped to `integrated2`) | Neo4j DBMS | **Required before publishing.** Not created by this code. Setup instructions in `docs/dev_setup.md`. Live enforcement test is reported *not verified* until configured. |
+| 1 | Dedicated **read-only database account** | Neo4j DBMS | **Verified 2026-10-27**: `cdss_reader` with built-in `reader` role; all real write probes rejected (`scripts/verify_readonly_account.py`). Caveat: `reader` is not scoped to `integrated2` (see §Privilege scoping below). |
 | 2 | `READ_ACCESS` session mode on every connection | driver/server | implemented (`kg/adapter.py`); live test passes with current account |
 | 3 | Application guard: single statement, length cap, denied clauses/keywords, procedure allow-list, denied namespaces, denied internal property names | `kg/cypher_guard.py` | implemented, fixture-tested (6 allowed, 18 denied cases) |
 | 4 | Server-side timeout (`Query(timeout=…)`) and client-side row cap with `truncated` flag | adapter | implemented |
@@ -31,6 +32,37 @@ This document describes the layered boundary, what exists today, and what must b
   **projected** through the allow-list (layer 5) rather than trusting the query text.
 - Timeouts and row caps bound cost but not memory on the server for pathological patterns; the DB account should
   also carry a server-side transaction timeout if the deployment allows.
+
+## Verification record (2026-10-27)
+- Dedicated account `cdss_reader` (built-in `reader` role) verified with `scripts/verify_readonly_account.py`: bounded MATCH ok;
+  ten real writes (CREATE/MERGE node, CREATE relationship, SET new/existing property, REMOVE property/label, DETACH DELETE,
+  CREATE INDEX, CREATE CONSTRAINT) rejected by the DBMS with `Neo.ClientError.Security.Forbidden`; no residue; counts unchanged.
+- Lesson: Neo4j checks write privileges only when a write actually occurs, so no-op probes (DELETE on zero matches, REMOVE of
+  an absent property) prove nothing. Probes must touch existing data inside rolled-back transactions.
+- Gap found and closed before exposure: the driver's `Record.data()` flattens nodes to property dicts, which bypassed label-aware
+  projection for `RETURN n`. The dynamic runner now fetches raw graph values; bare maps are additionally scrubbed of every
+  INTERNAL property name; `properties()`, map projections `n{.*}` and dynamic property access `n[expr]` are denied by the guard.
+- `dynamic_cypher.enabled: true` set in `config/server.yaml`; `kg_cypher` registers only while the adapter runs on the read-only account.
+
+## Privilege scoping of `cdss_reader` (inspected 2026-10-27, not changed)
+`SHOW USER cdss_reader PRIVILEGES` shows the built-in `reader` role grants `ACCESS` and `MATCH {*}` on **all graphs (`*`)**, and
+the `PUBLIC` role grants `EXECUTE PROCEDURE *`, `EXECUTE FUNCTION *` and `LOAD ON ALL DATA` at the DBMS level. Observed effect:
+the account can read the `neo4j` database (empty) and run `SHOW DATABASES`. Writes are blocked everywhere. Today the
+application guard is the only layer denying `LOAD CSV`, `apoc.*`/`dbms.*` and non-allow-listed procedures.
+
+Recommended least-privilege role (to be created by you; the server does not manage roles):
+```cypher
+CREATE ROLE cdss_reader_role IF NOT EXISTS;
+GRANT ACCESS ON DATABASE integrated2 TO cdss_reader_role;
+GRANT MATCH {*} ON GRAPH integrated2 TO cdss_reader_role;
+GRANT SHOW INDEX ON DATABASE integrated2 TO cdss_reader_role;
+GRANT SHOW CONSTRAINT ON DATABASE integrated2 TO cdss_reader_role;
+DENY LOAD ON ALL DATA TO cdss_reader_role;
+DENY EXECUTE PROCEDURE apoc.*, dbms.*, db.create*, db.index.* ON DBMS TO cdss_reader_role;
+REVOKE ROLE reader FROM cdss_reader;
+GRANT ROLE cdss_reader_role TO cdss_reader;
+```
+After the change, rerun `scripts/verify_readonly_account.py` and the live suite; the server needs no code change.
 
 ## Exposure plan
 1. You create the read-only account and set `NEO4J_RO_USERNAME/PASSWORD` in `.env` (never in chat or git).

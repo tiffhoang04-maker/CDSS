@@ -127,14 +127,8 @@ def build_context(settings: Optional[Settings] = None, reader: Optional[KGReader
                              denied_property_names=policy.internal_property_names())
 
             def runner(cypher, params, max_rows, timeout_s):
-                old = adapter.timeout_s
-                adapter.timeout_s = timeout_s
-                try:
-                    rows, truncated = adapter._execute("dynamic_cypher", cypher, params, max_rows=max_rows)
-                finally:
-                    adapter.timeout_s = old
-                qid = adapter.telemetry.records[-1].query_id if hasattr(adapter.telemetry, "records") else None
-                return rows, truncated, qid
+                r = adapter.execute_with_id("dynamic_cypher", cypher, params, max_rows=max_rows, raw=True, timeout_s=timeout_s)
+                return r.rows, r.truncated, r.query_id
             ctx.cypher_executor = BoundedCypherExecutor(runner, gp, policy)
             ctx.dynamic_cypher_enabled = True
     return ctx

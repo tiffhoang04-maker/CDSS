@@ -35,8 +35,9 @@ GRANT ACCESS ON DATABASE integrated2 TO cdss_reader_role;
 GRANT MATCH {*} ON GRAPH integrated2 TO cdss_reader_role;
 GRANT ROLE cdss_reader_role TO cdss_reader;
 ```
-Then add `NEO4J_RO_USERNAME` / `NEO4J_RO_PASSWORD` to `.env`. Until then the live test
-`test_readonly_account_rejects_writes_or_unverified` is skipped and reported as **not verified**.
+Then add `NEO4J_RO_USERNAME` / `NEO4J_RO_PASSWORD` to `.env` and verify with `.venv/bin/python scripts/verify_readonly_account.py`.
+Status 2026-10-27: `cdss_reader` (built-in `reader` role) is configured and verified; the live suite runs the enforcement test.
+See `docs/cypher_security_plan.md` for the recommended database-scoped role.
 
 ## Layout
 ```

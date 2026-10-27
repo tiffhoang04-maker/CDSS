@@ -329,7 +329,10 @@ def build_app(ctx: AppContext, tiers: tuple[str, ...] = ("clinical_llm",)) -> Fa
     def meta_kg_version() -> dict:
         return envelope({"fingerprint": ctx.fingerprint.to_dict() if ctx.fingerprint else None, "run": ctx.run.to_dict(),
                          "self_test": ctx.self_test, "startup_warnings": ctx.startup_warnings,
-                         "dynamic_cypher_enabled": ctx.dynamic_cypher_enabled})
+                         "dynamic_cypher_enabled": ctx.dynamic_cypher_enabled,
+                         "kg_account": {"using_readonly_account": bool(ctx.adapter and ctx.adapter.using_readonly_account),
+                                        "readonly_username": ctx.settings.neo4j_ro_username if (ctx.adapter and ctx.adapter.using_readonly_account) else None,
+                                        "live_adapter": ctx.adapter is not None}})
     register("meta_kg_version", meta_kg_version, "KG fingerprint, run context, self-test.", "admin")
 
     def meta_vocabularies() -> dict:

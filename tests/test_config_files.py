@@ -43,7 +43,11 @@ def test_tool_exposure_partitions_are_disjoint(config_dir):
     assert "encounter.events" in t["harness"] and "kg.cypher" in t["clinical_llm"]
 
 
-def test_dynamic_cypher_disabled_in_server_config(config_dir):
+def test_dynamic_cypher_guards_preserved_in_server_config(config_dir):
     s = yaml.safe_load((config_dir / "server.yaml").read_text())
-    assert s["dynamic_cypher"]["enabled"] is False
+    dc = s["dynamic_cypher"]
+    assert dc["requires_readonly_account"] is True
+    assert dc["max_rows"] <= 200 and dc["timeout_s"] <= 5 and dc["max_query_chars"] <= 4000
+    assert set(dc["allowed_procedures"]) <= {"db.labels", "db.relationshipTypes", "db.propertyKeys", "db.schema.nodeTypeProperties",
+                                             "db.schema.relTypeProperties", "db.schema.visualization"}
     assert s["kg"]["diagnostic_edge_types_status"] == "approved" and s["kg"]["diagnostic_edge_types"] == ["DIAGNOSES_AdD", "ASSESSES_AaD"]

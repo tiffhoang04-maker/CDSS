@@ -61,6 +61,15 @@ def redact_params(params: dict) -> dict:
 
 
 @dataclass
+class ExecResult:
+    """Rows plus the exact telemetry query_id generated for this execution."""
+    rows: list[dict]
+    truncated: bool
+    query_id: str
+    duration_ms: float
+
+
+@dataclass
 class SelfTestReport:
     ok: bool
     node_count: int
@@ -120,7 +129,16 @@ class KGAdapter:
 
     # -- execution -----------------------------------------------------------------
     def _execute(self, name: str, cypher: str, params: dict, *, max_rows: Optional[int] = None,
-                 encounter_id: Optional[str] = None) -> tuple[list[dict], bool]:
+                 encounter_id: Optional[str] = None, raw: bool = False) -> tuple[list[dict], bool]:
+        r = self.execute_with_id(name, cypher, params, max_rows=max_rows, encounter_id=encounter_id, raw=raw)
+        return r.rows, r.truncated
+
+    def execute_with_id(self, name: str, cypher: str, params: dict, *, max_rows: Optional[int] = None,
+                        encounter_id: Optional[str] = None, raw: bool = False,
+                        timeout_s: Optional[float] = None) -> ExecResult:
+        """Execute and return rows together with the query_id written to telemetry for this exact call.
+        raw=True keeps neo4j Node/Relationship/Path objects (needed so the Cypher guard can project them
+        through the property allow-list); raw=False returns plain dicts via Record.data()."""
         cap = max_rows if max_rows is not None else self.max_rows
         qid = uuid4().hex
         t0 = time.time()
@@ -129,22 +147,23 @@ class KGAdapter:
         err: Optional[str] = None
         try:
             with self.session() as s:
-                result = s.run(Query(cypher, timeout=self.timeout_s), params or {})
+                result = s.run(Query(cypher, timeout=timeout_s if timeout_s is not None else self.timeout_s), params or {})
                 for rec in result:
                     if len(rows) >= cap:
                         truncated = True
                         break
-                    rows.append(rec.data())
+                    rows.append({k: rec[k] for k in rec.keys()} if raw else rec.data())
         except Exception as e:  # noqa: BLE001
             err = f"{type(e).__name__}: {e}"
             raise KGReadError(err) from e
         finally:
+            duration = (time.time() - t0) * 1000.0
             self.telemetry.record_query(QueryRecord(
                 query_id=qid, name=name, cypher=cypher, params=redact_params(params),
-                started_at=t0, duration_ms=(time.time() - t0) * 1000.0, rows=len(rows),
+                started_at=t0, duration_ms=duration, rows=len(rows),
                 truncated=truncated, error=err, run_id=self.run_id, encounter_id=encounter_id,
             ))
-        return rows, truncated
+        return ExecResult(rows, truncated, qid, duration)
 
     def run_named(self, name: str, encounter_id: Optional[str] = None, **params: Any) -> list[dict]:
         if name not in Q.NAMED_QUERIES:

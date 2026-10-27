@@ -111,6 +111,21 @@ async def main() -> int:
             tl = await call("telemetry_query_log")
             q = tl["data"]["queries"]; tc = tl["data"]["tool_calls"]
             print(f"    telemetry: {len(tc)} tool calls, {len(q)} Neo4j queries this run, {sum(1 for x in q if x['error'])} query errors")
+            if "kg_cypher" in names:
+                rd = await call("kg_cypher", query="MATCH (a:Action)-[r:REQUIRES_ONE_OF]->(m) RETURN a.name AS action, r.option_group AS grp, m.name AS resource ORDER BY action, resource LIMIT 5")
+                print(f"    kg_cypher read: ok={rd['ok']} rows={rd['data']['row_count'] if rd['ok'] else None} first={rd['data']['rows'][0] if rd['ok'] else rd['errors']}")
+                qid = rd["data"]["query_id"] if rd["ok"] else None
+                tlq = await call("telemetry_query_log")
+                match = [q for q in tlq["data"]["queries"] if q["query_id"] == qid]
+                print(f"    kg_cypher query_id={qid} correlated_in_telemetry={len(match) == 1} name={match[0]['name'] if match else None} rows={match[0]['rows'] if match else None}")
+                wr = await call("kg_cypher", query="CREATE (n:__CdssWriteProbe__ {probe:true}) RETURN n")
+                print(f"    kg_cypher write attempt: ok={wr['ok']} errors={wr['errors']}")
+                nd = await call("kg_cypher", query="MATCH (m:MedKit {identifier:'CUResource:049'}) RETURN m")
+                print(f"    kg_cypher node projection keys: {sorted(nd['data']['rows'][0]['m']['properties']) if nd['ok'] else nd['errors']}")
+            else:
+                print("    kg_cypher not registered (dynamic Cypher disabled or no read-only account)")
+            acct = meta["data"]["kg_account"]
+            print(f"    startup warnings: {meta['data']['startup_warnings']} using_readonly_account={acct['using_readonly_account']} dynamic_cypher_enabled={meta['data']['dynamic_cypher_enabled']}")
             meta2 = await call("meta_kg_version")
             same = meta2["data"]["fingerprint"]["counts_sha256"] == fp["counts_sha256"]
             print(f"    KG fingerprint unchanged after demo: {same}")

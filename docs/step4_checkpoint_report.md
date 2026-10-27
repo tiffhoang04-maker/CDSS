@@ -48,7 +48,7 @@ behind the guard and registers only when enabled **and** running on the read-onl
 **Failed:** none at the time of writing.
 
 **Not yet verified**
-- No-write enforcement by a **dedicated read-only account** (skipped: not configured) — therefore `kg_cypher` is not registered.
+- ~~No-write enforcement by a dedicated read-only account~~ **Resolved 2026-10-27**: `cdss_reader` verified; `kg_cypher` registered (see `docs/cypher_security_plan.md`).
 - Behaviour with Claude Desktop specifically (verified with the Python stdio client only).
 - Step 5 tools (`dx_coverage_report`, `dx_readiness_check`, `rx_recommend`, `rx_record_administration`) are listed in the exposure config but not implemented, by instruction.
 
@@ -69,9 +69,9 @@ Transcript: `var/demo_transcript.json` (git-ignored).
 ## 5. Remaining limitations
 - Grounding is lexical over KG-stored names only; free-text exam descriptions (e.g. "feathery infiltrate margins") stay unresolved by design and are recorded as text.
 - `kg_actions_for_targets` with inheritance returns legacy condition-level ExMC actions (camera, magnifying glass, sterile rinsing solution) for every etiology via the corneal-ulcer Condition; they are labelled `condition` / non-specific but add noise. A client can pass `include_inherited=false` or filter on `disease_specific`.
-- Dynamic Cypher is fully implemented and guard-tested but unexposed until the read-only account exists.
+- Dynamic Cypher: enabled 2026-10-27 after read-only account verification; remaining recommendation is a database-scoped custom role (the built-in `reader` role reads all databases).
 - No Step 5 gating; `dx_record_evidence` returns an advisory basis assessment only.
-- The adapter's dynamic-Cypher runner reads the last telemetry record for a query id; fine for stdio single-session use, to be tightened before HTTP transport.
+- ~~Dynamic-Cypher runner read the last telemetry record for a query id~~ **Fixed 2026-10-27**: the adapter generates the id and returns it with the result (`execute_with_id`); concurrency-tested.
 
 ## 6. Next checkpoint
 Stop here for Step 4 review. On approval: Step 5 (advisory readiness/coverage, provisional treatment planning and administration recording with authorized-source guard, high-concern list integration once supplied), then the end-to-end demonstration on the real development case you designate (Checkpoint 3).

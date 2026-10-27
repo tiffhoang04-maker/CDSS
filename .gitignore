@@ -55,3 +55,6 @@ benchmark/cases/
 *.sqlite3-shm
 .pytest_cache/
 *.egg-info/
+
+# machine-specific MCP client config (absolute paths)
+.mcp.json
