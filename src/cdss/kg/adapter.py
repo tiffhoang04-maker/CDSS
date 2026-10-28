@@ -10,6 +10,7 @@ Defence layers (none is sufficient alone; see docs/cypher_security_plan.md):
 """
 from __future__ import annotations
 
+import contextvars
 import time
 from dataclasses import dataclass, field
 from typing import Any, Callable, Iterable, Optional, Protocol
@@ -20,6 +21,14 @@ from neo4j import GraphDatabase, Query, READ_ACCESS
 from ..settings import Settings
 from . import queries as Q
 from .schema import NODE_LABELS, REL_TYPES
+
+
+# Encounter context for telemetry: set by the tool wrapper for the duration of a tool call so that
+# encounter-related named queries are attributable without threading encounter ids through every service.
+current_encounter_id: contextvars.ContextVar[Optional[str]] = contextvars.ContextVar("cdss_current_encounter_id", default=None)
+current_channel: contextvars.ContextVar[Optional[str]] = contextvars.ContextVar("cdss_current_channel", default=None)
+
+QUERY_CATEGORIES = ("startup", "named", "dynamic")
 
 
 @dataclass
@@ -35,6 +44,7 @@ class QueryRecord:
     error: Optional[str] = None
     run_id: Optional[str] = None
     encounter_id: Optional[str] = None
+    category: str = "named"       # startup | named | dynamic
 
 
 class QueryTelemetrySink(Protocol):
@@ -101,6 +111,7 @@ class KGAdapter:
         self.database = settings.neo4j_database
         self.timeout_s = settings.query_timeout_s
         self.max_rows = settings.max_rows
+        self.default_category = "named"   # context sets "startup" during initialisation
         self.using_readonly_account = False
         if driver is not None:
             self._driver = driver
@@ -135,13 +146,17 @@ class KGAdapter:
 
     def execute_with_id(self, name: str, cypher: str, params: dict, *, max_rows: Optional[int] = None,
                         encounter_id: Optional[str] = None, raw: bool = False,
-                        timeout_s: Optional[float] = None) -> ExecResult:
+                        timeout_s: Optional[float] = None, category: Optional[str] = None) -> ExecResult:
         """Execute and return rows together with the query_id written to telemetry for this exact call.
         raw=True keeps neo4j Node/Relationship/Path objects (needed so the Cypher guard can project them
         through the property allow-list); raw=False returns plain dicts via Record.data()."""
         cap = max_rows if max_rows is not None else self.max_rows
         qid = uuid4().hex
         t0 = time.time()
+        cat = category or self.default_category
+        if cat not in QUERY_CATEGORIES:
+            raise KGReadError(f"unknown query category {cat}")
+        enc = encounter_id if encounter_id is not None else current_encounter_id.get()
         rows: list[dict] = []
         truncated = False
         err: Optional[str] = None
@@ -161,7 +176,7 @@ class KGAdapter:
             self.telemetry.record_query(QueryRecord(
                 query_id=qid, name=name, cypher=cypher, params=redact_params(params),
                 started_at=t0, duration_ms=duration, rows=len(rows),
-                truncated=truncated, error=err, run_id=self.run_id, encounter_id=encounter_id,
+                truncated=truncated, error=err, run_id=self.run_id, encounter_id=enc, category=cat,
             ))
         return ExecResult(rows, truncated, qid, duration)
 
@@ -195,7 +210,8 @@ class KGAdapter:
             raise KGReadError(err) from e
         finally:
             self.telemetry.record_query(QueryRecord(qid, name, cypher, redact_params(params), t0,
-                                                    (time.time() - t0) * 1000.0, n, False, err, self.run_id))
+                                                    (time.time() - t0) * 1000.0, n, False, err, self.run_id,
+                                                    current_encounter_id.get(), self.default_category))
 
     # -- metadata ------------------------------------------------------------------
     def self_test(self) -> SelfTestReport:

@@ -1,4 +1,4 @@
-# Connecting an MCP client (Step 4 state)
+# Connecting an MCP client (Step 5 implementation state)
 
 The server runs over stdio. Settings (Neo4j connection, store path) come from the environment or `.env`
 (see `docs/dev_setup.md`). Only the `clinical_llm` tier is registered unless `--tiers` adds `admin`/`harness`.
@@ -36,6 +36,25 @@ async with stdio_client(params) as (r, w):
         res = await s.call_tool("resolve_disease", {"text_or_id": "Mooren ulcer"})
 ```
 `scripts/demo_client.py` is a complete example that runs the Step 4 demonstration sequence.
+
+## Step 5 trusted administration boundary
+
+The model-facing server must continue to launch with `--tiers clinical_llm` (optionally alongside `admin,harness` for a
+maintainer-run demonstration). It never registers `rx_record_administration`.
+
+An authorized synthetic harness may launch a **separate** stdio process with:
+
+```bash
+.venv/bin/python -m cdss.server --tiers trusted_harness
+```
+
+That registry contains only `rx_record_administration`. The server refuses to start a combined
+`clinical_llm,trusted_harness` registry. Do not attach the trusted process to the evaluated clinical model: possession of
+that separately configured MCP connection is the authorization boundary. Request fields such as `source`, `authorized`,
+`source_tier`, or `operator` cannot create trust and are rejected if supplied.
+
+`scripts/step5_demo_client.py` demonstrates the separation with newly invented synthetic data: it uses a clinical process
+for coverage/readiness/recommendation and a separate trusted process for the reported administration event.
 
 ## Tool envelope
 Every tool returns `{"ok", "data", "warnings", "uncertainty_state", "provenance", "errors"}`. Provenance tiers:

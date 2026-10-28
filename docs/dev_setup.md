@@ -1,4 +1,4 @@
-# Developer setup (Step 4 state)
+# Developer setup (Step 5 implementation state)
 
 ```bash
 # from repo root, using the existing virtualenv
@@ -10,6 +10,7 @@ CDSS_LIVE_KG_TESTS=1 .venv/bin/python -m pytest -q tests/test_kg_live.py   # rea
 .venv/bin/python scripts/replay.py                # rebuild all derived states and compare with cache
 .venv/bin/python -m cdss.server --tiers clinical_llm            # run the MCP server over stdio
 .venv/bin/python scripts/demo_client.py           # end-to-end MCP client demo (live KG, synthetic patient)
+.venv/bin/python scripts/step5_demo_client.py     # Step 5 clinical + separate trusted-harness stdio demonstration
 ```
 Client configuration: `docs/mcp_client_setup.md`.
 
@@ -42,9 +43,9 @@ See `docs/cypher_security_plan.md` for the recommended database-scoped role.
 ## Layout
 ```
 src/cdss/            package (settings, kg/, store/, services/, server/, telemetry/)
-config/              draft YAML configurations (all status: draft_pending_approval)
+config/              reviewed YAML configurations and explicitly pending clinical-review fields
 docs/                design docs, schema report, this file
-scripts/             replay.py, kg_selftest.py, kg_snapshot.py
+scripts/             replay.py, KG verification/snapshot scripts, Step 4 and Step 5 stdio demos
 tests/               unit tests + fixtures; live tests gated by CDSS_LIVE_KG_TESTS=1
 var/                 local store / snapshots (git-ignored)
 ```

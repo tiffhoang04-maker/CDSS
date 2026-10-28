@@ -1,3 +1,4 @@
+import sqlite3
 import threading
 
 import pytest
@@ -7,6 +8,7 @@ from cdss.store.interface import EncounterClosed, IllegalTransition, InvalidEven
 from cdss.store.models import (EncounterMode, EventInput, EventSource, EventType, OperatorProfile, ReviewQueueItem,
                                WorkflowStage)
 from cdss.kg.adapter import QueryRecord
+from cdss.store.sqlite_store import SQLiteStore, _MIGRATIONS
 
 
 def ev(type_, payload, source=EventSource.operator, **kw):
@@ -176,4 +178,33 @@ def test_review_queue_and_telemetry_sink(store):
                                    False, None, "run1", None))
     log = store.query_telemetry("run1")
     assert log[0]["name"] == "graph_counts" and "<redacted>" in log[0]["params_json"]
-    assert store.schema_version() == 2
+    assert store.schema_version() == 3
+    assert log[0]["category"] == "named"
+
+
+def test_schema_v2_migrates_to_v3_without_losing_telemetry(tmp_path):
+    path = tmp_path / "v2.sqlite3"
+    conn = sqlite3.connect(path)
+    for stmt in _MIGRATIONS[1]:
+        conn.execute(stmt)
+    conn.execute("INSERT INTO schema_migrations(version, applied_at) VALUES (1, 'before')")
+    for stmt in _MIGRATIONS[2]:
+        conn.execute(stmt)
+    conn.execute("INSERT INTO schema_migrations(version, applied_at) VALUES (2, 'before')")
+    conn.execute("INSERT INTO telemetry_query VALUES (?,?,?,?,?,?,?,?,?,?,?)",
+                 ("old-q", "old-run", None, "graph_counts", "MATCH (n) RETURN count(n)", "{}", 1.0, 2.0, 1, 0, None))
+    conn.execute("INSERT INTO telemetry_tool VALUES (?,?,?,?,?,?,?,?,?)",
+                 ("old-t", "old-run", None, "meta_health", 1.0, 2.0, 1, None, ""))
+    conn.commit()
+    conn.close()
+
+    migrated = SQLiteStore(path)
+    try:
+        assert migrated.schema_version() == 3
+        assert migrated.query_telemetry("old-run")[0]["category"] == "named"
+        assert migrated.tool_telemetry("old-run")[0]["channel"] is None
+        summary = migrated.telemetry_summary("old-run")
+        assert summary["neo4j_queries_by_category"] == {"named": 1}
+        assert summary["tool_calls_by_channel"] == {"unknown": 1}
+    finally:
+        migrated.close()

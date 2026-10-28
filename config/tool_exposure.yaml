@@ -1,11 +1,12 @@
 # Published tool tiers. APPROVED 2026-10-26. MCP tool names use underscores (patient_lookup) for client compatibility;
 # the dotted names are the logical names used in docs.
-status: approved_for_step4
+status: approved_for_step5_implementation
 rules:
   - the Floor arm receives no clinical tools
   - state-changing clinical tools record provenance (source, tier) on every event
-  - the LLM cannot mark procedures completed without a result/status event citing a source; cannot record administration
-    except via rx_record_administration with an explicit authorized report (Step 5)
+  - the LLM cannot mark procedures completed without a result/status event citing a source and cannot record administration
+  - rx_record_administration is exposed only by the separately launched trusted_harness registry; request fields never establish trust
+  - clinical_llm and trusted_harness must never be registered in the same server process
   - admin, harness and internal functions are never in the clinical registry
   - both MCP tool-call telemetry and Neo4j query telemetry are retained; tool count is not tuned for metrics
 tiers:
@@ -39,7 +40,6 @@ tiers:
     - dx.coverage_report        # Step 5
     - dx.readiness_check        # Step 5
     - rx.recommend              # Step 5
-    - rx.record_administration  # Step 5
     - workflow.transition
     - workflow.escalate
     - workflow.set_uncertainty
@@ -54,6 +54,8 @@ tiers:
     - encounter.events
     - encounter.export_bundle
     - telemetry.query_log
+  trusted_harness:
+    - rx.record_administration  # Step 5; separate process/registry, never model-facing
   internal:
     - store.replay
     - kg.snapshot

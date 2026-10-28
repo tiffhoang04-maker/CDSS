@@ -41,6 +41,8 @@ def test_tool_exposure_partitions_are_disjoint(config_dir):
             assert tool not in seen, f"{tool} in both {seen[tool]} and {tier}"
             seen[tool] = tier
     assert "encounter.events" in t["harness"] and "kg.cypher" in t["clinical_llm"]
+    assert "rx.record_administration" in t["trusted_harness"]
+    assert "rx.record_administration" not in t["clinical_llm"]
 
 
 def test_dynamic_cypher_guards_preserved_in_server_config(config_dir):

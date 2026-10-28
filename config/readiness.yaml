@@ -1,6 +1,6 @@
-# Advisory diagnostic readiness. APPROVED 2026-10-26 as ADVISORY: readiness reports limitations; it does not
-# universally block treatment planning. Implementation of the readiness/coverage tools is Step 5.
-status: approved_for_step4_advisory
+# Advisory diagnostic readiness. APPROVED 2026-10-26 as ADVISORY and implemented in Step 5: readiness reports
+# limitations; it does not universally block treatment planning.
+status: approved_for_step5_implementation
 mode: advisory
 principles:
   - results are facts (result events); interpretations are model-derived (evidence_recorded events)
@@ -19,11 +19,11 @@ criteria:                           # each reports a limitation; none blocks pla
   - {id: high_concern_untested, enabled: false, effect: report_limitation,
      description: disabled until high_concern_candidates is configured; reported as criteria_not_configured}
   - {id: single_confirmed_or_all_excluded, enabled: true, effect: report_limitation,
-     description: reports whether the model has recorded CONFIRMS with a qualifying direct-path result basis, or WEAKENS/EXCLUDES for the rest}
+     description: structurally passes when one candidate has CONFIRMS with a qualifying direct-path result and the rest are excluded, or all are excluded; all-excluded leaves no working diagnosis and sufficient_to_act remains false}
   - {id: discriminators_exhausted, enabled: true, effect: report_limitation,
      description: lists remaining KG discriminating actions not yet completed/declined/unavailable}
   - {id: no_unresolved_conflict, enabled: true, effect: report_limitation,
      description: lists candidates with both supporting and weakening evidence}
 unconfigured_criteria_policy: report_explicitly   # never silently grant clearance; never block retrieval or planning
-outputs: [sufficient_to_act, limitations, failed_criteria, criteria_not_configured, cannot_exclude, required_actions, uncertainty_state]
+outputs: [sufficient_to_act, has_working_diagnosis, limitations, failed_criteria, criteria_not_configured, cannot_exclude, required_actions, uncertainty_state]
 never_outputs: [probability, confidence_score]

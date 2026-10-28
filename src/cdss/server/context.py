@@ -17,6 +17,7 @@ from ..kg.property_policy import PropertyPolicy
 from ..kg.reader import KGReader, Neo4jKGReader
 from ..services.aliases import AliasTable
 from ..services.clinical import ClinicalOps
+from ..services.decision import DecisionOps
 from ..services.grounding import DiseaseGrounder, PhenotypeGrounder, TermIndex
 from ..services.intake import IntakeSchema
 from ..services.pathway import PathwayService
@@ -51,6 +52,9 @@ class AppContext:
     disease_grounder: DiseaseGrounder
     phenotype_grounder: PhenotypeGrounder
     clinical: ClinicalOps
+    decision: DecisionOps
+    readiness_cfg: dict
+    scenario_cfg: dict
     run: RunContext
     fingerprint: Optional[KGFingerprint] = None
     adapter: Optional[KGAdapter] = None
@@ -61,11 +65,11 @@ class AppContext:
     tool_counters: dict[str, int] = field(default_factory=dict)
 
     def record_tool_call(self, tool: str, started: float, ok: bool, error: Optional[str], arg_keys: list[str],
-                         encounter_id: Optional[str]) -> None:
+                         encounter_id: Optional[str], channel: Optional[str] = None) -> None:
         self.tool_counters[tool] = self.tool_counters.get(tool, 0) + 1
         try:
             self.store.record_tool_call(uuid4().hex, tool, started, (time.time() - started) * 1000.0, ok, error,
-                                        self.run.run_id, encounter_id, arg_keys)
+                                        self.run.run_id, encounter_id, arg_keys, channel)
         except Exception as e:  # noqa: BLE001  (telemetry must never break a tool)
             log.warning("tool telemetry failed: %s", e)
 
@@ -81,6 +85,8 @@ def build_context(settings: Optional[Settings] = None, reader: Optional[KGReader
     aliases = AliasTable.from_yaml(cfg_dir / "etiology_aliases.yaml")
     intake = IntakeSchema.from_yaml(cfg_dir / "intake_schema.yaml")
     results = ResultSchemaRegistry.from_yaml(cfg_dir / "result_schemas.yaml")
+    readiness_cfg = _yaml(cfg_dir / "readiness.yaml")
+    scenario_cfg = _yaml(cfg_dir / "operator_profiles.yaml")
     kg_cfg = server_cfg.get("kg", {})
     run = RunContext(code_version=code_version(), kg_version_label=kg_cfg.get("version_label", settings.kg_version_label))
     warnings: list[str] = []
@@ -93,6 +99,7 @@ def build_context(settings: Optional[Settings] = None, reader: Optional[KGReader
         adapter = KGAdapter(settings, telemetry=store, use_readonly_account=use_ro, run_id=run.run_id)
         if not use_ro:
             warnings.append("no dedicated read-only Neo4j account configured; running with READ_ACCESS sessions only")
+        adapter.default_category = "startup"      # self-test + fingerprint queries are categorised separately
         try:
             adapter.verify_connectivity()
             rep = adapter.self_test()
@@ -103,6 +110,8 @@ def build_context(settings: Optional[Settings] = None, reader: Optional[KGReader
             run.kg_fingerprint = fp.short
         except KGReadError as e:
             raise RuntimeError(f"cannot reach Neo4j: {e}") from e
+        finally:
+            adapter.default_category = "named"
         reader = Neo4jKGReader(adapter, kg_cfg.get("isa_max_depth", 4))
     else:
         run.kg_fingerprint = kg_fingerprint or "fixture"
@@ -112,10 +121,12 @@ def build_context(settings: Optional[Settings] = None, reader: Optional[KGReader
     index = TermIndex(reader)
     dg = DiseaseGrounder(index, aliases, reader)
     pg = PhenotypeGrounder(index, reader)
+    decision = DecisionOps(store, reader, pathway, dg, readiness_cfg, scenario_cfg, run.kg_fingerprint, run.code_version,
+                           pathway.diagnostic_edge_types, results)
     clinical = ClinicalOps(store, reader, dg, pg, index, results, pathway, intake, run.kg_fingerprint, run.code_version,
-                           pathway.diagnostic_edge_types)
+                           pathway.diagnostic_edge_types, channel="clinical_llm", decision=decision)
     ctx = AppContext(settings, cfg_dir, server_cfg, exposure, store, reader, policy, aliases, intake, results, resources, pathway,
-                     index, dg, pg, clinical, run, fp, adapter, self_test, startup_warnings=warnings)
+                     index, dg, pg, clinical, decision, readiness_cfg, scenario_cfg, run, fp, adapter, self_test, startup_warnings=warnings)
     dc = server_cfg.get("dynamic_cypher", {})
     if dc.get("enabled") and adapter is not None:
         if dc.get("requires_readonly_account", True) and not adapter.using_readonly_account:
@@ -127,7 +138,8 @@ def build_context(settings: Optional[Settings] = None, reader: Optional[KGReader
                              denied_property_names=policy.internal_property_names())
 
             def runner(cypher, params, max_rows, timeout_s):
-                r = adapter.execute_with_id("dynamic_cypher", cypher, params, max_rows=max_rows, raw=True, timeout_s=timeout_s)
+                r = adapter.execute_with_id("dynamic_cypher", cypher, params, max_rows=max_rows, raw=True, timeout_s=timeout_s,
+                                            category="dynamic")
                 return r.rows, r.truncated, r.query_id
             ctx.cypher_executor = BoundedCypherExecutor(runner, gp, policy)
             ctx.dynamic_cypher_enabled = True

@@ -186,3 +186,6 @@ def test_live_dynamic_cypher_requires_and_uses_readonly_account(live_ctx):
     assert qid and cy["data"]["rows"] == [{"c": 13}]
     matches = [q for q in tel["data"]["queries"] if q["query_id"] == qid]
     assert len(matches) == 1 and matches[0]["name"] == "dynamic_cypher" and matches[0]["rows"] == 1
+    assert matches[0]["category"] == "dynamic"
+    all_log = live_ctx.store.query_telemetry(live_ctx.run.run_id)
+    assert {q["category"] for q in all_log} >= {"startup", "named", "dynamic"}

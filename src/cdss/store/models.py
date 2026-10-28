@@ -131,6 +131,8 @@ class EventType(StrEnum):
     workflow_transition = "workflow_transition"
     escalation = "escalation"
     escalation_acknowledged = "escalation_acknowledged"
+    administration_recorded = "administration_recorded"
+    administration_rejected = "administration_rejected"
     closure = "closure"
 
 
@@ -165,6 +167,7 @@ class ResultPayload(BaseModel):
     """A disclosed/recorded result. `verbatim_result` is always kept as given.
     Structured fields are optional and schema-dependent (config/result_schemas.yaml).
     No normal range or threshold is applied here."""
+    submitted_via: Optional[str] = None   # server-stamped channel (clinical_llm | trusted_harness); never client-supplied
     action_ref: str = Field(min_length=1)
     verbatim_result: Optional[str] = None
     structured: dict[str, Any] = Field(default_factory=dict)
@@ -206,6 +209,7 @@ class ActionProposedPayload(BaseModel):
 
 
 class ActionStatusPayload(BaseModel):
+    submitted_via: Optional[str] = None
     action_ref: str
     status: ActionLifecycle
     reason: Optional[str] = None
@@ -255,9 +259,32 @@ class UncertaintyPayload(BaseModel):
 
 
 class RecommendationPayload(BaseModel):
+    """A research/simulation treatment proposal. Never an authorization, prescription, administration or outcome."""
     kind: str
     content: dict[str, Any]
     source_tier: ProvenanceTier
+    idempotency_key: Optional[str] = None
+    submitted_via: Optional[str] = None
+
+
+class AdministrationPayload(BaseModel):
+    """An explicitly authorized REPORT that an administration occurred. The source is assigned by the trusted
+    server entry point, never by a client argument. Implies no clinical outcome."""
+    action_ref: str = Field(min_length=1)
+    resource_refs: list[str] = Field(default_factory=list)
+    administered_at: str = Field(min_length=1)      # as reported (ISO-8601 or source wording); never inferred
+    reported_by: str = Field(min_length=1)
+    details: Optional[str] = None
+    recommendation_event_id: Optional[str] = None
+    idempotency_key: str = Field(min_length=8)
+    authorization: str = Field(min_length=1)        # e.g. "trusted_entry_point:trusted_harness"
+    submitted_via: str = Field(min_length=1)
+
+
+class AdministrationRejectedPayload(BaseModel):
+    reason: str = Field(min_length=1)
+    submitted: dict[str, Any] = Field(default_factory=dict)
+    channel: Optional[str] = None
 
 
 class CorrectionPayload(BaseModel):
@@ -306,6 +333,8 @@ PAYLOAD_MODELS: dict[EventType, type[BaseModel]] = {
     EventType.workflow_transition: WorkflowTransitionPayload,
     EventType.escalation: EscalationPayload,
     EventType.escalation_acknowledged: EscalationAckPayload,
+    EventType.administration_recorded: AdministrationPayload,
+    EventType.administration_rejected: AdministrationRejectedPayload,
     EventType.closure: ClosurePayload,
 }
 
@@ -375,6 +404,7 @@ class ObservationRecord(BaseModel):
     category: ObservationCategory
     status: ObservationStatus
     grounded_ref: Optional[str] = None
+    grounding_status: Optional[str] = None   # matched | ambiguous | unmatched | not_attempted
     event_id: str
     superseded_by: Optional[str] = None
 
@@ -417,6 +447,10 @@ class DerivedState(BaseModel):
     uncertainty_states: list[UncertaintyState] = Field(default_factory=list)
     escalations: list[dict[str, Any]] = Field(default_factory=list)
     recommendations: list[dict[str, Any]] = Field(default_factory=list)
+    administrations: list[dict[str, Any]] = Field(default_factory=list)
+    rejected_administrations: list[dict[str, Any]] = Field(default_factory=list)
+    recommendation_keys: dict[str, str] = Field(default_factory=dict)   # idempotency_key -> event_id
+    administration_keys: dict[str, str] = Field(default_factory=dict)
     superseded_event_ids: list[str] = Field(default_factory=list)
     rejected_result_count: int = 0
     audit: list[dict[str, Any]] = Field(default_factory=list)  # ordered pointers (seq, event_id, type)

@@ -36,7 +36,8 @@ def derive_state(encounter: Encounter, events: list[Event]) -> DerivedState:
                 prev.superseded_by = ev.event_id
                 st.superseded_event_ids.append(prev.event_id)
             st.observations[key] = ObservationRecord(key=key, text=p.text, category=p.category, status=p.status,
-                                                     grounded_ref=p.grounded_ref, event_id=ev.event_id)
+                                                     grounded_ref=p.grounded_ref, event_id=ev.event_id,
+                                                     grounding_status=(p.grounding or {}).get("status"))
         elif t == EventType.result:
             entry = st.actions.setdefault(p.action_ref, ActionLedgerEntry(action_ref=p.action_ref,
                                                                            lifecycle=ActionLifecycle.proposed))
@@ -73,7 +74,26 @@ def derive_state(encounter: Encounter, events: list[Event]) -> DerivedState:
             st.uncertainty_states = list(p.states)
         elif t == EventType.recommendation:
             st.recommendations.append({"event_id": ev.event_id, "kind": p.kind, "content": p.content,
-                                       "source_tier": p.source_tier.value})
+                                       "source_tier": p.source_tier.value, "idempotency_key": p.idempotency_key})
+            if p.idempotency_key:
+                st.recommendation_keys.setdefault(p.idempotency_key, ev.event_id)
+            # a recommendation PROPOSES actions; it never completes them
+            for ref in p.content.get("recommended_action_refs", []) or []:
+                if ref not in st.actions:
+                    st.actions[ref] = ActionLedgerEntry(action_ref=ref, lifecycle=ActionLifecycle.proposed,
+                                                        history=[{"event_id": ev.event_id, "lifecycle": "proposed", "via": "recommendation"}])
+        elif t == EventType.administration_recorded:
+            entry = st.actions.setdefault(p.action_ref, ActionLedgerEntry(action_ref=p.action_ref, lifecycle=ActionLifecycle.proposed))
+            entry.lifecycle = ActionLifecycle.completed
+            entry.history.append({"event_id": ev.event_id, "lifecycle": "completed", "via": "administration_recorded",
+                                  "authorization": p.authorization})
+            st.administrations.append({"event_id": ev.event_id, "action_ref": p.action_ref, "resource_refs": p.resource_refs,
+                                       "administered_at": p.administered_at, "reported_by": p.reported_by,
+                                       "authorization": p.authorization, "recommendation_event_id": p.recommendation_event_id,
+                                       "outcome": "not_recorded"})
+            st.administration_keys.setdefault(p.idempotency_key, ev.event_id)
+        elif t == EventType.administration_rejected:
+            st.rejected_administrations.append({"event_id": ev.event_id, "reason": p.reason, "channel": p.channel})
         elif t == EventType.correction:
             st.superseded_event_ids.append(p.target_event_id)
             target = by_id.get(p.target_event_id)

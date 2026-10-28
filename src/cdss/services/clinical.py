@@ -32,7 +32,9 @@ class ClinicalOps:
     def __init__(self, store: Store, reader: KGReader, disease_grounder: DiseaseGrounder,
                  phenotype_grounder: PhenotypeGrounder, term_index: TermIndex, result_schemas: ResultSchemaRegistry,
                  pathway: PathwayService, intake: IntakeSchema, kg_fingerprint: Optional[str], code_version: str,
-                 diagnostic_edge_types: list[str]) -> None:
+                 diagnostic_edge_types: list[str], channel: str = "clinical_llm", decision=None) -> None:
+        self.channel = channel          # server-assigned; identifies the entry point, never client-supplied
+        self.decision = decision        # DecisionOps, for recording rejected administration claims
         self.store, self.reader = store, reader
         self.dg, self.pg, self.index = disease_grounder, phenotype_grounder, term_index
         self.results, self.pathway, self.intake = result_schemas, pathway, intake
@@ -149,6 +151,17 @@ class ClinicalOps:
             reasons.append(f"action_ref '{action_ref}' is not an Action in the KG")
         outcome = self.results.validate(action_ref, payload, node.props if node else None)
         reasons.extend(outcome.reasons)
+        if outcome.family == "therapy" and self.channel != "trusted_harness":
+            reason = (f"therapy action '{action_ref}' takes no result value and its attempted/completed lifecycle can only be "
+                      "recorded as an administration through the trusted harness/operator entry point")
+            if self.decision is not None:
+                rejected = self.decision.reject_administration(
+                    patient_id, encounter_id, reason,
+                    {"action_ref": action_ref, "documentation_status": payload.get("documentation_status"),
+                     "declared_source": source}, self.channel)
+                return {"accepted": False, "reasons": [reason], "rejection_event_id": rejected["event_id"],
+                        "result_schema": outcome.result_schema}
+            reasons.append(reason)
         if reasons:
             ev = self.store.append_event(patient_id, encounter_id, EventInput(source=EventSource.system, type=EventType.result_rejected,
                                                                               payload={"action_ref": action_ref, "submitted": payload, "reasons": reasons}),
@@ -166,7 +179,7 @@ class ClinicalOps:
             lifecycle = "attempted"
         rp = {"action_ref": action_ref, "verbatim_result": payload.get("verbatim_result"), "structured": structured,
               "documentation_status": status, "observed_at": payload.get("observed_at"),
-              "performed_by": payload.get("performed_by"), "lifecycle": lifecycle}
+              "performed_by": payload.get("performed_by"), "lifecycle": lifecycle, "submitted_via": self.channel}
         ev = self.store.append_event(patient_id, encounter_id, EventInput(source=src, type=EventType.result, payload=rp,
                                                                           kg_fingerprint=self.kg_fingerprint), self.code_version)
         return {"accepted": True, "event_id": ev.event_id, "action_ref": action_ref, "family": outcome.family,
@@ -202,11 +215,21 @@ class ClinicalOps:
         st = ActionLifecycle(status)
         if st in (ActionLifecycle.completed, ActionLifecycle.attempted, ActionLifecycle.failed, ActionLifecycle.inconclusive) and src not in FACT_SOURCES:
             raise ClinicalError(f"status '{status}' asserts that something happened; it requires a factual source, not '{source}'")
+        fam, _spec = self.results.family_for(action_ref)
+        if fam == "therapy" and st in (ActionLifecycle.completed, ActionLifecycle.attempted) and self.channel != "trusted_harness":
+            # A model-visible call cannot claim a treatment was given, whatever `source` says: arguments are untrusted.
+            reason = (f"completion of therapy action '{action_ref}' can only be recorded as an administration through the trusted "
+                      f"harness/operator entry point; claim from channel '{self.channel}' with declared source '{source}' rejected")
+            if self.decision is not None:
+                self.decision.reject_administration(patient_id, encounter_id, reason,
+                                                    {"action_ref": action_ref, "status": status, "declared_source": source}, self.channel)
+            raise ClinicalError(reason)
         if st == ActionLifecycle.unavailable and not (reason and reason.strip()):
             raise ClinicalError("status 'unavailable' requires an explicit reason (documented in case or scenario configuration)")
         ev = self.store.append_event(patient_id, encounter_id, EventInput(source=src, type=EventType.action_status_changed,
                                                                           payload={"action_ref": action_ref, "status": status, "reason": reason,
-                                                                                   "resource_availability_override": resource_availability_override}),
+                                                                                   "resource_availability_override": resource_availability_override,
+                                                                                   "submitted_via": self.channel}),
                                      self.code_version)
         out: dict[str, Any] = {"event_id": ev.event_id, "action_ref": action_ref, "status": status}
         if st in (ActionLifecycle.unavailable, ActionLifecycle.declined, ActionLifecycle.failed):
@@ -216,7 +239,7 @@ class ClinicalOps:
     def propose_differential(self, patient_id: str, encounter_id: str, candidates: list[dict]) -> dict:
         grounded, rejected = [], []
         for c in candidates:
-            g = self.dg.ground(str(c.get("disease_ref") or c.get("disease") or ""))
+            g = self.dg.ground(str(c.get("disease_ref") or c.get("disease") or c.get("name") or ""))
             if g["status"] == "matched":
                 grounded.append({"disease_ref": g["node"]["ref"], "rationale": c.get("rationale"), "rank": c.get("rank"),
                                  "name": g["node"]["name"]})
@@ -239,26 +262,11 @@ class ClinicalOps:
         missing = [b for b in basis_event_ids if b not in events]
         if missing:
             raise ClinicalError(f"basis events not in this encounter: {missing}")
-        # advisory assessment (gating is Step 5): does the basis contain a recorded result from an action with a
-        # configured diagnostic edge to this disease (direct) or only to an ancestor?
-        direct_actions = {e.src.ref for e in self.reader.actions_targeting([dref], self.diagnostic_edge_types)}
-        anc_refs = [a.ref for a, _ in self.reader.ancestors(dref, 4)]
-        anc_actions = {e.src.ref for e in self.reader.actions_targeting(anc_refs, self.diagnostic_edge_types)} if anc_refs else set()
-        assessment = {"direct_qualifying_results": [], "ancestor_only_results": [], "non_diagnostic_basis": [], "observations_in_basis": []}
-        for b in basis_event_ids:
-            ev = events[b]
-            if ev.type == EventType.result and ev.payload.get("documentation_status") == "result_recorded":
-                a = ev.payload.get("action_ref")
-                if a in direct_actions:
-                    assessment["direct_qualifying_results"].append(b)
-                elif a in anc_actions:
-                    assessment["ancestor_only_results"].append(b)
-                else:
-                    assessment["non_diagnostic_basis"].append(b)
-            elif ev.type == EventType.observation:
-                assessment["observations_in_basis"].append(b)
-            else:
-                assessment["non_diagnostic_basis"].append(b)
+        # advisory assessment: does the basis contain a recorded result from an action with a configured
+        # diagnostic edge to this disease (direct) or only to an ancestor? (shared with dx_coverage_report)
+        from .decision import assess_basis
+        assessment = assess_basis(self.reader, events, dref, basis_event_ids, self.diagnostic_edge_types)
+        direct_actions = set(assessment["kg_direct_diagnostic_actions"])
         notes = []
         if verdict in ("CONFIRMS", "EXCLUDES") and not assessment["direct_qualifying_results"]:
             notes.append(f"{verdict} recorded as a model interpretation without a direct-path qualifying result in its basis; "

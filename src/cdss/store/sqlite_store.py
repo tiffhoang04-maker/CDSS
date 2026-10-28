@@ -18,7 +18,7 @@ from .models import (DerivedState, Encounter, EncounterMode, Event, EventInput, 
                      LEGAL_TRANSITIONS, OperatorProfile, Patient, PatientFieldChange, ReviewQueueItem,
                      WorkflowStage, WorkflowTransitionPayload, new_id, utcnow)
 
-SCHEMA_VERSION = 2
+SCHEMA_VERSION = 3
 
 _MIGRATIONS: dict[int, list[str]] = {
     1: [
@@ -57,6 +57,10 @@ _MIGRATIONS: dict[int, list[str]] = {
         """CREATE TABLE IF NOT EXISTS telemetry_tool (
             call_id TEXT PRIMARY KEY, run_id TEXT, encounter_id TEXT, tool TEXT NOT NULL, started_at REAL NOT NULL,
             duration_ms REAL NOT NULL, ok INTEGER NOT NULL, error TEXT, arg_keys TEXT)""",
+    ],
+    3: [
+        "ALTER TABLE telemetry_query ADD COLUMN category TEXT NOT NULL DEFAULT 'named'",
+        "ALTER TABLE telemetry_tool ADD COLUMN channel TEXT",
     ],
 }
 
@@ -319,15 +323,26 @@ class SQLiteStore(Store):
     # ------------------------------------------------------------- telemetry sink
     def record_query(self, rec: QueryRecord) -> None:
         with self._tx() as c:
-            c.execute("INSERT OR REPLACE INTO telemetry_query VALUES (?,?,?,?,?,?,?,?,?,?,?)",
+            c.execute("INSERT OR REPLACE INTO telemetry_query VALUES (?,?,?,?,?,?,?,?,?,?,?,?)",
                       (rec.query_id, rec.run_id, rec.encounter_id, rec.name, rec.cypher, _j(redact_params(rec.params)),
-                       rec.started_at, rec.duration_ms, rec.rows, int(rec.truncated), rec.error))
+                       rec.started_at, rec.duration_ms, rec.rows, int(rec.truncated), rec.error, rec.category))
 
     def record_tool_call(self, call_id: str, tool: str, started_at: float, duration_ms: float, ok: bool,
-                         error: Optional[str], run_id: Optional[str], encounter_id: Optional[str], arg_keys: list[str]) -> None:
+                         error: Optional[str], run_id: Optional[str], encounter_id: Optional[str], arg_keys: list[str],
+                         channel: Optional[str] = None) -> None:
         with self._tx() as c:
-            c.execute("INSERT OR REPLACE INTO telemetry_tool VALUES (?,?,?,?,?,?,?,?,?)",
-                      (call_id, run_id, encounter_id, tool, started_at, duration_ms, int(ok), error, ",".join(arg_keys)))
+            c.execute("INSERT OR REPLACE INTO telemetry_tool VALUES (?,?,?,?,?,?,?,?,?,?)",
+                      (call_id, run_id, encounter_id, tool, started_at, duration_ms, int(ok), error, ",".join(arg_keys), channel))
+
+    def telemetry_summary(self, run_id: Optional[str] = None) -> dict[str, Any]:
+        """Counts by query category and by tool channel; preserves run/encounter association."""
+        qw, tw = ("WHERE run_id=?", (run_id,)) if run_id else ("", ())
+        by_cat = {r[0]: r[1] for r in self._conn.execute(f"SELECT category, count(*) FROM telemetry_query {qw} GROUP BY category", tw)}
+        enc_q = self._conn.execute(f"SELECT count(*) FROM telemetry_query {qw} {'AND' if qw else 'WHERE'} encounter_id IS NOT NULL", tw).fetchone()[0]
+        by_chan = {r[0] or "unknown": r[1] for r in self._conn.execute(f"SELECT channel, count(*) FROM telemetry_tool {qw} GROUP BY channel", tw)}
+        tools_ok = self._conn.execute(f"SELECT sum(ok), count(*) FROM telemetry_tool {qw}", tw).fetchone()
+        return {"neo4j_queries_by_category": by_cat, "neo4j_queries_with_encounter": enc_q,
+                "tool_calls_by_channel": by_chan, "tool_calls_ok": tools_ok[0] or 0, "tool_calls_total": tools_ok[1] or 0}
 
     def tool_telemetry(self, run_id: Optional[str] = None) -> list[dict[str, Any]]:
         q = "SELECT * FROM telemetry_tool" + (" WHERE run_id=?" if run_id else "") + " ORDER BY started_at"

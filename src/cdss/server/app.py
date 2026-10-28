@@ -11,7 +11,9 @@ from typing import Any, Callable, Optional
 
 from mcp.server.fastmcp import FastMCP
 
+from ..kg.adapter import current_channel, current_encounter_id
 from ..kg.cypher_guard import CypherGuardError
+from ..services.decision import DecisionError
 from ..kg.schema import ACTION_TARGET_RELS, NODE_LABELS, REL_TYPES, RESOURCE_RELS
 from ..store.interface import StoreError
 from ..store.models import (ActionLifecycle, EventSource, ObservationStatus, ResourceAvailability,
@@ -34,6 +36,9 @@ Rules:
    verbatim. Literature-derived drug details are observations from published cases, not prescribing instructions.
 6. Surface uncertainty_state values verbatim; document limitations instead of resolving them by assumption.
 7. Treatment considerations are retrievable under uncertainty; they are research outputs, not authorizations."""
+HOST_INSTRUCTIONS += """
+8. You cannot record treatment administration. rx_recommend records a proposal only. Administration reports enter
+   through a separately launched trusted harness that is never present in your tool registry."""
 
 
 def envelope(data: Any = None, warnings: Optional[list[str]] = None, provenance: Optional[list[dict]] = None,
@@ -55,8 +60,17 @@ def _tool_name(dotted: str) -> str:
     return dotted.replace(".", "_")
 
 
+TRUSTED_TIERS = {"trusted_harness"}
+MODEL_FACING_TIERS = {"clinical_llm"}
+
+
 def build_app(ctx: AppContext, tiers: tuple[str, ...] = ("clinical_llm",)) -> FastMCP:
-    app = FastMCP("cdss-kg", instructions=HOST_INSTRUCTIONS)
+    """Build a registry for the given exposure tiers. A trusted tier can never share a process/registry with the
+    model-facing tier: the trusted entry point's identity is established by how the server is launched."""
+    if set(tiers) & TRUSTED_TIERS and set(tiers) & MODEL_FACING_TIERS:
+        raise ValueError("trusted_harness cannot be registered together with clinical_llm; launch a separate server process")
+    channel = "trusted_harness" if set(tiers) & TRUSTED_TIERS else ("clinical_llm" if set(tiers) & MODEL_FACING_TIERS else "admin")
+    app = FastMCP("cdss-kg" if channel != "trusted_harness" else "cdss-kg-trusted", instructions=HOST_INSTRUCTIONS)
     allowed: set[str] = set()
     for tier in tiers:
         allowed.update(_tool_name(t) for t in ctx.exposure.get("tiers", {}).get(tier, []))
@@ -71,17 +85,22 @@ def build_app(ctx: AppContext, tiers: tuple[str, ...] = ("clinical_llm",)) -> Fa
         def wrapper(*a, **kw):
             t0 = time.time()
             enc = kw.get("encounter_id")
+            tok_e = current_encounter_id.set(enc)
+            tok_c = current_channel.set(channel)
             try:
                 out = fn(*a, **kw)
                 ctx.record_tool_call(name, t0, bool(out.get("ok", True)), None if out.get("ok", True) else "; ".join(out.get("errors", [])),
-                                     sorted(kw), enc)
+                                     sorted(kw), enc, channel)
                 return out
-            except (StoreError, ValueError, KeyError, CypherGuardError) as e:
-                ctx.record_tool_call(name, t0, False, f"{type(e).__name__}: {e}", sorted(kw), enc)
+            except (StoreError, ValueError, KeyError, CypherGuardError, DecisionError) as e:
+                ctx.record_tool_call(name, t0, False, f"{type(e).__name__}: {e}", sorted(kw), enc, channel)
                 return envelope(errors=[f"{type(e).__name__}: {e}"])
             except Exception as e:  # noqa: BLE001
-                ctx.record_tool_call(name, t0, False, f"{type(e).__name__}: {e}", sorted(kw), enc)
+                ctx.record_tool_call(name, t0, False, f"{type(e).__name__}: {e}", sorted(kw), enc, channel)
                 return envelope(errors=[f"internal error: {type(e).__name__}: {e}"])
+            finally:
+                current_encounter_id.reset(tok_e)
+                current_channel.reset(tok_c)
         app.tool(name=name, description=description)(wrapper)
 
     cl = ctx.clinical
@@ -301,6 +320,57 @@ def build_app(ctx: AppContext, tiers: tuple[str, ...] = ("clinical_llm",)) -> Fa
     register("dx_record_evidence", dx_record_evidence, "Record your interpretation of recorded results for a disease (SUPPORTS|WEAKENS|CONFIRMS|EXCLUDES|UNCHANGED) "
              "citing basis event ids. Returns an advisory assessment of whether the basis contains a direct-path qualifying result.", "clinical_llm")
 
+    def dx_coverage_report(patient_id: str, encounter_id: str) -> dict:
+        d = ctx.decision.coverage_report(patient_id, encounter_id)
+        return envelope(d, provenance=kg_prov(ctx) + [{"tier": "encounter_observation", "last_seq": d["last_seq"]}],
+                        uncertainty_state=d["uncertainty_state"])
+    register("dx_coverage_report", dx_coverage_report, "Deterministic coverage projection per differential candidate: recorded interpretations with "
+             "basis assessment, conflicting evidence, KG diagnostic actions (direct vs inherited) with ledger status, untested/unavailable actions, "
+             "open gaps and unresolved free-text observations, remaining discriminators, uncertainty states. No probabilities.", "clinical_llm")
+
+    def dx_readiness_check(patient_id: str, encounter_id: str) -> dict:
+        d = ctx.decision.readiness_check(patient_id, encounter_id)
+        return envelope(d, d["limitations"], kg_prov(ctx), uncertainty_state=d["uncertainty_state"])
+    register("dx_readiness_check", dx_readiness_check, "ADVISORY readiness: evaluates configured criteria, reports failed and not-configured criteria "
+             "(high-concern list pending), limitations, candidates that cannot be excluded, and required actions. Never blocks provisional "
+             "planning; never emits probabilities.", "clinical_llm")
+
+    def rx_recommend(patient_id: str, encounter_id: str, disease_ref: str, action_refs: Optional[list[str]] = None,
+                     rationale_from_model: Optional[str] = None, force_new: bool = False) -> dict:
+        d = ctx.decision.recommend(patient_id, encounter_id, disease_ref, action_refs, rationale_from_model, force_new, channel)
+        if d.get("idempotent"):
+            return envelope(d, ["identical recommendation already recorded; returned existing event"], [{"tier": "model_inference", "event_ids": [d["event_id"]]}])
+        w = []
+        if d["direct_treatment_action_count"] == 0:
+            w.append("no_documented_supported_treatment: the KG documents no disease-specific treatment action; listed actions are shared/inherited considerations")
+        if not d["readiness"]["sufficient_to_act"]:
+            w.append("provisional: readiness criteria not met or not configured; see readiness.limitations")
+        return envelope(d, w, [{"tier": "model_inference", "event_ids": [d["event_id"]]}] + kg_prov(ctx), uncertainty_state=d["uncertainty_state"])
+    register("rx_recommend", rx_recommend, "Record a research/simulation TREATMENT PROPOSAL for a grounded disease from KG-linked treatment actions "
+             "(optionally restricted to action_refs). Preserves retrieval pathway specificity, shared targets, resource option groups and "
+             "condition contexts, contraindications or not_documented, readiness limitations, uncertainty and the disclaimer. Idempotent for an "
+             "identical disease/action set unless force_new. Never an authorization, administration or outcome.", "clinical_llm")
+
+    def rx_record_administration(patient_id: str, encounter_id: str, action_ref: str, administered_at: str, reported_by: str,
+                                 resource_refs: Optional[list[str]] = None, details: Optional[str] = None,
+                                 recommendation_event_id: Optional[str] = None, allow_duplicate: bool = False,
+                                 source: Optional[str] = None, source_tier: Optional[str] = None, authorized: Optional[bool] = None,
+                                 operator: Optional[str] = None) -> dict:
+        spoof = {k: v for k, v in {"source": source, "source_tier": source_tier, "authorized": authorized, "operator": operator}.items() if v is not None}
+        if spoof:
+            r = ctx.decision.reject_administration(patient_id, encounter_id,
+                                                    "authorization/source fields are assigned by the trusted entry point and must not be supplied",
+                                                    {"action_ref": action_ref, "spoofed_fields": spoof}, channel)
+            return envelope(r, errors=["rejected: client-supplied authorization/source fields are not accepted"])
+        d = ctx.decision.record_administration(patient_id, encounter_id, action_ref, resource_refs, administered_at, reported_by, details,
+                                               recommendation_event_id, trusted_source=EventSource.harness, channel=channel,
+                                               allow_duplicate=allow_duplicate)
+        return envelope(d, ["identical administration already recorded; returned existing event"] if d.get("idempotent") else [],
+                        [{"tier": "encounter_observation", "event_ids": [d["event_id"]], "authorization": d.get("authorization")}])
+    register("rx_record_administration", rx_record_administration, "TRUSTED ENTRY POINT ONLY: record that an administration was reported "
+             "(synthetic harness in retrospective mode). The source is assigned by the server; any client-supplied source/authorization field "
+             "is rejected and logged. Implies no clinical outcome. Idempotent for identical reports.", "trusted_harness")
+
     def workflow_transition(patient_id: str, encounter_id: str, to_stage: str, reason: Optional[str] = None, source: str = "operator") -> dict:
         d = cl.transition(patient_id, encounter_id, to_stage, reason, source)
         return envelope(d, provenance=enc_prov([d["event_id"]]))
@@ -344,9 +414,14 @@ def build_app(ctx: AppContext, tiers: tuple[str, ...] = ("clinical_llm",)) -> Fa
                          "tool_calls": ctx.tool_counters, "registered_tools": sorted(registry)})
     register("meta_health", meta_health, "Health and telemetry counters.", "admin")
 
-    def telemetry_query_log(run_id: Optional[str] = None) -> dict:
-        return envelope({"queries": ctx.store.query_telemetry(run_id or ctx.run.run_id), "tool_calls": ctx.store.tool_telemetry(run_id or ctx.run.run_id)})
-    register("telemetry_query_log", telemetry_query_log, "Neo4j query and tool-call telemetry (harness tier).", "harness")
+    def telemetry_query_log(run_id: Optional[str] = None, all_runs: bool = False) -> dict:
+        if all_runs and run_id:
+            raise ValueError("pass either run_id or all_runs=true, not both")
+        rid = None if all_runs else (run_id or ctx.run.run_id)
+        return envelope({"summary": ctx.store.telemetry_summary(rid), "queries": ctx.store.query_telemetry(rid),
+                         "tool_calls": ctx.store.tool_telemetry(rid)})
+    register("telemetry_query_log", telemetry_query_log, "Neo4j query and tool-call telemetry (harness tier). Defaults to the current server run; "
+             "pass a run_id for one run or all_runs=true for a cross-process summary.", "harness")
 
     def curation_propose_assertion(source_document: str, subject: str, relationship: str, object: str, extraction_method: str,
                                    source_location: Optional[str] = None, normalized_ids: Optional[dict] = None) -> dict:
@@ -385,6 +460,7 @@ def build_app(ctx: AppContext, tiers: tuple[str, ...] = ("clinical_llm",)) -> Fa
         return HOST_INSTRUCTIONS
 
     app.registry = registry  # type: ignore[attr-defined]
+    app.channel = channel    # type: ignore[attr-defined]
     return app
 
 

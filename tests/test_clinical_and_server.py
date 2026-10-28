@@ -122,6 +122,19 @@ def test_ledger_differential_evidence_and_alternatives(ctx):
     assert all(c["code_version"] == ctx.run.code_version for c in trail["chain"])
 
 
+def test_propose_differential_accepts_documented_name_field(ctx):
+    pid, eid = _open(ctx)
+    result = ctx.clinical.propose_differential(pid, eid, [{"name": "Fungal keratitis", "rank": 1}])
+
+    assert result["rejected"] == []
+    assert result["differential"] == [{
+        "disease_ref": "CUdisease:005",
+        "name": "Fungal keratitis",
+        "rationale": None,
+        "rank": 1,
+    }]
+
+
 def test_encounter_isolation_through_ops(ctx):
     cl = ctx.clinical
     p1, e1 = _open(ctx, "P One")
@@ -168,6 +181,10 @@ def test_server_registry_tiers_and_envelope(ctx):
     tl = _call(app2, "telemetry_query_log")
     assert any(t["tool"] == "kg_actions_for_targets" for t in tl["data"]["tool_calls"])
     assert any(not t["ok"] for t in tl["data"]["tool_calls"])
+    all_tl = _call(app2, "telemetry_query_log", all_runs=True)
+    assert all_tl["ok"] and all_tl["data"]["summary"]["tool_calls_total"] >= len(tl["data"]["tool_calls"])
+    bad_tl = _call(app2, "telemetry_query_log", run_id="x", all_runs=True)
+    assert not bad_tl["ok"] and "either run_id" in bad_tl["errors"][0]
     v = _call(app2, "meta_vocabularies")
     assert "in_medkit" not in json.dumps(v["data"]) and "not_documented_in_source" in v["data"]["observation_status"]
     mk = _call(app2, "meta_kg_version")
