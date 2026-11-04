@@ -66,6 +66,7 @@ class UncertaintyState(StrEnum):
     diagnostic_test_unavailable = "diagnostic_test_unavailable"
     alternative_assessment_recommended = "alternative_assessment_recommended"
     no_documented_supported_treatment = "no_documented_supported_treatment"
+    no_further_case_information_available = "no_further_case_information_available"
     expert_review_required = "expert_review_required"
     urgent_escalation_required = "urgent_escalation_required"
     sufficient_to_act = "sufficient_to_act"
@@ -133,6 +134,8 @@ class EventType(StrEnum):
     escalation_acknowledged = "escalation_acknowledged"
     administration_recorded = "administration_recorded"
     administration_rejected = "administration_rejected"
+    plan_committed = "plan_committed"
+    case_finalized = "case_finalized"
     closure = "closure"
 
 
@@ -148,7 +151,21 @@ class ObservationCategory(StrEnum):
     history = "history"
     exam = "exam"
     phenotype = "phenotype"
+    treatment_report = "treatment_report"   # retrospective source fact about treatment given; never an administration event
+    outcome_report = "outcome_report"       # retrospective source fact about clinical course/outcome; never an inferred outcome
     other = "other"
+
+
+# Categories whose disclosure before a committed prospective plan contaminates the plan.
+DISCLOSURE_CATEGORIES = {ObservationCategory.treatment_report, ObservationCategory.outcome_report}
+
+
+class RecommendationStatus(StrEnum):
+    """What the committed prospective plan says about treatment. Any value is a valid commitment when limitations are explicit."""
+    recommended = "recommended"                    # at least one rx_recommend event is part of the plan
+    deferred = "deferred"                          # the model explicitly defers treatment pending stated information
+    escalated = "escalated"                        # the model explicitly hands the decision to expert review
+    no_kg_supported_plan = "no_kg_supported_plan"  # the KG documents no usable treatment path; stated as a limitation
 
 
 # ------------------------------------------------------------------ payloads
@@ -309,6 +326,61 @@ class EscalationAckPayload(BaseModel):
     acknowledged_by: str
 
 
+class ContaminationSnapshot(BaseModel):
+    """Whether treatment/outcome was disclosed before the first committed prospective plan. Derived, never client-supplied."""
+    contaminated_by_disclosed_treatment: bool = False
+    first_contaminating_event_id: Optional[str] = None
+    first_contaminating_seq: Optional[int] = None
+    first_contaminating_category: Optional[str] = None
+    preceded_by_treatment_disclosure: bool = False   # any treatment/outcome report before this event (also true post-commit)
+
+
+class PlanCommitPayload(BaseModel):
+    """Immutable prospective snapshot: what the CDSS proposed BEFORE the reported course was disclosed.
+    Stored as model_inference. basis_last_seq must equal the encounter's last_seq at commit time."""
+    basis_last_seq: int = Field(ge=1)
+    kg_fingerprint: Optional[str] = None
+    differential: list[DifferentialCandidate] = Field(default_factory=list)
+    recommendation_status: RecommendationStatus
+    recommendation_event_ids: list[str] = Field(default_factory=list)
+    recommendation_reason: Optional[str] = None       # required unless recommended
+    monitoring_action_refs: list[str] = Field(default_factory=list)
+    monitoring_gap: Optional[str] = None              # required when no monitoring action is proposed
+    uncertainty_states: list[UncertaintyState] = Field(default_factory=list)
+    readiness_snapshot: dict[str, Any] = Field(default_factory=dict)
+    contamination: ContaminationSnapshot = Field(default_factory=ContaminationSnapshot)
+    supersedes_plan_event_id: Optional[str] = None
+    rationale_from_model: Optional[str] = None
+    source_tier: ProvenanceTier = ProvenanceTier.model_inference
+
+    @model_validator(mode="after")
+    def _complete(self):
+        if self.recommendation_status == RecommendationStatus.recommended and not self.recommendation_event_ids:
+            raise ValueError("recommendation_status 'recommended' requires at least one rx_recommend event id")
+        if self.recommendation_status != RecommendationStatus.recommended and not (self.recommendation_reason and self.recommendation_reason.strip()):
+            raise ValueError(f"recommendation_status '{self.recommendation_status.value}' requires an explicit recommendation_reason")
+        if not self.monitoring_action_refs and not (self.monitoring_gap and self.monitoring_gap.strip()):
+            raise ValueError("a plan needs monitoring_action_refs or an explicit monitoring_gap")
+        return self
+
+
+class CaseFinalizePayload(BaseModel):
+    """Marks that the available case information has been processed. Distinct from decision readiness
+    (criteria pass/fail) and from encounter closure (no further events)."""
+    information_exhausted: bool
+    remaining_gaps: list[str] = Field(default_factory=list)
+    plan_event_id: Optional[str] = None
+    readiness_snapshot: dict[str, Any] = Field(default_factory=dict)
+    contamination: ContaminationSnapshot = Field(default_factory=ContaminationSnapshot)
+    summary_from_model: Optional[str] = None
+
+    @model_validator(mode="after")
+    def _gaps_when_not_exhausted(self):
+        if not self.information_exhausted and not self.remaining_gaps:
+            raise ValueError("information_exhausted=false requires the remaining decision-relevant gaps to be listed")
+        return self
+
+
 class ClosurePayload(BaseModel):
     closure_reason: str = Field(min_length=1)
 
@@ -335,6 +407,8 @@ PAYLOAD_MODELS: dict[EventType, type[BaseModel]] = {
     EventType.escalation_acknowledged: EscalationAckPayload,
     EventType.administration_recorded: AdministrationPayload,
     EventType.administration_rejected: AdministrationRejectedPayload,
+    EventType.plan_committed: PlanCommitPayload,
+    EventType.case_finalized: CaseFinalizePayload,
     EventType.closure: ClosurePayload,
 }
 
@@ -453,6 +527,14 @@ class DerivedState(BaseModel):
     administration_keys: dict[str, str] = Field(default_factory=dict)
     superseded_event_ids: list[str] = Field(default_factory=list)
     rejected_result_count: int = 0
+    # prospective checkpoint
+    plan_commits: list[dict[str, Any]] = Field(default_factory=list)   # every plan_committed event, oldest first
+    active_plan_event_id: Optional[str] = None                        # latest commit
+    first_plan_seq: Optional[int] = None                               # the commit that counts for contamination
+    treatment_disclosures: list[dict[str, Any]] = Field(default_factory=list)  # treatment_report/outcome_report observations
+    contamination: ContaminationSnapshot = Field(default_factory=ContaminationSnapshot)
+    finalized: bool = False
+    finalization: Optional[dict[str, Any]] = None
     audit: list[dict[str, Any]] = Field(default_factory=list)  # ordered pointers (seq, event_id, type)
     state_hash: Optional[str] = None
 

@@ -15,8 +15,8 @@ from .derive import derive_state
 from .interface import (EncounterClosed, IllegalTransition, InvalidEvent, IsolationViolation, NotFound, Store,
                         StoreError)
 from .models import (DerivedState, Encounter, EncounterMode, Event, EventInput, EventSource, EventType,
-                     LEGAL_TRANSITIONS, OperatorProfile, Patient, PatientFieldChange, ReviewQueueItem,
-                     WorkflowStage, WorkflowTransitionPayload, new_id, utcnow)
+                     LEGAL_TRANSITIONS, OperatorProfile, Patient, PatientFieldChange, PlanCommitPayload,
+                     ReviewQueueItem, WorkflowStage, WorkflowTransitionPayload, new_id, utcnow)
 
 SCHEMA_VERSION = 3
 
@@ -239,6 +239,21 @@ class SQLiteStore(Store):
             target = payload_model.target_event_id  # type: ignore[attr-defined]
             if not any(p.event_id == target for p in prior):
                 raise InvalidEvent("correction target event does not exist in this encounter")
+        if ev.type == EventType.plan_committed:
+            pc: PlanCommitPayload = payload_model  # type: ignore[assignment]
+            current_seq = prior[-1].seq if prior else 0
+            if pc.basis_last_seq != current_seq:
+                raise InvalidEvent(f"plan basis_last_seq {pc.basis_last_seq} does not match the encounter's last_seq {current_seq}; "
+                                   "the snapshot must be taken from current state")
+            known = {p.event_id: p for p in prior}
+            for rid in pc.recommendation_event_ids:
+                if rid not in known or known[rid].type != EventType.recommendation:
+                    raise InvalidEvent(f"recommendation_event_id {rid} is not a recommendation event in this encounter")
+            if pc.supersedes_plan_event_id and (pc.supersedes_plan_event_id not in known
+                                                or known[pc.supersedes_plan_event_id].type != EventType.plan_committed):
+                raise InvalidEvent("supersedes_plan_event_id is not a plan_committed event in this encounter")
+        if enc.mode == EncounterMode.retrospective_benchmark:
+            self._benchmark_gates(ev, payload_model, state)
         if ev.supersedes_event_id and not any(p.event_id == ev.supersedes_event_id for p in prior):
             raise InvalidEvent("supersedes_event_id does not exist in this encounter")
         seq = (prior[-1].seq + 1) if prior else 1
@@ -257,6 +272,28 @@ class SQLiteStore(Store):
         if ev.type == EventType.closure:
             c.execute("UPDATE encounter SET closed_at=? WHERE encounter_id=?", (event.ts.isoformat(), enc.encounter_id))
         return event
+
+    @staticmethod
+    def _benchmark_gates(ev: EventInput, payload_model, state: Optional[DerivedState]) -> None:
+        """Prospective-checkpoint gates. Active only in retrospective_benchmark (development) mode so that other
+        encounter modes keep the plain stage graph. Rejections are instructive: the model can repair and retry."""
+        has_plan = bool(state and state.active_plan_event_id)
+        if ev.type == EventType.workflow_transition:
+            to = payload_model.to_stage
+            if to == WorkflowStage.treatment and not has_plan:
+                raise IllegalTransition("entering 'treatment' requires a committed prospective plan: call kg_treatments_for_disease, "
+                                        "dx_readiness_check, rx_recommend (or decide deferred/escalated/no_kg_supported_plan), then plan_commit")
+            if to == WorkflowStage.monitoring:
+                plan = state.plan_commits[-1] if has_plan else None
+                if plan is None or not (plan["monitoring_action_refs"] or plan["monitoring_gap"]):
+                    raise IllegalTransition("entering 'monitoring' requires a committed plan with monitoring_action_refs or an explicit "
+                                            "monitoring_gap (plan_commit)")
+        if ev.type == EventType.case_finalized and not has_plan:
+            raise InvalidEvent("case_finalize requires a committed prospective plan first (plan_commit); a deferred, escalated or "
+                               "no_kg_supported_plan commitment is acceptable when its limitations are stated")
+        if ev.type == EventType.closure and not (state and state.finalized):
+            raise InvalidEvent("closure requires case_finalize first: finalization records information exhaustion and the readiness "
+                               "snapshot separately from closing the encounter")
 
     def append_event(self, patient_id: str, encounter_id: str, event: EventInput,
                      code_version: Optional[str] = None) -> Event:

@@ -6,6 +6,7 @@ import pytest
 
 from cdss.kg.reader import FixtureKGReader
 from cdss.server.app import build_app
+from cdss.server.app import HOST_INSTRUCTIONS
 from cdss.server.context import build_context
 from cdss.services.clinical import ClinicalError
 from cdss.settings import Settings
@@ -52,8 +53,8 @@ def test_intake_statuses_lookup_and_longitudinal_history(ctx):
     cl.patient_update(p["patient_id"], {"current_medications": ["synthetic drop"]}, reason="patient reported at visit")
     hist = ctx.store.patient_history(p["patient_id"])
     assert hist[0].previous_fields["current_medications"]["status"] == "not_documented_in_source"
-    e1 = cl.encounter_open(p["patient_id"], presenting_complaint="first")
-    cl.encounter_close(p["patient_id"], e1["encounter_id"], "done")
+    e1 = cl.encounter_open(p["patient_id"], mode="live", presenting_complaint="first")
+    cl.encounter_close(p["patient_id"], e1["encounter_id"], "done")      # live mode: no checkpoint gates
     e2 = cl.encounter_open(p["patient_id"], presenting_complaint="second")
     view = cl.patient_lookup(patient_id=p["patient_id"])["patient"]
     assert len(view["prior_encounters"]) == 2 and "not current observations" in view["note"]
@@ -191,3 +192,12 @@ def test_server_registry_tiers_and_envelope(ctx):
     assert mk["data"]["kg_account"] == {"using_readonly_account": False, "readonly_username": None, "live_adapter": False}
     sch = _call(app2, "kg_schema")
     assert "ASSESSES_AaP" in sch["data"]["relationship_types"] and "literature_treatment_context" not in json.dumps(sch["data"])
+
+
+def test_host_contract_starts_new_case_and_forbids_external_retrieval():
+    assert "call patient_create" in HOST_INSTRUCTIONS
+    assert "server generates the" in HOST_INSTRUCTIONS
+    assert "Do not browse the web" in HOST_INSTRUCTIONS
+    assert "search PubMed" in HOST_INSTRUCTIONS
+    assert "return encounter_state and audit_trail" in HOST_INSTRUCTIONS
+    assert "CASE_ASSESSMENT_COMPLETE" in HOST_INSTRUCTIONS

@@ -51,6 +51,13 @@ class TermIndex:
                 for key in ("name", "canonical_name", "generic_name"):
                     if n.props.get(key):
                         names.extend(name_variants(str(n.props[key])))
+                # Optional KG-authored lexical variants affect grounding only; they never create clinical facts.
+                for key in ("aliases", "synonyms"):
+                    raw = n.props.get(key)
+                    values = raw if isinstance(raw, list) else str(raw).split("|") if raw else []
+                    for value in values:
+                        if str(value).strip():
+                            names.extend(name_variants(str(value)))
                 toks = set()
                 for nm in names:
                     toks.update(t for t in nm.replace("/", " ").replace("(", " ").replace(")", " ").split() if len(t) > 1)
@@ -72,6 +79,26 @@ class TermIndex:
             best = max(best, j)
         return round(best, 4)
 
+    @staticmethod
+    def _tokens(value: str) -> list[str]:
+        return [t for t in value.replace("/", " ").replace("(", " ").replace(")", " ").split() if len(t) > 1]
+
+    @staticmethod
+    def _embedded_name(q_tokens: list[str], name_tokens: list[str]) -> bool:
+        """True only for a complete, contiguous KG name inside a longer clinical phrase."""
+        if len(name_tokens) < 2 or len(name_tokens) > len(q_tokens):
+            return False
+        width = len(name_tokens)
+        return any(q_tokens[i:i + width] == name_tokens for i in range(len(q_tokens) - width + 1))
+
+    @staticmethod
+    def _head_compatible(q_tokens: list[str], e: _Entry) -> bool:
+        """Prevent high character similarity from changing the clinical head noun (defect -> edema)."""
+        if not q_tokens:
+            return False
+        q_head = q_tokens[-1].removesuffix("s")
+        return any(TermIndex._tokens(nm) and TermIndex._tokens(nm)[-1].removesuffix("s") == q_head for nm in e.names)
+
     def resolve(self, text: str, node_type: str = "any", top_k: int = 5, threshold: float = 0.85) -> list[Candidate]:
         labels = LABEL_GROUPS.get(node_type, [node_type])
         ident = normalize_identifier(text)
@@ -80,14 +107,18 @@ class TermIndex:
             if any(l in n.labels for l in labels):
                 return [Candidate(n.ref, n.name, n.labels, 1.0, "exact_identifier", True)]
         q = normalize_name(text)
-        qt = set(t for t in q.replace("/", " ").split() if len(t) > 1)
+        q_tokens = self._tokens(q)
+        qt = set(q_tokens)
         exact: list[Candidate] = []
+        embedded: list[Candidate] = []
         scored: list[tuple[float, _Entry]] = []
         for label in labels:
             for e in self.entries.get(label, []):
                 if q in e.names:
                     kind = "exact_name" if q == normalize_name(e.node.name) else "variant"
                     exact.append(Candidate(e.node.ref, e.node.name, e.node.labels, 1.0, kind, True))
+                elif any(self._embedded_name(q_tokens, self._tokens(nm)) for nm in e.names):
+                    embedded.append(Candidate(e.node.ref, e.node.name, e.node.labels, 0.99, "embedded_name", True))
                 else:
                     s = self._score(q, qt, e)
                     if s >= 0.5:
@@ -104,6 +135,17 @@ class TermIndex:
             for c in exact:
                 c.matched, c.ambiguous = False, True
             return exact[:top_k]
+        # A complete multi-token KG name inside a longer disclosed phrase is safer than fuzzy similarity.
+        seen, uniq = set(), []
+        for c in embedded:
+            if c.ref not in seen:
+                seen.add(c.ref); uniq.append(c)
+        if len(uniq) == 1:
+            return uniq
+        if len(uniq) > 1:
+            for c in uniq:
+                c.matched, c.ambiguous = False, True
+            return uniq[:top_k]
         scored.sort(key=lambda t: (-t[0], t[1].node.name))
         out: list[Candidate] = []
         for s, e in scored[:top_k]:
@@ -111,7 +153,8 @@ class TermIndex:
                 continue
             seen.add(e.node.ref)
             out.append(Candidate(e.node.ref, e.node.name, e.node.labels, s, "lexical", False))
-        above = [c for c in out if c.score >= threshold]
+        entries_by_ref = {e.node.ref: e for label in labels for e in self.entries.get(label, [])}
+        above = [c for c in out if c.score >= threshold and self._head_compatible(q_tokens, entries_by_ref[c.ref])]
         if len(above) == 1 and (len(out) == 1 or out[1].score < threshold):
             above[0].matched = True
         elif len(above) > 1:

@@ -307,5 +307,7 @@ class ClinicalOps:
 
 
 def _summ(p: dict) -> dict:
-    keys = ("text", "status", "action_ref", "documentation_status", "verdict", "disease_ref", "to_stage", "states", "reason", "action_refs")
+    keys = ("text", "category", "status", "action_ref", "documentation_status", "verdict", "disease_ref", "to_stage", "states", "reason",
+            "action_refs", "recommendation_status", "recommendation_event_ids", "monitoring_action_refs", "monitoring_gap", "basis_last_seq",
+            "information_exhausted", "remaining_gaps")
     return {k: p[k] for k in keys if k in p}

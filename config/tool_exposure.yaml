@@ -40,6 +40,8 @@ tiers:
     - dx.coverage_report        # Step 5
     - dx.readiness_check        # Step 5
     - rx.recommend              # Step 5
+    - plan.commit               # prospective checkpoint: immutable plan snapshot before the reported course is disclosed
+    - case.finalize             # prospective checkpoint: information exhaustion, separate from readiness and closure
     - workflow.transition
     - workflow.escalate
     - workflow.set_uncertainty

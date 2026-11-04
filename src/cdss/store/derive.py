@@ -4,9 +4,9 @@ from __future__ import annotations
 import hashlib
 import json
 
-from .models import (ActionLedgerEntry, ActionLifecycle, DerivedState, Encounter, Event, EventType,
-                     EvidenceRecord, ObservationRecord, PAYLOAD_MODELS, ResultDocumentationStatus,
-                     ResultRecord, WorkflowStage)
+from .models import (ActionLedgerEntry, ActionLifecycle, DISCLOSURE_CATEGORIES, DerivedState, Encounter, Event,
+                     EventType, EvidenceRecord, ObservationCategory, ObservationRecord, PAYLOAD_MODELS,
+                     ResultDocumentationStatus, ResultRecord, WorkflowStage)
 
 
 def _canon(obj) -> str:
@@ -16,6 +16,19 @@ def _canon(obj) -> str:
 def observation_key(grounded_ref, text: str) -> str:
     from ..kg.normalize import normalize_name
     return grounded_ref or f"text:{normalize_name(text)}"
+
+
+def _note_disclosure(st: DerivedState, ev: Event, category: ObservationCategory, text: str) -> None:
+    """A treatment_report/outcome_report is a retrospective source fact. Recorded before the first committed
+    prospective plan it contaminates the run; recorded after, it is legitimate documentation of the actual course."""
+    st.treatment_disclosures.append({"event_id": ev.event_id, "seq": ev.seq, "category": category.value, "text": text,
+                                     "before_first_plan": st.first_plan_seq is None})
+    st.contamination.preceded_by_treatment_disclosure = True
+    if st.first_plan_seq is None and not st.contamination.contaminated_by_disclosed_treatment:
+        st.contamination.contaminated_by_disclosed_treatment = True
+        st.contamination.first_contaminating_event_id = ev.event_id
+        st.contamination.first_contaminating_seq = ev.seq
+        st.contamination.first_contaminating_category = category.value
 
 
 def derive_state(encounter: Encounter, events: list[Event]) -> DerivedState:
@@ -38,6 +51,8 @@ def derive_state(encounter: Encounter, events: list[Event]) -> DerivedState:
             st.observations[key] = ObservationRecord(key=key, text=p.text, category=p.category, status=p.status,
                                                      grounded_ref=p.grounded_ref, event_id=ev.event_id,
                                                      grounding_status=(p.grounding or {}).get("status"))
+            if p.category in DISCLOSURE_CATEGORIES:
+                _note_disclosure(st, ev, p.category, p.text)
         elif t == EventType.result:
             entry = st.actions.setdefault(p.action_ref, ActionLedgerEntry(action_ref=p.action_ref,
                                                                            lifecycle=ActionLifecycle.proposed))
@@ -74,7 +89,9 @@ def derive_state(encounter: Encounter, events: list[Event]) -> DerivedState:
             st.uncertainty_states = list(p.states)
         elif t == EventType.recommendation:
             st.recommendations.append({"event_id": ev.event_id, "kind": p.kind, "content": p.content,
-                                       "source_tier": p.source_tier.value, "idempotency_key": p.idempotency_key})
+                                       "source_tier": p.source_tier.value, "idempotency_key": p.idempotency_key,
+                                       "contaminated_by_disclosed_treatment": st.contamination.contaminated_by_disclosed_treatment,
+                                       "preceded_by_treatment_disclosure": bool(st.treatment_disclosures)})
             if p.idempotency_key:
                 st.recommendation_keys.setdefault(p.idempotency_key, ev.event_id)
             # a recommendation PROPOSES actions; it never completes them
@@ -106,6 +123,9 @@ def derive_state(encounter: Encounter, events: list[Event]) -> DerivedState:
                     data.update({k: v for k, v in p.correction.items() if k in ("status", "text", "category")})
                     data["superseded_by"] = ev.event_id
                     st.observations[key] = ObservationRecord.model_validate(data)
+                    new_cat = st.observations[key].category
+                    if new_cat in DISCLOSURE_CATEGORIES and rec.category not in DISCLOSURE_CATEGORIES:
+                        _note_disclosure(st, ev, new_cat, st.observations[key].text)
             if target is not None and target.type == EventType.result:
                 tp = PAYLOAD_MODELS[EventType.result].model_validate(target.payload)
                 entry = st.actions.get(tp.action_ref)
@@ -125,6 +145,22 @@ def derive_state(encounter: Encounter, events: list[Event]) -> DerivedState:
                 if e["event_id"] == p.escalation_event_id:
                     e["acknowledged"] = True
                     e["acknowledged_by"] = p.acknowledged_by
+        elif t == EventType.plan_committed:
+            commit = {"event_id": ev.event_id, "seq": ev.seq, "basis_last_seq": p.basis_last_seq,
+                      "recommendation_status": p.recommendation_status.value, "recommendation_event_ids": list(p.recommendation_event_ids),
+                      "monitoring_action_refs": list(p.monitoring_action_refs), "monitoring_gap": p.monitoring_gap,
+                      "supersedes_plan_event_id": p.supersedes_plan_event_id, "kg_fingerprint": p.kg_fingerprint,
+                      "contaminated_by_disclosed_treatment": st.contamination.contaminated_by_disclosed_treatment,
+                      "preceded_by_treatment_disclosure": bool(st.treatment_disclosures),
+                      "is_first_plan": st.first_plan_seq is None}
+            if st.first_plan_seq is None:
+                st.first_plan_seq = ev.seq
+            st.plan_commits.append(commit)
+            st.active_plan_event_id = ev.event_id
+        elif t == EventType.case_finalized:
+            st.finalized = True
+            st.finalization = {"event_id": ev.event_id, "seq": ev.seq, "information_exhausted": p.information_exhausted,
+                               "remaining_gaps": list(p.remaining_gaps), "plan_event_id": p.plan_event_id}
         elif t == EventType.closure:
             st.closed = True
             st.stage = WorkflowStage.closure

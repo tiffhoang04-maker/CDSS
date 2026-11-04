@@ -138,7 +138,15 @@ def test_results_corrections_closure_and_replay(store):
     evs = store.list_events(p.patient_id, e.encounter_id)
     enc = store.get_encounter(p.patient_id, e.encounter_id)
     assert derive_state(enc, evs).state_hash == derive_state(enc, list(reversed(evs))).state_hash
-    # closure
+    # closure in retrospective_benchmark mode needs the prospective checkpoint first
+    with pytest.raises(InvalidEvent):
+        a(p.patient_id, e.encounter_id, ev(EventType.closure, {"closure_reason": "fixture complete"}))
+    seq = store.get_state(p.patient_id, e.encounter_id).last_seq
+    a(p.patient_id, e.encounter_id, ev(EventType.plan_committed, {"basis_last_seq": seq, "recommendation_status": "deferred",
+                                                                  "recommendation_reason": "fixture defers", "monitoring_gap": "fixture gap"},
+                                       EventSource.model))
+    a(p.patient_id, e.encounter_id, ev(EventType.case_finalized, {"information_exhausted": True}, EventSource.model))
+    evs = store.list_events(p.patient_id, e.encounter_id)
     a(p.patient_id, e.encounter_id, ev(EventType.closure, {"closure_reason": "fixture complete"}))
     with pytest.raises(EncounterClosed):
         a(p.patient_id, e.encounter_id, ev(EventType.gap_identified, {"description": "late"}))

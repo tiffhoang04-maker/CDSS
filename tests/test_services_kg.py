@@ -176,6 +176,27 @@ def test_grounding(reader):
     assert idx.resolve("Fungal keratitis", "action") == [] or not any(c.matched for c in idx.resolve("Fungal keratitis", "action"))
 
 
+def test_grounding_embedded_names_and_head_noun_guard():
+    from cdss.kg.reader import FixtureKGReader
+    reader = FixtureKGReader({"nodes": [
+        {"labels": ["Phenotype"], "props": {"name": "Anterior Chamber Cells", "hpo_id": "HP:0025560"}},
+        {"labels": ["Phenotype"], "props": {"name": "Corneal Epithelial Edema"}},
+        {"labels": ["Phenotype"], "props": {"name": "Persistent epithelial defect",
+                                                   "aliases": ["persistent non-healing corneal epithelial defect"]}},
+    ], "edges": []})
+    idx = TermIndex(reader)
+
+    embedded = idx.resolve("anterior chamber cells and flare", "phenotype")
+    assert embedded[0].ref == "HP:0025560" and embedded[0].matched and embedded[0].match_kind == "embedded_name"
+    ped = idx.resolve("bilateral persistent epithelial defect after surgery", "phenotype")
+    assert ped[0].ref == "name:persistent epithelial defect" and ped[0].matched
+    alias = idx.resolve("persistent non-healing corneal epithelial defect", "phenotype")
+    assert alias[0].ref == "name:persistent epithelial defect" and alias[0].matched and alias[0].match_kind == "variant"
+    misleading = idx.resolve("corneal epithelial defect", "phenotype")
+    edema = next(c for c in misleading if c.ref == "name:corneal epithelial edema")
+    assert edema.score >= 0.85 and not edema.matched
+
+
 def test_result_schema_validation():
     cfg = Path(__file__).resolve().parents[1] / "config"
     rs = ResultSchemaRegistry.from_yaml(cfg / "result_schemas.yaml")

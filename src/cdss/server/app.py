@@ -16,8 +16,8 @@ from ..kg.cypher_guard import CypherGuardError
 from ..services.decision import DecisionError
 from ..kg.schema import ACTION_TARGET_RELS, NODE_LABELS, REL_TYPES, RESOURCE_RELS
 from ..store.interface import StoreError
-from ..store.models import (ActionLifecycle, EventSource, ObservationStatus, ResourceAvailability,
-                            ResultDocumentationStatus, UncertaintyState, WorkflowStage, LEGAL_TRANSITIONS)
+from ..store.models import (ActionLifecycle, EventSource, ObservationCategory, ObservationStatus, RecommendationStatus,
+                            ResourceAvailability, ResultDocumentationStatus, UncertaintyState, WorkflowStage, LEGAL_TRANSITIONS)
 from .context import AppContext
 
 HOST_INSTRUCTIONS = """You are the clinical reasoning component of a research clinical decision support system for
@@ -38,7 +38,44 @@ Rules:
 7. Treatment considerations are retrievable under uncertainty; they are research outputs, not authorizations."""
 HOST_INSTRUCTIONS += """
 8. You cannot record treatment administration. rx_recommend records a proposal only. Administration reports enter
-   through a separately launched trusted harness that is never present in your tool registry."""
+   through a separately launched trusted harness that is never present in your tool registry.
+9. When the user presents a new patient case, start the longitudinal record unless the user explicitly requests a
+   read-only consultation. If no existing patient identifier is supplied, call patient_create (the server generates the
+   stable identifier), then encounter_open. Record every disclosed fact in the encounter before using it in reasoning.
+   On later turns, record the newly disclosed observations, completed non-therapy assessments and assessment results
+   before updating the differential. Never withhold registration merely because the user did not supply an identifier.
+10. Use only this CDSS MCP server and facts supplied in the conversation for case assessment. Do not browse the web,
+   search PubMed, call another MCP server or connector, or use unstated background facts to fill a KG gap. Report the
+   gap and continue with explicit uncertainty. Client configuration must enforce this boundary as well.
+11. Do not reconstruct a publication or ask for an exhaustive case-report history. Ask only a short, prioritized set
+   of missing facts that could change the next assessment, differential or action. Once the supplied evidence supports
+   a grounded working assessment and next-step plan, proceed with documented limitations instead of repeatedly asking
+   for exact regimens, intervals, susceptibility values or follow-up details.
+12. Do not claim that the KG lacks a concept or relationship from an unsuccessful fuzzy lookup alone. Try the canonical
+   resolver and the relevant KG retrieval tool; distinguish an absent concept from an existing concept with no linked
+   actions, and distinguish both from an unresolved phrase.
+13. A retrospective treatment report may be recorded verbatim as history, but the clinical registry cannot turn it into
+   an administration event. At the end of a completed development case, return encounter_state and audit_trail, state
+   remaining decision-relevant gaps, and stop asking questions when no unresolved gap would change the assessment or
+   proposed next actions. End that final response with the exact marker `CASE_ASSESSMENT_COMPLETE`.
+14. Prospective checkpoint (required in retrospective_benchmark mode). Never ask what treatment was given or how the case
+   turned out until you have committed a plan. Once diagnostic results are recorded: record evidence (dx_record_evidence),
+   run dx_coverage_report and dx_readiness_check, retrieve kg_treatments_for_disease for the leading candidate(s), then
+   either call rx_recommend or decide explicitly to defer, escalate or state that the KG supports no plan. Propose a
+   monitoring action (action_propose) or state an explicit monitoring gap. Then call plan_commit. The server rejects
+   the transition to treatment or monitoring and the final closure until this is done. A provisional plan with
+   sufficient_to_act=false is valid when its limitations are stated.
+15. Record the reported course only after plan_commit, as observations with category treatment_report (what was given)
+   or outcome_report (what happened). These are retrospective source facts, never administration events, and they
+   never change the committed plan. If the user volunteers treatment or outcome before you have committed, record it
+   under those categories anyway: the server marks the run contaminated_by_disclosed_treatment and that honesty is
+   required.
+16. Finish with case_finalize (information_exhausted true/false plus remaining gaps), then encounter_close. Report case
+   completion, decision readiness and encounter closure as three separate statements. An unconfigured readiness
+   criterion is a limitation; it does not mean more case information exists or is obtainable.
+17. Tool economy: obs_submit already grounds each observation and returns grounded_ref and candidates; do not re-resolve
+   the same phrases with resolve_phenotype/resolve_term. Omit mapped_value in obs_submit_result unless the action's
+   result schema exposes KG output_params. Request audit_trail once, at the end."""
 
 
 def envelope(data: Any = None, warnings: Optional[list[str]] = None, provenance: Optional[list[dict]] = None,
@@ -115,7 +152,8 @@ def build_app(ctx: AppContext, tiers: tuple[str, ...] = ("clinical_llm",)) -> Fa
 
     def patient_create(fields: Optional[dict] = None, source: str = "operator") -> dict:
         return envelope(cl.patient_create(fields, source))
-    register("patient_create", patient_create, "Register a new patient. Only a stable id is required; fields are optional and may be "
+    register("patient_create", patient_create, "Register a new patient and generate its stable patient_id. No caller-supplied id or "
+             "field is required; fields are optional and may be "
              "raw values or {status, value} with status in not_yet_asked|unknown|reported|explicitly_absent|not_documented_in_source.", "clinical_llm")
 
     def patient_update(patient_id: str, fields: dict, reason: str, source: str = "operator") -> dict:
@@ -134,7 +172,8 @@ def build_app(ctx: AppContext, tiers: tuple[str, ...] = ("clinical_llm",)) -> Fa
 
     def encounter_close(patient_id: str, encounter_id: str, closure_reason: str, source: str = "operator") -> dict:
         return envelope(cl.encounter_close(patient_id, encounter_id, closure_reason, source))
-    register("encounter_close", encounter_close, "Close an encounter; no further events are accepted.", "clinical_llm")
+    register("encounter_close", encounter_close, "Close an encounter; no further events are accepted. In retrospective_benchmark mode, "
+             "case_finalize must be recorded first.", "clinical_llm")
 
     def encounter_events(patient_id: str, encounter_id: str, since_seq: int = 0) -> dict:
         evs = ctx.store.list_events(patient_id, encounter_id, since_seq)
@@ -150,9 +189,11 @@ def build_app(ctx: AppContext, tiers: tuple[str, ...] = ("clinical_llm",)) -> Fa
         d = cl.submit_observations(patient_id, encounter_id, observations, source)
         w = [f"{len(d['unresolved'])} observation(s) could not be grounded to a KG node; recorded as text"] if d["unresolved"] else []
         return envelope(d, w, enc_prov([r["event_id"] for r in d["recorded"]]))
-    register("obs_submit", obs_submit, "Record observations (each: text, category symptom|history|exam|phenotype|other, status "
-             "unknown|not_yet_assessed|reported_present|reported_absent|unable_to_obtain|not_documented_in_source, reported_by, observed_at?). "
-             "Grounded to KG phenotypes/diseases when possible; unresolved items are returned. Source must be factual (operator|patient_report|harness).",
+    register("obs_submit", obs_submit, "Record observations (each: text, category symptom|history|exam|phenotype|treatment_report|outcome_report|other, "
+             "status unknown|not_yet_assessed|reported_present|reported_absent|unable_to_obtain|not_documented_in_source, reported_by, observed_at?). "
+             "Grounded to KG phenotypes/diseases when possible; the response already carries grounded_ref and candidates, so do not re-resolve the "
+             "same phrases. treatment_report/outcome_report are retrospective source facts about the reported course (never administration events); "
+             "recorded before plan_commit they mark the run contaminated_by_disclosed_treatment. Source must be factual (operator|patient_report|harness).",
              "clinical_llm")
 
     def obs_submit_result(patient_id: str, encounter_id: str, action_ref: str, documentation_status: str,
@@ -168,6 +209,7 @@ def build_app(ctx: AppContext, tiers: tuple[str, ...] = ("clinical_llm",)) -> Fa
         return envelope(d, provenance=enc_prov([d["event_id"]]))
     register("obs_submit_result", obs_submit_result, "Record an assessment result for a KG action. verbatim_result is preserved as given; "
              "documentation_status no_result|result_recorded|inconclusive|pending; optional structured fields per result family; "
+             "omit mapped_value unless the action's result schema exposes KG output_params; "
              "invalid submissions are rejected (never coerced). Therapies take no result value.", "clinical_llm")
 
     def obs_correct(patient_id: str, encounter_id: str, target_event_id: str, correction: dict, reason: str, source: str = "operator") -> dict:
@@ -345,11 +387,40 @@ def build_app(ctx: AppContext, tiers: tuple[str, ...] = ("clinical_llm",)) -> Fa
             w.append("no_documented_supported_treatment: the KG documents no disease-specific treatment action; listed actions are shared/inherited considerations")
         if not d["readiness"]["sufficient_to_act"]:
             w.append("provisional: readiness criteria not met or not configured; see readiness.limitations")
+        if d.get("contaminated_by_disclosed_treatment"):
+            w.append("contaminated_by_disclosed_treatment: a treatment/outcome report was recorded before any committed plan; this proposal "
+                     "cannot be evaluated as independent")
         return envelope(d, w, [{"tier": "model_inference", "event_ids": [d["event_id"]]}] + kg_prov(ctx), uncertainty_state=d["uncertainty_state"])
     register("rx_recommend", rx_recommend, "Record a research/simulation TREATMENT PROPOSAL for a grounded disease from KG-linked treatment actions "
              "(optionally restricted to action_refs). Preserves retrieval pathway specificity, shared targets, resource option groups and "
              "condition contexts, contraindications or not_documented, readiness limitations, uncertainty and the disclaimer. Idempotent for an "
              "identical disease/action set unless force_new. Never an authorization, administration or outcome.", "clinical_llm")
+
+    def plan_commit(patient_id: str, encounter_id: str, recommendation_status: str, recommendation_event_ids: Optional[list[str]] = None,
+                    recommendation_reason: Optional[str] = None, monitoring_action_refs: Optional[list[str]] = None,
+                    monitoring_gap: Optional[str] = None, rationale_from_model: Optional[str] = None) -> dict:
+        d = ctx.decision.plan_commit(patient_id, encounter_id, recommendation_status, recommendation_event_ids, recommendation_reason,
+                                     monitoring_action_refs, monitoring_gap, rationale_from_model)
+        w = d.pop("warnings", [])
+        return envelope(d, w, [{"tier": "model_inference", "event_ids": [d["event_id"]]}] + kg_prov(ctx), uncertainty_state=d["uncertainty_states"])
+    register("plan_commit", plan_commit, "Commit the PROSPECTIVE plan before the reported course is disclosed. recommendation_status "
+             "recommended|deferred|escalated|no_kg_supported_plan (non-recommended statuses need recommendation_reason); recommendation_event_ids "
+             "cite rx_recommend events; monitoring_action_refs (KG actions) or an explicit monitoring_gap is required. Snapshots basis_last_seq, "
+             "KG fingerprint, differential, uncertainty, readiness and contamination status. Immutable; a later commit supersedes but the first "
+             "remains the answer of record. Does not require sufficient_to_act. Gates treatment/monitoring transitions in benchmark mode.", "clinical_llm")
+
+    def case_finalize(patient_id: str, encounter_id: str, information_exhausted: bool, remaining_gaps: Optional[list[str]] = None,
+                      summary_from_model: Optional[str] = None) -> dict:
+        d = ctx.decision.case_finalize(patient_id, encounter_id, information_exhausted, remaining_gaps, summary_from_model)
+        w = []
+        if d["contamination"]["contaminated_by_disclosed_treatment"]:
+            w.append("contaminated_by_disclosed_treatment: the prospective plan was committed after a treatment/outcome disclosure")
+        if not d["decision_readiness"]["sufficient_to_act"]:
+            w.append("decision readiness not sufficient_to_act (advisory; does not block finalization or closure)")
+        return envelope(d, w, [{"tier": "model_inference", "event_ids": [d["event_id"]]}], uncertainty_state=d["uncertainty_state"])
+    register("case_finalize", case_finalize, "Record that the available case information has been processed (information_exhausted true/false with "
+             "remaining_gaps). Returns case_completion, decision_readiness, prospective_plan, contamination and encounter_closure as separate "
+             "sections. Requires a committed plan in benchmark mode; never requires sufficient_to_act. Call encounter_close afterwards.", "clinical_llm")
 
     def rx_record_administration(patient_id: str, encounter_id: str, action_ref: str, administered_at: str, reported_by: str,
                                  resource_refs: Optional[list[str]] = None, details: Optional[str] = None,
@@ -375,7 +446,8 @@ def build_app(ctx: AppContext, tiers: tuple[str, ...] = ("clinical_llm",)) -> Fa
         d = cl.transition(patient_id, encounter_id, to_stage, reason, source)
         return envelope(d, provenance=enc_prov([d["event_id"]]))
     register("workflow_transition", workflow_transition, "Move the encounter stage (intake→assessment→differential→treatment→monitoring→follow_up→closure; "
-             "escalation from any stage). Illegal transitions are rejected.", "clinical_llm")
+             "escalation from any stage). Illegal transitions are rejected. In retrospective_benchmark mode, treatment requires a committed plan "
+             "(plan_commit) and monitoring requires a plan with monitoring actions or an explicit monitoring gap.", "clinical_llm")
 
     def workflow_escalate(patient_id: str, encounter_id: str, reason: str, source: str = "operator", blocking: bool = False) -> dict:
         d = cl.escalate(patient_id, encounter_id, reason, source, blocking)
@@ -440,7 +512,11 @@ def build_app(ctx: AppContext, tiers: tuple[str, ...] = ("clinical_llm",)) -> Fa
     @app.resource("cdss://stages")
     def res_stages() -> str:
         return json.dumps({"stages": [s.value for s in WorkflowStage],
-                           "legal_transitions": {k.value: sorted(v.value for v in vs) for k, vs in LEGAL_TRANSITIONS.items()}}, indent=2)
+                           "legal_transitions": {k.value: sorted(v.value for v in vs) for k, vs in LEGAL_TRANSITIONS.items()},
+                           "retrospective_benchmark_gates": {"treatment": "requires plan_committed",
+                                                             "monitoring": "requires plan_committed with monitoring_action_refs or monitoring_gap",
+                                                             "case_finalized": "requires plan_committed",
+                                                             "closure": "requires case_finalized"}}, indent=2)
 
     @app.resource("cdss://intake-schema")
     def res_intake() -> str:
@@ -472,6 +548,7 @@ def _vocabularies() -> dict:
             "uncertainty_state": [s.value for s in UncertaintyState],
             "workflow_stage": [s.value for s in WorkflowStage],
             "event_source": [s.value for s in EventSource],
-            "observation_category": ["symptom", "history", "exam", "phenotype", "other"],
+            "observation_category": [c.value for c in ObservationCategory],
+            "recommendation_status": [r.value for r in RecommendationStatus],
             "evidence_verdict": ["SUPPORTS", "WEAKENS", "CONFIRMS", "EXCLUDES", "UNCHANGED"],
             "intake_field_status": ["not_yet_asked", "unknown", "reported", "explicitly_absent", "not_documented_in_source"]}

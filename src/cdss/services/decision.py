@@ -16,8 +16,8 @@ from typing import Any, Iterable, Optional
 from ..kg.normalize import normalize_name
 from ..kg.reader import KGReader
 from ..store.interface import Store
-from ..store.models import (ActionLifecycle, Event, EventInput, EventSource, EventType, ProvenanceTier,
-                            ResourceAvailability, UncertaintyState)
+from ..store.models import (ActionLifecycle, DISCLOSURE_CATEGORIES, Event, EventInput, EventSource, EventType,
+                            ProvenanceTier, RecommendationStatus, ResourceAvailability, UncertaintyState)
 from .pathway import PathwayService
 
 SUPPORTIVE = {"SUPPORTS", "CONFIRMS"}
@@ -25,6 +25,9 @@ WEAKENING = {"WEAKENS", "EXCLUDES"}
 TESTED_LIFECYCLES = {ActionLifecycle.completed.value, ActionLifecycle.inconclusive.value}
 UNAVAILABLE_LIFECYCLES = {ActionLifecycle.unavailable.value, ActionLifecycle.declined.value}
 UNAVAILABLE_AVAILABILITY = {ResourceAvailability.documented_unavailable.value, ResourceAvailability.configured_unavailable.value}
+# Advisory phrases suggesting a treatment/outcome disclosure filed under a non-disclosure category. Never a verdict.
+DISCLOSURE_PHRASES = ("treated with", "started on", "was given", "were given", "administered", "regimen", "switched to",
+                      "therapy was", "responded to", "improved on", "resolved after", "final visual acuity", "outcome")
 
 
 class DecisionError(ValueError):
@@ -164,7 +167,13 @@ class DecisionOps:
         discriminators = self.pathway.differentiating_actions(cands, completed) if cands else {"actions": [], "no_discriminating_action_remains": True}
         gaps = self._gaps(state)
         unc = self._uncertainty(per, gaps, discriminators)
+        exhausted = bool(state.finalized and (state.finalization or {}).get("information_exhausted"))
+        if exhausted and UncertaintyState.additional_information_required.value in unc:
+            # The gaps still exist, but the case has declared that no further information is obtainable.
+            unc = [UncertaintyState.no_further_case_information_available.value if u == UncertaintyState.additional_information_required.value else u
+                   for u in unc]
         return {"encounter_id": encounter_id, "stage": state.stage.value, "last_seq": state.last_seq,
+                "case_information_exhausted": exhausted,
                 "candidates": per, "candidates_without_interpretation": [c["disease_ref"] for c in per if not c["has_interpretation"]],
                 "conflicting_candidates": [c["disease_ref"] for c in per if c["conflicting_evidence"]],
                 "gaps": gaps, "remaining_discriminating_actions": [a for a in discriminators["actions"] if a["partition_size"] > 0 and not a["completed"]],
@@ -259,13 +268,169 @@ class DecisionOps:
         cannot_exclude = [c["disease_ref"] for c in per if not c["excludes_with_qualifying_basis"]]
         has_working_diagnosis = any(c["confirms_with_qualifying_basis"] for c in per)
         sufficient = bool(per) and has_working_diagnosis and not failed and not not_configured
+        _, state, _ = self._load(patient_id, encounter_id)
         return {"mode": cfg.get("mode", "advisory"), "sufficient_to_act": sufficient,
                 "has_working_diagnosis": has_working_diagnosis,
                 "advisory_note": "readiness is advisory: it reports limitations and remaining actions; it does not block provisional treatment "
                                  "planning and never emits probabilities or confidence scores",
                 "criteria": results, "failed_criteria": failed, "criteria_not_configured": not_configured,
                 "limitations": limitations, "cannot_exclude": cannot_exclude, "required_actions": required,
-                "uncertainty_state": cov["uncertainty_state"], "coverage_last_seq": cov["last_seq"]}
+                "uncertainty_state": cov["uncertainty_state"], "coverage_last_seq": cov["last_seq"],
+                "case_completion": self._case_completion(state),
+                "separation_note": "decision readiness (criteria pass/fail/not_configured) is distinct from case completion (available information "
+                                   "processed) and from encounter closure (no further events). An unconfigured criterion is a limitation, not "
+                                   "evidence that more case information exists or is obtainable."}
+
+    # ------------------------------------------------------------------ prospective checkpoint
+    @staticmethod
+    def _case_completion(state) -> dict:
+        fin = state.finalization or {}
+        return {"plan_committed": state.active_plan_event_id is not None, "active_plan_event_id": state.active_plan_event_id,
+                "finalized": state.finalized, "information_exhausted": bool(fin.get("information_exhausted")) if state.finalized else None,
+                "remaining_gaps": fin.get("remaining_gaps", []), "closed": state.closed}
+
+    def _therapy_lexicon(self) -> dict[str, str]:
+        """Names of configured therapy actions and their KG resources, lowercased -> ref. Used only for an ADVISORY match."""
+        if self.results is None:
+            return {}
+        refs = list((self.results.families.get("therapy") or {}).get("actions", []))
+        if not refs:
+            return {}
+        lex: dict[str, str] = {}
+        for ref, node in self.reader.get_nodes(refs).items():
+            if node.name:
+                lex[normalize_name(node.name)] = ref
+        try:
+            for ref, groups in self.pathway.resources.for_actions(refs).items():
+                for r in groups.all_resources():
+                    if r.name and len(normalize_name(r.name)) >= 5:
+                        lex[normalize_name(r.name)] = r.ref
+        except Exception:  # noqa: BLE001  advisory only; never fail a tool on lexicon construction
+            pass
+        return lex
+
+    def contamination_report(self, patient_id: str, encounter_id: str) -> dict:
+        """Definitive: treatment_report/outcome_report observations before the first plan_commit (derived state).
+        Advisory: pre-plan observations in other categories whose text resembles a treatment or outcome disclosure."""
+        _, state, events_by_id = self._load(patient_id, encounter_id)
+        cutoff = state.first_plan_seq
+        lex = self._therapy_lexicon()
+        suspected = []
+        for o in state.observations.values():
+            if o.category in DISCLOSURE_CATEGORIES or o.superseded_by is not None:
+                continue
+            ev = events_by_id.get(o.event_id)
+            if ev is None or (cutoff is not None and ev.seq >= cutoff):
+                continue
+            low = normalize_name(o.text)
+            hits = [name for name in lex if name and name in low] + [ph for ph in DISCLOSURE_PHRASES if ph in o.text.lower()]
+            if hits:
+                suspected.append({"event_id": o.event_id, "seq": ev.seq, "category": o.category.value, "text": o.text, "matched": hits[:5],
+                                  "note": "ADVISORY lexical match only; review whether this was a disclosure of the reported course filed under "
+                                          "a non-disclosure category. Not a verdict."})
+        return {**state.contamination.model_dump(), "first_plan_seq": cutoff,
+                "treatment_disclosures": state.treatment_disclosures,
+                "suspected_undeclared_disclosures_before_plan": suspected,
+                "detection_note": "definitive detection relies on treatment_report/outcome_report categories and event ordering; the ordering "
+                                  "proof is plan_commit.basis_last_seq versus the turn in which the course was disclosed"}
+
+    def plan_commit(self, patient_id: str, encounter_id: str, recommendation_status: str, recommendation_event_ids: Optional[list[str]] = None,
+                    recommendation_reason: Optional[str] = None, monitoring_action_refs: Optional[list[str]] = None,
+                    monitoring_gap: Optional[str] = None, rationale_from_model: Optional[str] = None) -> dict:
+        enc, state, events_by_id = self._load(patient_id, encounter_id)
+        status = RecommendationStatus(recommendation_status)
+        rec_ids = list(recommendation_event_ids or [])
+        mon_refs = list(monitoring_action_refs or [])
+        warnings: list[str] = []
+        for rid in rec_ids:
+            ev = events_by_id.get(rid)
+            if ev is None or ev.type != EventType.recommendation:
+                raise DecisionError(f"recommendation_event_id {rid} is not an rx_recommend event in this encounter")
+        if status == RecommendationStatus.recommended and not rec_ids:
+            # tolerate omission when exactly the current recommendations are meant
+            rec_ids = [r["event_id"] for r in state.recommendations]
+            if not rec_ids:
+                raise DecisionError("recommendation_status 'recommended' but no rx_recommend event exists; call rx_recommend first or commit "
+                                    "deferred/escalated/no_kg_supported_plan with a reason")
+        if mon_refs:
+            nodes = self.reader.get_nodes(mon_refs)
+            bad = [r for r in mon_refs if r not in nodes or "Action" not in nodes[r].labels]
+            if bad:
+                raise DecisionError(f"monitoring_action_refs are not KG actions: {bad}")
+            not_flagged = [r for r in mon_refs if not (nodes[r].props.get("is_monitoring") or nodes[r].props.get("general_monitor"))]
+            if not_flagged:
+                warnings.append(f"monitoring actions without a KG monitoring flag (accepted; state the monitoring intent in the rationale): {not_flagged}")
+        if not mon_refs and not (monitoring_gap and monitoring_gap.strip()):
+            raise DecisionError("a plan needs monitoring_action_refs (KG actions) or an explicit monitoring_gap statement")
+        readiness = self.readiness_check(patient_id, encounter_id)
+        contamination = self.contamination_report(patient_id, encounter_id)
+        snap_keys = ("sufficient_to_act", "has_working_diagnosis", "failed_criteria", "criteria_not_configured", "limitations", "cannot_exclude")
+        unc = list(dict.fromkeys(list(readiness["uncertainty_state"]) + [u.value for u in state.uncertainty_states]))
+        if status == RecommendationStatus.no_kg_supported_plan and UncertaintyState.no_documented_supported_treatment.value not in unc:
+            unc.append(UncertaintyState.no_documented_supported_treatment.value)
+        if status == RecommendationStatus.escalated and UncertaintyState.expert_review_required.value not in unc:
+            unc.append(UncertaintyState.expert_review_required.value)
+        payload = {"basis_last_seq": state.last_seq, "kg_fingerprint": self.kg_fingerprint,
+                   "differential": [c.model_dump() for c in state.differential],
+                   "recommendation_status": status.value, "recommendation_event_ids": rec_ids, "recommendation_reason": recommendation_reason,
+                   "monitoring_action_refs": mon_refs, "monitoring_gap": monitoring_gap, "uncertainty_states": unc,
+                   "readiness_snapshot": {k: readiness[k] for k in snap_keys},
+                   "contamination": {k: contamination[k] for k in ("contaminated_by_disclosed_treatment", "first_contaminating_event_id",
+                                                                   "first_contaminating_seq", "first_contaminating_category",
+                                                                   "preceded_by_treatment_disclosure")},
+                   "supersedes_plan_event_id": state.active_plan_event_id, "rationale_from_model": rationale_from_model,
+                   "source_tier": ProvenanceTier.model_inference.value}
+        if not state.differential:
+            warnings.append("no differential is recorded; the plan snapshot has an empty differential")
+        if not readiness["sufficient_to_act"]:
+            warnings.append("provisional plan: readiness criteria not met or not configured (allowed; limitations are recorded in the snapshot)")
+        if contamination["contaminated_by_disclosed_treatment"]:
+            warnings.append("contaminated_by_disclosed_treatment: a treatment/outcome report was recorded before the first committed plan; "
+                            "this plan cannot be evaluated as an independent prospective proposal")
+        if contamination["suspected_undeclared_disclosures_before_plan"]:
+            warnings.append(f"{len(contamination['suspected_undeclared_disclosures_before_plan'])} pre-plan observation(s) lexically resemble a "
+                            "treatment/outcome disclosure (advisory; see contamination.suspected_undeclared_disclosures_before_plan)")
+        if state.active_plan_event_id:
+            warnings.append(f"supersedes plan {state.active_plan_event_id}; the first committed plan remains the prospective answer of record")
+        ev = self.store.append_event(patient_id, encounter_id, EventInput(source=EventSource.model, type=EventType.plan_committed,
+                                                                          payload=payload, kg_fingerprint=self.kg_fingerprint), self.code_version)
+        new_state = self.store.get_state(patient_id, encounter_id)
+        return {"event_id": ev.event_id, "seq": ev.seq, "is_first_plan": new_state.first_plan_seq == ev.seq, **payload,
+                "contamination": contamination, "warnings": warnings,
+                "semantics": ["immutable prospective snapshot recorded as model_inference; later disclosures never alter it",
+                              "a deferred/escalated/no_kg_supported_plan commitment is a valid plan when its reason is explicit",
+                              "the reported course may now be disclosed and recorded as treatment_report/outcome_report observations"]}
+
+    def case_finalize(self, patient_id: str, encounter_id: str, information_exhausted: bool, remaining_gaps: Optional[list[str]] = None,
+                      summary_from_model: Optional[str] = None) -> dict:
+        _, state, _ = self._load(patient_id, encounter_id)
+        readiness = self.readiness_check(patient_id, encounter_id)
+        contamination = self.contamination_report(patient_id, encounter_id)
+        snap_keys = ("sufficient_to_act", "has_working_diagnosis", "failed_criteria", "criteria_not_configured", "limitations", "cannot_exclude")
+        payload = {"information_exhausted": bool(information_exhausted), "remaining_gaps": list(remaining_gaps or []),
+                   "plan_event_id": state.active_plan_event_id, "readiness_snapshot": {k: readiness[k] for k in snap_keys},
+                   "contamination": {k: contamination[k] for k in ("contaminated_by_disclosed_treatment", "first_contaminating_event_id",
+                                                                   "first_contaminating_seq", "first_contaminating_category",
+                                                                   "preceded_by_treatment_disclosure")},
+                   "summary_from_model": summary_from_model}
+        ev = self.store.append_event(patient_id, encounter_id, EventInput(source=EventSource.model, type=EventType.case_finalized,
+                                                                          payload=payload, kg_fingerprint=self.kg_fingerprint), self.code_version)
+        new_state = self.store.get_state(patient_id, encounter_id)
+        first = next((c for c in new_state.plan_commits if c["is_first_plan"]), None)
+        post = [d for d in new_state.treatment_disclosures if not d["before_first_plan"]]
+        return {"event_id": ev.event_id, "seq": ev.seq,
+                "case_completion": {"finalized": True, "information_exhausted": bool(information_exhausted),
+                                    "remaining_gaps": list(remaining_gaps or []),
+                                    "note": "available decision-relevant case information has been processed" if information_exhausted
+                                    else "finalized with listed gaps that remain obtainable in principle"},
+                "decision_readiness": {k: readiness[k] for k in snap_keys + ("criteria",)},
+                "prospective_plan": {"first_plan_event_id": first["event_id"] if first else None,
+                                     "first_plan_recommendation_status": first["recommendation_status"] if first else None,
+                                     "active_plan_event_id": new_state.active_plan_event_id, "plan_count": len(new_state.plan_commits),
+                                     "reported_course_recorded_after_plan": [{"event_id": d["event_id"], "category": d["category"]} for d in post]},
+                "contamination": contamination,
+                "encounter_closure": {"closed": False, "note": "call encounter_close to make the record immutable"},
+                "uncertainty_state": self.coverage_report(patient_id, encounter_id)["uncertainty_state"]}
 
     # ------------------------------------------------------------------ treatment proposal
     def _patient_allergy_agents(self, patient_id: str) -> list[str]:
@@ -304,6 +469,7 @@ class DecisionOps:
                             "Pass force_new=true to record a new one deliberately."}
         allergy_agents = self._patient_allergy_agents(patient_id)
         readiness = self.readiness_check(patient_id, encounter_id)
+        contamination = self.contamination_report(patient_id, encounter_id)
         recs = []
         for a in chosen:
             direct = any(e["via"] == "direct" for e in a["retrieval_explanation"])
@@ -343,6 +509,10 @@ class DecisionOps:
                           "missing disease-specific treatment edges mean 'not documented in the KG', not 'no treatment exists'",
                           "no dosing, duration, route or instruction is generated by the server; only KG-stored values are relayed"],
             "idempotency_key": key, "kg_fingerprint": self.kg_fingerprint,
+            "contaminated_by_disclosed_treatment": contamination["contaminated_by_disclosed_treatment"],
+            "preceded_by_treatment_disclosure": contamination["preceded_by_treatment_disclosure"],
+            "first_contaminating_event_id": contamination["first_contaminating_event_id"],
+            "suspected_undeclared_disclosures_before_plan": contamination["suspected_undeclared_disclosures_before_plan"],
         }
         ev = self.store.append_event(patient_id, encounter_id, EventInput(
             source=EventSource.model, type=EventType.recommendation,
