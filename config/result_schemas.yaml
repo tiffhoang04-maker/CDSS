@@ -16,6 +16,7 @@ default:
 families:
   microbiological_culture:
     actions: [ExMCaction:39]
+    text_hints: [culture, cultured, grew, growth, isolated, no growth]   # advisory only: suggests obs_submit_result when obs_submit text resembles a result
     structured_fields:
       - {name: growth, type: enum, values: [growth, no_growth, contaminated, pending]}
       - {name: organism, type: string, note: only when explicitly documented}
@@ -23,37 +24,51 @@ families:
       - {name: susceptibility_summary, type: string}
   molecular_detection:
     actions: [ExMCaction:60, CUAction:029]
+    text_hints: [pcr, polymerase chain reaction, molecular, nucleic acid]   # advisory only: suggests obs_submit_result when obs_submit text resembles a result
     structured_fields:
       - {name: target, type: string, note: only when explicitly documented}
       - {name: detected, type: enum, values: [detected, not_detected, indeterminate]}
   microscopy_and_stains:
     actions: [ExMCaction:98, CUAction:019, CUAction:001, CUAction:022, ExMCaction:47, ExMCaction:5]
+    text_hints: [gram stain, koh, wet mount, microscopy, smear, calcofluor, giemsa]   # advisory only: suggests obs_submit_result when obs_submit text resembles a result
     structured_fields:
       - {name: finding, type: string}
       - {name: organisms_seen, type: enum, values: [seen, not_seen, indeterminate]}
   imaging_and_examination:
     actions: [ExMCaction:65, CUAction:018, CUAction:003, CUAction:026, CUAction:009, ExMCaction:29, ExMCaction:53, ExMCaction:114]
+    text_hints: [confocal, oct, photograph, fluorescein staining]   # advisory only: suggests obs_submit_result when obs_submit text resembles a result
     structured_fields:
       - {name: findings_description, type: text}
       - {name: laterality, type: enum, values: [OD, OS, OU, not_recorded]}
   corneal_sensation:
     actions: [CUAction:013]
+    text_hints: [corneal sensation, esthesiometry, aesthesiometer, hypoesthesia]   # advisory only: suggests obs_submit_result when obs_submit text resembles a result
     structured_fields:
       - {name: finding, type: enum, values: [normal, reduced, absent, not_recorded]}
       - {name: method, type: string}
   visual_acuity:
     actions: [ExMCaction:77]
+    text_hints: [visual acuity, bcva, 20/, 6/, logmar, counting fingers]   # advisory only: suggests obs_submit_result when obs_submit text resembles a result
     structured_fields:
       - {name: acuity_as_recorded, type: string}
       - {name: laterality, type: enum, values: [OD, OS, OU, not_recorded]}
   intraocular_pressure:
     actions: [ExMCaction:34]
+    text_hints: [intraocular pressure, iop, mmhg, tonometry]   # advisory only: suggests obs_submit_result when obs_submit text resembles a result
+    structured_fields:
+      - {name: value_as_recorded, type: string}
+      - {name: units, type: string}
+      - {name: laterality, type: enum, values: [OD, OS, OU, not_recorded]}
+  tear_film:
+    actions: [CUAction:040, CUAction:041]
+    text_hints: [schirmer, tear break-up, break-up time, tbut, tear film]   # advisory only: suggests obs_submit_result when obs_submit text resembles a result
     structured_fields:
       - {name: value_as_recorded, type: string}
       - {name: units, type: string}
       - {name: laterality, type: enum, values: [OD, OS, OU, not_recorded]}
   serology_and_autoimmune:
     actions: [CUAction:030, CUAction:006, ExMCaction:94]
+    text_hints: [rheumatoid factor, antinuclear, anti-nuclear, anca, anti-dsdna, antibody, serology, serologic, titer, screening]   # advisory only: suggests obs_submit_result when obs_submit text resembles a result
     structured_fields:
       - {name: test, type: string}
       - {name: result_as_recorded, type: string}
@@ -61,7 +76,7 @@ families:
     # Therapies take no result value. Completion/attempt is recorded via the lifecycle; clinical response is a
     # separate observation; administration is recorded only on an explicit authorized report.
     actions: [CUAction:005, CUAction:015, CUAction:020, CUAction:021, CUAction:031, CUAction:032, CUAction:034,
-              CUAction:035, CUAction:036, CUAction:037, CUAction:038]
+              CUAction:035, CUAction:036, CUAction:037, CUAction:038, CUAction:039]
     structured_fields: []
     result_values_allowed: false
   procedure:

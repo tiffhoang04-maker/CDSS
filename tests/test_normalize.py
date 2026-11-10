@@ -45,3 +45,9 @@ def test_normalize_identifier_prefix_case():
     assert N.normalize_identifier(" doid:10439 ") == "DOID:10439"
     assert N.normalize_identifier("hp:0031615") == "HP:0031615"
     assert N.normalize_identifier("CUdisease:001") == "CUdisease:001"
+
+
+def test_custom_phenotype_namespace_is_enhancement_layer():
+    from cdss.kg.normalize import provenance_layer
+    assert provenance_layer("CUphenotype:003") == "enhancement"
+    assert provenance_layer("HP:0030953") == "ontology"

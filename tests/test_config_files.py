@@ -52,4 +52,6 @@ def test_dynamic_cypher_guards_preserved_in_server_config(config_dir):
     assert dc["max_rows"] <= 200 and dc["timeout_s"] <= 5 and dc["max_query_chars"] <= 4000
     assert set(dc["allowed_procedures"]) <= {"db.labels", "db.relationshipTypes", "db.propertyKeys", "db.schema.nodeTypeProperties",
                                              "db.schema.relTypeProperties", "db.schema.visualization"}
-    assert s["kg"]["diagnostic_edge_types_status"] == "approved" and s["kg"]["diagnostic_edge_types"] == ["DIAGNOSES_AdD", "ASSESSES_AaD"]
+    assert s["kg"]["diagnostic_edge_types_status"] == "approved"
+    assert s["kg"]["confirmatory_edge_types"] == ["DIAGNOSES_AdD"] and s["kg"]["assessment_edge_types"] == ["ASSESSES_AaD"]
+    assert "diagnostic_edge_types" not in s["kg"]            # the split replaces the single list; context derives the retrieval union

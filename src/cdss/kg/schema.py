@@ -52,7 +52,7 @@ CONDITION_CORNEAL_ULCER = "ExMCcondition:139"
 # Identifier namespaces -> provenance layer.
 IDENTIFIER_NAMESPACES = {
     "ExMCaction": "exmc", "ExMCcondition": "exmc", "ExMCmedkit": "exmc",
-    "CUAction": "enhancement", "CUResource": "enhancement", "CUdisease": "enhancement",
+    "CUAction": "enhancement", "CUResource": "enhancement", "CUdisease": "enhancement", "CUphenotype": "enhancement",
     "DOID": "ontology", "HP": "ontology", "MONDO": "ontology",
 }
 

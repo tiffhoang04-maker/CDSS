@@ -24,11 +24,21 @@ fields:
   - {name: current_medications, type: "list[string]", why_needed: interaction and contraindication awareness}
   - {name: allergies, type: "list[object]", item_fields: [agent, reaction, severity], why_needed: allergy string-matching against resource names}
   - {name: other_clinically_relevant_history, type: text, why_needed: operator-judged relevance}
+  - {name: occupation_or_exposure, type: text, why_needed: environmental / occupational exposure context (water, soil, marine, vegetation)}
   # Domain-relevant optional fields (corneal ulcer); recorded as reported, never inferred.
   - {name: contact_lens_wear, type: enum, values: ["yes", "no"], why_needed: infectious keratitis risk context}
   - {name: ocular_trauma, type: enum, values: ["yes", "no"], why_needed: trauma / vegetative matter context}
   - {name: prior_ocular_surgery, type: enum, values: ["yes", "no"], why_needed: risk context}
   - {name: immunosuppression_or_systemic_autoimmune_disease, type: enum, values: ["yes", "no"], why_needed: immune-inflammatory and opportunistic context}
+aliases:                             # accepted field-name synonyms; the server records which were applied
+  age: age_years
+  gender: sex
+  occupation: occupation_or_exposure
+  exposure: occupation_or_exposure
+  medications: current_medications
+  current_meds: current_medications
+  allergy: allergies
+  history: medical_history
 encounter_fields:
   - {name: presenting_complaint, type: text, why_needed: anchors the encounter; recorded verbatim}
 returning_patients:

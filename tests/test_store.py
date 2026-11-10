@@ -105,6 +105,10 @@ def test_results_corrections_closure_and_replay(store):
     a = store.append_event
     a(p.patient_id, e.encounter_id, ev(EventType.action_proposed, {"action_refs": ["ExMCaction:39", "ExMCaction:60"],
                                                                    "rationale_from_model": "r"}, EventSource.model))
+    with pytest.raises(InvalidEvent):      # benchmark mode: a result needs a recorded differential first
+        a(p.patient_id, e.encounter_id, ev(EventType.result, {"action_ref": "ExMCaction:39", "documentation_status": "pending"}))
+    a(p.patient_id, e.encounter_id, ev(EventType.differential_revised, {"candidates": [
+        {"disease_ref": "CUdisease:004", "rank": 1}, {"disease_ref": "CUdisease:005", "rank": 2}]}, EventSource.model))
     a(p.patient_id, e.encounter_id, ev(EventType.result, {"action_ref": "ExMCaction:39", "documentation_status": "pending"}))
     r = a(p.patient_id, e.encounter_id, ev(EventType.result, {"action_ref": "ExMCaction:39", "verbatim_result": "No growth at 72 h",
                                                               "structured": {"growth": "no_growth"},

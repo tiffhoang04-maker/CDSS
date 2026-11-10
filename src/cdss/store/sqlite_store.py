@@ -278,6 +278,9 @@ class SQLiteStore(Store):
         """Prospective-checkpoint gates. Active only in retrospective_benchmark (development) mode so that other
         encounter modes keep the plain stage graph. Rejections are instructive: the model can repair and retry."""
         has_plan = bool(state and state.active_plan_event_id)
+        if ev.type == EventType.result and not (state and state.differential):
+            raise InvalidEvent("a result cannot be recorded before a working differential exists: record what you suspect with "
+                               "dx_propose_differential (and the workup you would order with action_propose) before entering results")
         if ev.type == EventType.workflow_transition:
             to = payload_model.to_stage
             if to == WorkflowStage.treatment and not has_plan:
@@ -288,6 +291,13 @@ class SQLiteStore(Store):
                 if plan is None or not (plan["monitoring_action_refs"] or plan["monitoring_gap"]):
                     raise IllegalTransition("entering 'monitoring' requires a committed plan with monitoring_action_refs or an explicit "
                                             "monitoring_gap (plan_commit)")
+        if ev.type == EventType.case_finalized and state and state.reassessment_pending:
+            acked = set(payload_model.acknowledged_end_state_event_ids)
+            if acked and set(state.new_information_after_plan) <= acked:
+                return      # the model declared the pending information end-state with a recorded reason; plan stands
+            raise InvalidEvent(f"{len(state.new_information_after_plan)} new finding(s)/result(s) were recorded after the committed plan "
+                               "(see encounter_state.new_information_after_plan): update the differential, retrieve KG actions for them and "
+                               "commit a superseding plan with plan_commit before case_finalize")
         if ev.type == EventType.case_finalized and not has_plan:
             raise InvalidEvent("case_finalize requires a committed prospective plan first (plan_commit); a deferred, escalated or "
                                "no_kg_supported_plan commitment is acceptable when its limitations are stated")

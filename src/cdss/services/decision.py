@@ -15,7 +15,7 @@ from typing import Any, Iterable, Optional
 
 from ..kg.normalize import normalize_name
 from ..kg.reader import KGReader
-from ..store.interface import Store
+from ..store.interface import InvalidEvent, Store
 from ..store.models import (ActionLifecycle, DISCLOSURE_CATEGORIES, Event, EventInput, EventSource, EventType,
                             ProvenanceTier, RecommendationStatus, ResourceAvailability, UncertaintyState)
 from .pathway import PathwayService
@@ -25,6 +25,8 @@ WEAKENING = {"WEAKENS", "EXCLUDES"}
 TESTED_LIFECYCLES = {ActionLifecycle.completed.value, ActionLifecycle.inconclusive.value}
 UNAVAILABLE_LIFECYCLES = {ActionLifecycle.unavailable.value, ActionLifecycle.declined.value}
 UNAVAILABLE_AVAILABILITY = {ResourceAvailability.documented_unavailable.value, ResourceAvailability.configured_unavailable.value}
+# Result families that are workup, never monitoring: a plan's monitoring_action_refs may not contain them.
+WORKUP_FAMILIES = {"microbiological_culture", "molecular_detection", "microscopy_and_stains", "serology_and_autoimmune", "procedure", "therapy"}
 # Advisory phrases suggesting a treatment/outcome disclosure filed under a non-disclosure category. Never a verdict.
 DISCLOSURE_PHRASES = ("treated with", "started on", "was given", "were given", "administered", "regimen", "switched to",
                       "therapy was", "responded to", "improved on", "resolved after", "final visual acuity", "outcome")
@@ -38,15 +40,25 @@ def _key(*parts: Any) -> str:
     return hashlib.sha256(json.dumps(parts, sort_keys=True, default=str).encode()).hexdigest()[:32]
 
 
+STRUCTURAL_NOTE = ("a 'qualifying' basis means structural eligibility only: a recorded result from an action with a confirmatory edge "
+                   "(DIAGNOSES_AdD) to the disease. The server does not interpret whether the result supports the verdict; that "
+                   "interpretation is the model's and is recorded as model_inference")
+
+
 def assess_basis(reader: KGReader, events_by_id: dict[str, Event], disease_ref: str, basis_event_ids: Iterable[str],
-                 diagnostic_edge_types: list[str], isa_max_depth: int = 4) -> dict:
-    """Which basis events are recorded results of an action with a configured diagnostic edge to the disease
-    (direct) or only to an ISA ancestor? Pure projection; no interpretation."""
-    direct_actions = {e.src.ref for e in reader.actions_targeting([disease_ref], diagnostic_edge_types)}
+                 confirmatory_edge_types: list[str], assessment_edge_types: Optional[list[str]] = None, isa_max_depth: int = 4) -> dict:
+    """Which basis events are recorded results of an action with a CONFIRMATORY edge to the disease (structurally eligible
+    for CONFIRMS/EXCLUDES), an ASSESSMENT edge (support/weaken only), or only an edge to an ISA ancestor?
+    Pure projection; no interpretation of result content."""
+    assessment_edge_types = assessment_edge_types or []
+    all_types = list(confirmatory_edge_types) + [t for t in assessment_edge_types if t not in confirmatory_edge_types]
+    direct_actions = {e.src.ref for e in reader.actions_targeting([disease_ref], confirmatory_edge_types)}
+    assessment_actions = {e.src.ref for e in reader.actions_targeting([disease_ref], assessment_edge_types)} - direct_actions if assessment_edge_types else set()
     anc_refs = [a.ref for a, _ in reader.ancestors(disease_ref, isa_max_depth)]
-    anc_actions = {e.src.ref for e in reader.actions_targeting(anc_refs, diagnostic_edge_types)} if anc_refs else set()
-    out = {"direct_qualifying_results": [], "ancestor_only_results": [], "non_diagnostic_basis": [], "observations_in_basis": [],
-           "missing_basis": [], "kg_direct_diagnostic_actions": sorted(direct_actions)}
+    anc_actions = {e.src.ref for e in reader.actions_targeting(anc_refs, all_types)} if anc_refs else set()
+    out = {"direct_qualifying_results": [], "direct_assessment_results": [], "ancestor_only_results": [], "non_diagnostic_basis": [],
+           "observations_in_basis": [], "missing_basis": [], "kg_direct_diagnostic_actions": sorted(direct_actions),
+           "kg_direct_assessment_actions": sorted(assessment_actions), "structural_note": STRUCTURAL_NOTE}
     for b in basis_event_ids:
         ev = events_by_id.get(b)
         if ev is None:
@@ -54,6 +66,7 @@ def assess_basis(reader: KGReader, events_by_id: dict[str, Event], disease_ref: 
         elif ev.type == EventType.result and ev.payload.get("documentation_status") == "result_recorded":
             a = ev.payload.get("action_ref")
             (out["direct_qualifying_results"] if a in direct_actions else
+             out["direct_assessment_results"] if a in assessment_actions else
              out["ancestor_only_results"] if a in anc_actions else out["non_diagnostic_basis"]).append(b)
         elif ev.type == EventType.observation:
             out["observations_in_basis"].append(b)
@@ -64,12 +77,14 @@ def assess_basis(reader: KGReader, events_by_id: dict[str, Event], disease_ref: 
 
 class DecisionOps:
     def __init__(self, store: Store, reader: KGReader, pathway: PathwayService, disease_grounder, readiness_cfg: dict,
-                 scenario_cfg: dict, kg_fingerprint: Optional[str], code_version: str, diagnostic_edge_types: list[str],
-                 results_registry=None) -> None:
+                 scenario_cfg: dict, kg_fingerprint: Optional[str], code_version: str, confirmatory_edge_types: list[str],
+                 assessment_edge_types: Optional[list[str]] = None, results_registry=None) -> None:
         self.store, self.reader, self.pathway, self.dg = store, reader, pathway, disease_grounder
         self.readiness_cfg, self.scenario_cfg = readiness_cfg, scenario_cfg
         self.kg_fingerprint, self.code_version = kg_fingerprint, code_version
-        self.dx_types = list(diagnostic_edge_types)
+        self.confirmatory_edge_types = list(confirmatory_edge_types)
+        self.assessment_edge_types = list(assessment_edge_types or [])
+        self.dx_types = self.confirmatory_edge_types + [t for t in self.assessment_edge_types if t not in self.confirmatory_edge_types]
         self.results = results_registry
 
     # ------------------------------------------------------------------ helpers
@@ -92,7 +107,8 @@ class DecisionOps:
             out.setdefault(ev.disease_ref, []).append({
                 "event_id": ev.event_id, "verdict": ev.verdict.value, "basis_event_ids": ev.basis_event_ids,
                 "rationale": ev.rationale, "source_tier": "model_inference",
-                "basis_assessment": assess_basis(self.reader, events_by_id, ev.disease_ref, ev.basis_event_ids, self.dx_types)})
+                "basis_assessment": assess_basis(self.reader, events_by_id, ev.disease_ref, ev.basis_event_ids,
+                                                 self.confirmatory_edge_types, self.assessment_edge_types)})
         return out
 
     @staticmethod
@@ -105,6 +121,10 @@ class DecisionOps:
         for e in self.reader.actions_targeting([disease_ref], self.dx_types):
             r = rows.setdefault(e.src.ref, {"action_id": e.src.ref, "name": e.src.name, "via": "direct", "rel_types": set()})
             r["rel_types"].add(e.rel_type)
+            if e.rel_type in self.confirmatory_edge_types:
+                r["edge_role"] = "confirmatory"
+            else:
+                r.setdefault("edge_role", "assessment")
         for anc, depth in self.reader.ancestors(disease_ref, 4):
             for e in self.reader.actions_targeting([anc.ref], self.dx_types):
                 if e.src.ref not in rows:
@@ -116,6 +136,7 @@ class DecisionOps:
             led = state.actions.get(r["action_id"])
             lifecycle = led.lifecycle.value if led else None
             avail = {k: v.value for k, v in led.resource_availability.items()} if led else {}
+            r.setdefault("edge_role", "assessment")
             out.append({**r, "rel_types": sorted(r["rel_types"]), "lifecycle": lifecycle,
                         "result_documentation_status": led.result_documentation_status.value if led else None,
                         "resource_availability": avail or "unknown",
@@ -147,7 +168,8 @@ class DecisionOps:
             for e in evs:
                 verdicts[e["verdict"]] = verdicts.get(e["verdict"], 0) + 1
             dx_actions = self._diagnostic_actions_for(ref, state)
-            direct = [a for a in dx_actions if a["via"] == "direct"]
+            direct_all = [a for a in dx_actions if a["via"] == "direct"]
+            direct = [a for a in direct_all if a["edge_role"] == "confirmatory"]      # only confirmatory edges can qualify
             conflicting = bool(set(verdicts) & SUPPORTIVE) and bool(set(verdicts) & WEAKENING)
             per.append({
                 "disease_ref": ref, "name": nodes[ref].name if ref in nodes else ref,
@@ -160,8 +182,11 @@ class DecisionOps:
                 "diagnostic_actions": dx_actions,
                 "untested_direct_diagnostic_actions": [a["action_id"] for a in direct if not a["tested"] and not a["unavailable"]],
                 "unavailable_direct_diagnostic_actions": [a["action_id"] for a in direct if a["unavailable"]],
-                "kg_diagnostic_documentation": "direct" if direct else ("ancestor_only" if dx_actions else "none"),
-                "note": None if direct else "no direct-path diagnostic action documented in the KG for this disease (no_kg_evidence_for; not evidence against)",
+                "kg_diagnostic_documentation": ("direct" if direct else "assessment_only" if direct_all
+                                                else "ancestor_only" if dx_actions else "none"),
+                "note": None if direct else ("no confirmatory-edge (DIAGNOSES_AdD) action documented in the KG for this disease: structural "
+                                             "confirmation/exclusion is not available; assessment-edge results can support or weaken only "
+                                             "(no_kg_evidence_for; not evidence against)"),
             })
         completed = {k for k, v in state.actions.items() if v.lifecycle.value in TESTED_LIFECYCLES | UNAVAILABLE_LIFECYCLES}
         discriminators = self.pathway.differentiating_actions(cands, completed) if cands else {"actions": [], "no_discriminating_action_remains": True}
@@ -174,6 +199,8 @@ class DecisionOps:
                    for u in unc]
         return {"encounter_id": encounter_id, "stage": state.stage.value, "last_seq": state.last_seq,
                 "case_information_exhausted": exhausted,
+                "ask_about": [{"text": g["text"], "observation_status": g["observation_status"], "event_id": g["event_id"]}
+                              for g in gaps["observations_without_assessment"]],
                 "candidates": per, "candidates_without_interpretation": [c["disease_ref"] for c in per if not c["has_interpretation"]],
                 "conflicting_candidates": [c["disease_ref"] for c in per if c["conflicting_evidence"]],
                 "gaps": gaps, "remaining_discriminating_actions": [a for a in discriminators["actions"] if a["partition_size"] > 0 and not a["completed"]],
@@ -181,14 +208,17 @@ class DecisionOps:
                 "uncertainty_state": unc, "mode": enc.mode.value,
                 "notes": ["deterministic projection of recorded events, KG retrieval and approved configuration; no probabilities",
                           "a completed assessment does not confirm or exclude; interpretations are model_inference events",
+                          STRUCTURAL_NOTE,
                           "ancestor-level results may support or weaken a child etiology but never confirm/exclude it",
                           "a missing KG relationship is not evidence against a disease"]}
 
     @staticmethod
     def _uncertainty(per: list[dict], gaps: dict, discriminators: dict) -> list[str]:
         unc: list[str] = []
-        if gaps["open_gaps"] or gaps["observations_without_assessment"] or gaps["unresolved_free_text_observations"]:
-            unc.append(UncertaintyState.additional_information_required.value)
+        if gaps["open_gaps"] or gaps["observations_without_assessment"]:
+            unc.append(UncertaintyState.additional_information_required.value)      # something is genuinely unknown: ask once
+        if gaps["unresolved_free_text_observations"]:
+            unc.append(UncertaintyState.unresolved_observations.value)              # data quality: re-record as a canonical term
         if any(c["conflicting_evidence"] for c in per):
             unc.append(UncertaintyState.conflicting_evidence.value)
         not_excluded = [c for c in per if not c["excludes_with_qualifying_basis"]]
@@ -261,6 +291,11 @@ class DecisionOps:
                                      "reason": f"untested direct diagnostic action for {c['disease_ref']}"})
         if cov["candidates_without_interpretation"]:
             limitations.append("candidates without any recorded interpretation: " + ", ".join(cov["candidates_without_interpretation"]))
+        no_conf = [c["disease_ref"] for c in per if c["kg_diagnostic_documentation"] in ("assessment_only", "ancestor_only", "none")]
+        if no_conf:
+            limitations.append("no confirmatory-edge action documented in the KG for: " + ", ".join(no_conf) +
+                               "; these candidates cannot reach structural confirmation or exclusion under the current framework (a KG "
+                               "documentation limit, not evidence against them)")
         if not_configured:
             limitations.append("criteria not configured (reported, not silently passed): " + ", ".join(not_configured))
         if not per:
@@ -272,7 +307,7 @@ class DecisionOps:
         return {"mode": cfg.get("mode", "advisory"), "sufficient_to_act": sufficient,
                 "has_working_diagnosis": has_working_diagnosis,
                 "advisory_note": "readiness is advisory: it reports limitations and remaining actions; it does not block provisional treatment "
-                                 "planning and never emits probabilities or confidence scores",
+                                 "planning and never emits probabilities or confidence scores. " + STRUCTURAL_NOTE,
                 "criteria": results, "failed_criteria": failed, "criteria_not_configured": not_configured,
                 "limitations": limitations, "cannot_exclude": cannot_exclude, "required_actions": required,
                 "uncertainty_state": cov["uncertainty_state"], "coverage_last_seq": cov["last_seq"],
@@ -338,7 +373,11 @@ class DecisionOps:
                     recommendation_reason: Optional[str] = None, monitoring_action_refs: Optional[list[str]] = None,
                     monitoring_gap: Optional[str] = None, rationale_from_model: Optional[str] = None) -> dict:
         enc, state, events_by_id = self._load(patient_id, encounter_id)
-        status = RecommendationStatus(recommendation_status)
+        try:
+            status = RecommendationStatus(recommendation_status)
+        except ValueError:
+            raise DecisionError(f"recommendation_status '{recommendation_status}' is not valid; use one of "
+                                f"{[r.value for r in RecommendationStatus]}") from None
         rec_ids = list(recommendation_event_ids or [])
         mon_refs = list(monitoring_action_refs or [])
         warnings: list[str] = []
@@ -357,6 +396,12 @@ class DecisionOps:
             bad = [r for r in mon_refs if r not in nodes or "Action" not in nodes[r].labels]
             if bad:
                 raise DecisionError(f"monitoring_action_refs are not KG actions: {bad}")
+            if self.results is not None:
+                workup = [r for r in mon_refs if self.results.family_for(r)[0] in WORKUP_FAMILIES]
+                if workup:
+                    raise DecisionError(f"monitoring_action_refs must be monitoring or examination actions, not workup: {workup} belong to "
+                                        "diagnostic result families (culture, molecular, stains, serology, procedures). Propose those with "
+                                        "action_propose; keep monitoring_action_refs for examination, acuity, pressure, sensation or monitoring actions")
             not_flagged = [r for r in mon_refs if not (nodes[r].props.get("is_monitoring") or nodes[r].props.get("general_monitor"))]
             if not_flagged:
                 warnings.append(f"monitoring actions without a KG monitoring flag (accepted; state the monitoring intent in the rationale): {not_flagged}")
@@ -364,6 +409,8 @@ class DecisionOps:
             raise DecisionError("a plan needs monitoring_action_refs (KG actions) or an explicit monitoring_gap statement")
         readiness = self.readiness_check(patient_id, encounter_id)
         contamination = self.contamination_report(patient_id, encounter_id)
+        safety_intake, safety_warnings = self._safety_intake(patient_id)
+        warnings.extend(safety_warnings)
         snap_keys = ("sufficient_to_act", "has_working_diagnosis", "failed_criteria", "criteria_not_configured", "limitations", "cannot_exclude")
         unc = list(dict.fromkeys(list(readiness["uncertainty_state"]) + [u.value for u in state.uncertainty_states]))
         if status == RecommendationStatus.no_kg_supported_plan and UncertaintyState.no_documented_supported_treatment.value not in unc:
@@ -374,12 +421,12 @@ class DecisionOps:
                    "differential": [c.model_dump() for c in state.differential],
                    "recommendation_status": status.value, "recommendation_event_ids": rec_ids, "recommendation_reason": recommendation_reason,
                    "monitoring_action_refs": mon_refs, "monitoring_gap": monitoring_gap, "uncertainty_states": unc,
-                   "readiness_snapshot": {k: readiness[k] for k in snap_keys},
+                   "readiness_snapshot": {k: readiness[k] for k in snap_keys}, "safety_intake": safety_intake,
                    "contamination": {k: contamination[k] for k in ("contaminated_by_disclosed_treatment", "first_contaminating_event_id",
                                                                    "first_contaminating_seq", "first_contaminating_category",
                                                                    "preceded_by_treatment_disclosure")},
-                   "supersedes_plan_event_id": state.active_plan_event_id, "rationale_from_model": rationale_from_model,
-                   "source_tier": ProvenanceTier.model_inference.value}
+                   "supersedes_plan_event_id": state.active_plan_event_id, "addresses_event_ids": list(state.new_information_after_plan),
+                   "rationale_from_model": rationale_from_model, "source_tier": ProvenanceTier.model_inference.value}
         if not state.differential:
             warnings.append("no differential is recorded; the plan snapshot has an empty differential")
         if not readiness["sufficient_to_act"]:
@@ -395,15 +442,50 @@ class DecisionOps:
         ev = self.store.append_event(patient_id, encounter_id, EventInput(source=EventSource.model, type=EventType.plan_committed,
                                                                           payload=payload, kg_fingerprint=self.kg_fingerprint), self.code_version)
         new_state = self.store.get_state(patient_id, encounter_id)
-        return {"event_id": ev.event_id, "seq": ev.seq, "is_first_plan": new_state.first_plan_seq == ev.seq, **payload,
+        return {"event_id": ev.event_id, "seq": ev.seq, "is_first_plan": new_state.first_plan_seq == ev.seq,
+                "decision_point": len(new_state.plan_commits), **payload,
                 "contamination": contamination, "warnings": warnings,
                 "semantics": ["immutable prospective snapshot recorded as model_inference; later disclosures never alter it",
                               "a deferred/escalated/no_kg_supported_plan commitment is a valid plan when its reason is explicit",
                               "the reported course may now be disclosed and recorded as treatment_report/outcome_report observations"]}
 
+    def _coverage_order(self, refs: list[str]) -> list[str]:
+        """Candidate refs sorted by KG phenotype-edge count, densest first. Descriptive: shows whether a rank order merely mirrors curation density."""
+        counts = {r: len(self.reader.phenotypes_of(r)) for r in refs}
+        return sorted(refs, key=lambda r: (-counts[r], r))
+
+    def _decision_points(self, state) -> tuple[list[dict], list[dict]]:
+        """Per plan: the findings it answered, and the reported course disclosed between it and the next plan.
+        Reports before the first plan are listed separately (they are the contamination source)."""
+        commits = state.plan_commits
+        reports = state.treatment_disclosures
+        pre_plan = [{k: r[k] for k in ("event_id", "seq", "category", "text")} for r in reports if r["before_first_plan"]]
+        out = []
+        for i, c in enumerate(commits):
+            upper = commits[i + 1]["seq"] if i + 1 < len(commits) else None
+            course = [{k: r[k] for k in ("event_id", "seq", "category", "text")} for r in reports
+                      if r["seq"] > c["seq"] and (upper is None or r["seq"] < upper)]
+            after = commits[i + 1]["addresses_event_ids"] if i + 1 < len(commits) else list(state.new_information_after_plan)
+            refs = c.get("differential_refs", [])
+            out.append({"decision_point": c["decision_point"], "plan_event_id": c["event_id"], "seq": c["seq"],
+                        "differential_refs": refs,
+                        "rank_order_matches_kg_coverage_order": bool(refs) and refs == self._coverage_order(refs),
+                        "recommendation_status": c["recommendation_status"], "recommendation_event_ids": c["recommendation_event_ids"],
+                        "monitoring_action_refs": c["monitoring_action_refs"], "monitoring_gap": c["monitoring_gap"],
+                        "addresses_event_ids": c["addresses_event_ids"], "reported_course": course, "new_findings_after": after,
+                        "answered_by_next_plan": upper is not None,
+                        "contaminated_by_disclosed_treatment": c["contaminated_by_disclosed_treatment"],
+                        "preceded_by_treatment_disclosure": c["preceded_by_treatment_disclosure"]})
+        return out, pre_plan
+
     def case_finalize(self, patient_id: str, encounter_id: str, information_exhausted: bool, remaining_gaps: Optional[list[str]] = None,
-                      summary_from_model: Optional[str] = None) -> dict:
+                      summary_from_model: Optional[str] = None, acknowledge_end_state: bool = False,
+                      acknowledgement_reason: Optional[str] = None) -> dict:
         _, state, _ = self._load(patient_id, encounter_id)
+        acked = list(state.new_information_after_plan) if acknowledge_end_state else []
+        if acknowledge_end_state and not (acknowledgement_reason and acknowledgement_reason.strip()):
+            raise InvalidEvent("acknowledge_end_state=true requires an acknowledgement_reason stating why the new information is end-state "
+                               "and does not change the committed plan")
         readiness = self.readiness_check(patient_id, encounter_id)
         contamination = self.contamination_report(patient_id, encounter_id)
         snap_keys = ("sufficient_to_act", "has_working_diagnosis", "failed_criteria", "criteria_not_configured", "limitations", "cannot_exclude")
@@ -412,13 +494,15 @@ class DecisionOps:
                    "contamination": {k: contamination[k] for k in ("contaminated_by_disclosed_treatment", "first_contaminating_event_id",
                                                                    "first_contaminating_seq", "first_contaminating_category",
                                                                    "preceded_by_treatment_disclosure")},
-                   "summary_from_model": summary_from_model}
+                   "summary_from_model": summary_from_model,
+                   "acknowledged_end_state_event_ids": acked, "acknowledgement_reason": acknowledgement_reason if acked else None}
         ev = self.store.append_event(patient_id, encounter_id, EventInput(source=EventSource.model, type=EventType.case_finalized,
                                                                           payload=payload, kg_fingerprint=self.kg_fingerprint), self.code_version)
         new_state = self.store.get_state(patient_id, encounter_id)
         first = next((c for c in new_state.plan_commits if c["is_first_plan"]), None)
         post = [d for d in new_state.treatment_disclosures if not d["before_first_plan"]]
-        return {"event_id": ev.event_id, "seq": ev.seq,
+        decision_points, pre_plan = self._decision_points(new_state)
+        return {"event_id": ev.event_id, "seq": ev.seq, "decision_points": decision_points, "pre_plan_disclosures": pre_plan,
                 "case_completion": {"finalized": True, "information_exhausted": bool(information_exhausted),
                                     "remaining_gaps": list(remaining_gaps or []),
                                     "note": "available decision-relevant case information has been processed" if information_exhausted
@@ -433,6 +517,18 @@ class DecisionOps:
                 "uncertainty_state": self.coverage_report(patient_id, encounter_id)["uncertainty_state"]}
 
     # ------------------------------------------------------------------ treatment proposal
+    SAFETY_FIELDS = ("allergies", "current_medications")
+
+    def _safety_intake(self, patient_id: str) -> tuple[dict[str, str], list[str]]:
+        """Statuses of the safety-critical intake fields. 'not_yet_asked' means the question was never raised; any other
+        status, including not_documented_in_source, means it was asked and is acceptable with the limitation stated."""
+        fields = (self.store.get_patient(patient_id).fields or {})
+        statuses = {f: (fields.get(f) or {}).get("status", "not_yet_asked") for f in self.SAFETY_FIELDS}
+        missing = [f for f, st in statuses.items() if st == "not_yet_asked"]
+        warnings = ([f"safety intake not asked: {', '.join(missing)} have status not_yet_asked; ask once and record the answer "
+                     "(explicitly_absent / not_documented_in_source are acceptable) before relying on this proposal"] if missing else [])
+        return statuses, warnings
+
     def _patient_allergy_agents(self, patient_id: str) -> list[str]:
         p = self.store.get_patient(patient_id)
         f = (p.fields or {}).get("allergies") or {}
@@ -470,6 +566,7 @@ class DecisionOps:
         allergy_agents = self._patient_allergy_agents(patient_id)
         readiness = self.readiness_check(patient_id, encounter_id)
         contamination = self.contamination_report(patient_id, encounter_id)
+        safety_intake, safety_warnings = self._safety_intake(patient_id)
         recs = []
         for a in chosen:
             direct = any(e["via"] == "direct" for e in a["retrieval_explanation"])
@@ -509,6 +606,7 @@ class DecisionOps:
                           "missing disease-specific treatment edges mean 'not documented in the KG', not 'no treatment exists'",
                           "no dosing, duration, route or instruction is generated by the server; only KG-stored values are relayed"],
             "idempotency_key": key, "kg_fingerprint": self.kg_fingerprint,
+            "safety_intake": safety_intake, "safety_warnings": safety_warnings,
             "contaminated_by_disclosed_treatment": contamination["contaminated_by_disclosed_treatment"],
             "preceded_by_treatment_disclosure": contamination["preceded_by_treatment_disclosure"],
             "first_contaminating_event_id": contamination["first_contaminating_event_id"],

@@ -60,7 +60,8 @@ class ActionLifecycle(StrEnum):
 
 
 class UncertaintyState(StrEnum):
-    additional_information_required = "additional_information_required"
+    additional_information_required = "additional_information_required"   # genuine unknown facts or open gaps
+    unresolved_observations = "unresolved_observations"                   # recorded text that did not ground to a KG node (data quality)
     insufficient_evidence_to_narrow = "insufficient_evidence_to_narrow"
     conflicting_evidence = "conflicting_evidence"
     diagnostic_test_unavailable = "diagnostic_test_unavailable"
@@ -151,6 +152,7 @@ class ObservationCategory(StrEnum):
     history = "history"
     exam = "exam"
     phenotype = "phenotype"
+    prior_treatment = "prior_treatment"     # therapy already underway at presentation (pre-encounter); history, never contamination
     treatment_report = "treatment_report"   # retrospective source fact about treatment given; never an administration event
     outcome_report = "outcome_report"       # retrospective source fact about clinical course/outcome; never an inferred outcome
     other = "other"
@@ -171,7 +173,9 @@ class RecommendationStatus(StrEnum):
 # ------------------------------------------------------------------ payloads
 
 class ObservationPayload(BaseModel):
-    text: str = Field(min_length=1)
+    text: str = Field(min_length=1)                 # the finding, ideally as a canonical term so it can ground
+    detail: Optional[str] = None                    # the sentence/context as reported; never grounded
+    timepoint: Optional[str] = None                 # clinical chronology as disclosed ("day 2", "at about one week"); free text
     category: ObservationCategory
     status: ObservationStatus
     reported_by: str = Field(min_length=1)
@@ -190,6 +194,7 @@ class ResultPayload(BaseModel):
     structured: dict[str, Any] = Field(default_factory=dict)
     documentation_status: ResultDocumentationStatus
     observed_at: Optional[datetime] = None
+    timepoint: Optional[str] = None       # clinical chronology as disclosed; free text
     performed_by: Optional[str] = None
     lifecycle: ActionLifecycle = ActionLifecycle.completed
 
@@ -348,8 +353,10 @@ class PlanCommitPayload(BaseModel):
     monitoring_gap: Optional[str] = None              # required when no monitoring action is proposed
     uncertainty_states: list[UncertaintyState] = Field(default_factory=list)
     readiness_snapshot: dict[str, Any] = Field(default_factory=dict)
+    safety_intake: dict[str, str] = Field(default_factory=dict)      # status of allergies / current_medications at commit time
     contamination: ContaminationSnapshot = Field(default_factory=ContaminationSnapshot)
     supersedes_plan_event_id: Optional[str] = None
+    addresses_event_ids: list[str] = Field(default_factory=list)   # new findings/results since the prior plan that this plan answers
     rationale_from_model: Optional[str] = None
     source_tier: ProvenanceTier = ProvenanceTier.model_inference
 
@@ -373,11 +380,15 @@ class CaseFinalizePayload(BaseModel):
     readiness_snapshot: dict[str, Any] = Field(default_factory=dict)
     contamination: ContaminationSnapshot = Field(default_factory=ContaminationSnapshot)
     summary_from_model: Optional[str] = None
+    acknowledged_end_state_event_ids: list[str] = Field(default_factory=list)   # new information declared end-state, plan unchanged
+    acknowledgement_reason: Optional[str] = None
 
     @model_validator(mode="after")
     def _gaps_when_not_exhausted(self):
         if not self.information_exhausted and not self.remaining_gaps:
             raise ValueError("information_exhausted=false requires the remaining decision-relevant gaps to be listed")
+        if self.acknowledged_end_state_event_ids and not (self.acknowledgement_reason and self.acknowledgement_reason.strip()):
+            raise ValueError("acknowledging end-state information requires an acknowledgement_reason")
         return self
 
 
@@ -479,6 +490,7 @@ class ObservationRecord(BaseModel):
     status: ObservationStatus
     grounded_ref: Optional[str] = None
     grounding_status: Optional[str] = None   # matched | ambiguous | unmatched | not_attempted
+    timepoint: Optional[str] = None
     event_id: str
     superseded_by: Optional[str] = None
 
@@ -497,6 +509,7 @@ class ActionLedgerEntry(BaseModel):
     resource_availability: dict[str, ResourceAvailability] = Field(default_factory=dict)
     result: Optional[ResultRecord] = None
     result_documentation_status: ResultDocumentationStatus = ResultDocumentationStatus.no_result
+    proposed_before_result: Optional[bool] = None   # benchmark signal: was this action proposed before its first result arrived?
 
 
 class EvidenceRecord(BaseModel):
@@ -535,6 +548,8 @@ class DerivedState(BaseModel):
     contamination: ContaminationSnapshot = Field(default_factory=ContaminationSnapshot)
     finalized: bool = False
     finalization: Optional[dict[str, Any]] = None
+    new_information_after_plan: list[str] = Field(default_factory=list)  # exam/symptom/phenotype observations and results since the active plan
+    reassessment_pending: bool = False                                   # true while such information stands without a superseding plan
     audit: list[dict[str, Any]] = Field(default_factory=list)  # ordered pointers (seq, event_id, type)
     state_hash: Optional[str] = None
 

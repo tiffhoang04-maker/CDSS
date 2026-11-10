@@ -30,6 +30,15 @@ class ResultSchemaRegistry:
     def from_yaml(path: Path) -> "ResultSchemaRegistry":
         return ResultSchemaRegistry(yaml.safe_load(Path(path).read_text()) or {})
 
+    def actions_hinted_by_text(self, text: str) -> list[str]:
+        """Action refs whose family text_hints appear in the text. Advisory only; never used for validation."""
+        low = (text or "").lower()
+        out: list[str] = []
+        for fam, spec in self.families.items():
+            if any(h and h.lower() in low for h in spec.get("text_hints", [])):
+                out.extend(a for a in spec.get("actions", []) if a not in out)
+        return out
+
     def family_for(self, action_ref: str) -> tuple[Optional[str], dict]:
         fam = self._by_action.get(action_ref)
         return fam, (self.families.get(fam, {}) if fam else {})

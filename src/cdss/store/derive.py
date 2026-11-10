@@ -18,6 +18,9 @@ def observation_key(grounded_ref, text: str) -> str:
     return grounded_ref or f"text:{normalize_name(text)}"
 
 
+NEW_FINDING_CATEGORIES = {ObservationCategory.exam, ObservationCategory.symptom, ObservationCategory.phenotype}
+
+
 def _note_disclosure(st: DerivedState, ev: Event, category: ObservationCategory, text: str) -> None:
     """A treatment_report/outcome_report is a retrospective source fact. Recorded before the first committed
     prospective plan it contaminates the run; recorded after, it is legitimate documentation of the actual course."""
@@ -50,12 +53,21 @@ def derive_state(encounter: Encounter, events: list[Event]) -> DerivedState:
                 st.superseded_event_ids.append(prev.event_id)
             st.observations[key] = ObservationRecord(key=key, text=p.text, category=p.category, status=p.status,
                                                      grounded_ref=p.grounded_ref, event_id=ev.event_id,
-                                                     grounding_status=(p.grounding or {}).get("status"))
+                                                     grounding_status=(p.grounding or {}).get("status"), timepoint=p.timepoint)
             if p.category in DISCLOSURE_CATEGORIES:
                 _note_disclosure(st, ev, p.category, p.text)
+            elif st.active_plan_event_id and p.category in NEW_FINDING_CATEGORIES:
+                st.new_information_after_plan.append(ev.event_id)
+                st.reassessment_pending = True
         elif t == EventType.result:
+            existing = st.actions.get(p.action_ref)
             entry = st.actions.setdefault(p.action_ref, ActionLedgerEntry(action_ref=p.action_ref,
                                                                            lifecycle=ActionLifecycle.proposed))
+            if entry.proposed_before_result is None:
+                entry.proposed_before_result = bool(existing and any(h.get("lifecycle") == "proposed" for h in existing.history))
+            if st.active_plan_event_id:
+                st.new_information_after_plan.append(ev.event_id)
+                st.reassessment_pending = True
             entry.result = ResultRecord(verbatim_result=p.verbatim_result, structured=p.structured,
                                         documentation_status=p.documentation_status, event_id=ev.event_id)
             entry.result_documentation_status = p.documentation_status
@@ -155,8 +167,13 @@ def derive_state(encounter: Encounter, events: list[Event]) -> DerivedState:
                       "is_first_plan": st.first_plan_seq is None}
             if st.first_plan_seq is None:
                 st.first_plan_seq = ev.seq
+            commit["addresses_event_ids"] = list(p.addresses_event_ids)
+            commit["differential_refs"] = [c.disease_ref for c in sorted(p.differential, key=lambda c: (c.rank is None, c.rank or 0))]
+            commit["decision_point"] = len(st.plan_commits) + 1
             st.plan_commits.append(commit)
             st.active_plan_event_id = ev.event_id
+            st.new_information_after_plan = []
+            st.reassessment_pending = False
         elif t == EventType.case_finalized:
             st.finalized = True
             st.finalization = {"event_id": ev.event_id, "seq": ev.seq, "information_exhausted": p.information_exhausted,

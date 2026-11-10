@@ -331,7 +331,11 @@ class PathwayService:
                     if n.ref not in per:
                         widened.append({"disease_ref": n.ref, "name": n.name, "etiology_class": n.props.get("etiology_class"),
                                         "via": f"isa_{widen}_of", "of": ref})
+        for ref, d in per.items():
+            d["matched_count"] = len(d["matched_findings"])
+            d["total_phenotype_edges"] = len(self.reader.phenotypes_of(ref))
         return {"findings": finding_refs, "findings_with_no_match": sorted(requested - matched_findings),
-                "diseases": sorted(per.values(), key=lambda d: (-len(d["matched_findings"]), d["name"])),
+                "diseases": sorted(per.values(), key=lambda d: d["name"]),          # by name: no implied ranking
                 "widened": widened, "scope": scope, "widen": widen,
-                "note": "counts of matched findings are structural, not probabilities or scores"}
+                "note": "diseases are listed alphabetically. matched_count and total_phenotype_edges are structural; a high count reflects "
+                        "curation density of that disease in the KG, not likelihood. Rank candidates on the recorded findings, not on these counts"}

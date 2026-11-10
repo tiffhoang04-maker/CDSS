@@ -73,6 +73,7 @@ def test_observations_results_and_fact_source_guard(ctx):
     assert len(d["unresolved"]) == 2 and d["gaps"][0]["observation_status"] == "unknown"
     with pytest.raises(ClinicalError):
         cl.submit_observations(pid, eid, [{"text": "x", "category": "exam", "status": "reported_present"}], "model")
+    cl.propose_differential(pid, eid, [{"disease_ref": "Fungal keratitis", "rank": 1}])   # benchmark mode: results need a differential
     rej = cl.submit_result(pid, eid, {"action_ref": "ExMCaction:39", "documentation_status": "result_recorded",
                                       "structured": {"growth": "maybe"}}, "harness")
     assert not rej["accepted"] and rej["rejection_event_id"]

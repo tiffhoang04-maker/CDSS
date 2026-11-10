@@ -116,15 +116,19 @@ def build_context(settings: Optional[Settings] = None, reader: Optional[KGReader
     else:
         run.kg_fingerprint = kg_fingerprint or "fixture"
     resources = ResourceResolver(reader, policy)
-    pathway = PathwayService(reader, policy, resources, results, kg_cfg.get("diagnostic_edge_types", ["DIAGNOSES_AdD", "ASSESSES_AaD"]),
+    confirmatory = list(kg_cfg.get("confirmatory_edge_types", ["DIAGNOSES_AdD"]))
+    assessment = list(kg_cfg.get("assessment_edge_types", ["ASSESSES_AaD"]))
+    legacy = kg_cfg.get("diagnostic_edge_types")          # pre-split configs: everything retrievable, only DIAGNOSES_AdD confirmatory
+    retrieval_types = list(legacy) if legacy else confirmatory + [t for t in assessment if t not in confirmatory]
+    pathway = PathwayService(reader, policy, resources, results, retrieval_types,
                              kg_cfg.get("isa_max_depth", 4), run.kg_fingerprint)
     index = TermIndex(reader)
     dg = DiseaseGrounder(index, aliases, reader)
     pg = PhenotypeGrounder(index, reader)
     decision = DecisionOps(store, reader, pathway, dg, readiness_cfg, scenario_cfg, run.kg_fingerprint, run.code_version,
-                           pathway.diagnostic_edge_types, results)
+                           confirmatory, assessment, results)
     clinical = ClinicalOps(store, reader, dg, pg, index, results, pathway, intake, run.kg_fingerprint, run.code_version,
-                           pathway.diagnostic_edge_types, channel="clinical_llm", decision=decision)
+                           confirmatory, assessment, channel="clinical_llm", decision=decision)
     ctx = AppContext(settings, cfg_dir, server_cfg, exposure, store, reader, policy, aliases, intake, results, resources, pathway,
                      index, dg, pg, clinical, decision, readiness_cfg, scenario_cfg, run, fp, adapter, self_test, startup_warnings=warnings)
     dc = server_cfg.get("dynamic_cypher", {})

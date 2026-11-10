@@ -49,27 +49,47 @@ This client restriction complements, but does not replace, the server prompt: `c
 not to browse, search PubMed or call other connectors. Tool availability must still be restricted by the client because a
 prompt alone is not a security boundary.
 
-## Prospective checkpoint for development cases
+## Decision-cycle protocol for development cases
 
-The manual progressive-disclosure workflow is unchanged: paste presentation/examination, then diagnostics, then the
-reported treatment, then the outcome, in separate turns. What changed is that the server now enforces an order inside a
-`retrospective_benchmark` encounter (the default mode):
+The manual progressive-disclosure workflow is unchanged: you paste the case in phases and reveal each answer only after
+the model has committed its own. The runner paragraph now only points the model at the server prompt
+`clinical_host_instructions`; the protocol itself lives in host rules 14 to 17. In a `retrospective_benchmark` encounter
+(the default) the server enforces the order:
 
-1. Before you paste the reported treatment, the model must call `plan_commit`. That tool needs either an `rx_recommend`
-   event or an explicit deferred / escalated / no_kg_supported_plan decision with a reason, plus a monitoring action or an
-   explicit monitoring gap. It snapshots the differential, readiness, uncertainty, KG fingerprint and `basis_last_seq`.
-2. The transitions to `treatment` and `monitoring` are rejected until a plan is committed. `case_finalize` is required
-   before `encounter_close`.
-3. Paste the reported treatment and outcome only after the plan is committed. The model records them as observations with
-   category `treatment_report` or `outcome_report`. Recorded before the first commit, they set
-   `contaminated_by_disclosed_treatment` on the run and on every later recommendation and plan; the first contaminating
-   event id and sequence are kept.
-4. `case_finalize` reports case completion, decision readiness, the prospective plan, contamination and closure as five
-   separate sections. `sufficient_to_act=false` never blocks commitment, finalization or closure.
+1. **Presentation, then blind workup.** After the presentation and examination the model records a differential and
+   proposes the workup it would order. The server rejects any result recorded before a differential exists. Each result
+   records whether its action was proposed beforehand (`proposed_before_result`), which is the benchmark signal for the
+   diagnostic step.
+2. **Results, then plan.** Results go through `obs_submit_result`; result-like sentences sent as observations get an
+   advisory warning naming candidate actions. The model then calls `plan_commit` (a recommendation or an explicit
+   deferred / escalated / no_kg_supported_plan decision, plus a monitoring action or gap). Treatment and monitoring
+   transitions are rejected until a plan exists.
+3. **Course, and repeat on complications.** The treatment given is recorded as `treatment_report`. New findings
+   (complications, worsening, treatment failure) are recorded as exam or symptom observations; they put the encounter
+   into reassessment and finalization is rejected until a superseding `plan_commit` answers them. `outcome_report` is
+   reserved for end-state outcomes and never reopens the cycle; one that reads like a complication gets an advisory
+   warning.
+4. **Finalize, then close.** `case_finalize` returns one row per decision point: the plan, the findings it answered, and
+   the reported course disclosed between it and the next plan. Reports disclosed before any plan are listed separately
+   and set `contaminated_by_disclosed_treatment`. `sufficient_to_act=false` never blocks commitment, finalization or
+   closure.
 
-The ordering proof for a clean run is `plan_commit.basis_last_seq` against the turn in which you pasted the course.
-Category-based detection is definitive when it fires; a lexical match of pre-plan observations against therapy names is
-reported as advisory only. `live` mode keeps the plain stage graph with none of these gates.
+Observation style matters for grounding: put the finding as a canonical term in `text` and the sentence in `detail`.
+Report categories are never grounded. A typed observation that does not ground as a whole returns `suggested_terms`
+found inside it, as advice only; no `grounded_ref` is assigned from a sub-span.
+
+**Confirmation is structural, never clinical.** `config/server.yaml` separates `confirmatory_edge_types` (`DIAGNOSES_AdD`)
+from `assessment_edge_types` (`ASSESSES_AaD`). Both drive retrieval, differential exploration and discriminating actions.
+Only a recorded result from a confirmatory-edge action is structurally eligible as the basis of a CONFIRMS or EXCLUDES
+verdict; an assessment-edge result can support or weaken only. Structural eligibility means the cited result exists and
+comes from the right kind of action. The server never interprets whether the result supports the verdict; that is the
+model's inference and is recorded as such. Etiologies with no confirmatory-edge action in the KG (currently the
+noninfectious ones) therefore remain diagnostically uncertain under readiness, and the limitation is reported in words.
+This is intentional: the server does not establish clinical diagnoses from history or phenotype observations.
+
+Retrieval tools default to `detail="compact"` (resource names, pathways, ledger status); pass `detail="full"` for
+provenance notes and literature occurrences. Restart the server after upgrading: an older process cannot read
+encounters that contain newer event types. `live` mode keeps the plain stage graph with none of these gates.
 
 ## Step 5 trusted administration boundary
 

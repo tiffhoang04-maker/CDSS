@@ -44,6 +44,11 @@ HOST_INSTRUCTIONS += """
    stable identifier), then encounter_open. Record every disclosed fact in the encounter before using it in reasoning.
    On later turns, record the newly disclosed observations, completed non-therapy assessments and assessment results
    before updating the differential. Never withhold registration merely because the user did not supply an identifier.
+   Ask once, in one message, for the safety and risk intake if the case has not stated it: allergies, current medications,
+   contact lens wear, ocular trauma or exposure, prior ocular surgery, systemic immunosuppression or autoimmune disease.
+   Record each answer with patient_update; "not documented in the case" is recorded as not_documented_in_source and is a
+   valid answer. Do not ask again. rx_recommend and plan_commit warn while allergies or current medications remain
+   not_yet_asked.
 10. Use only this CDSS MCP server and facts supplied in the conversation for case assessment. Do not browse the web,
    search PubMed, call another MCP server or connector, or use unstated background facts to fill a KG gap. Report the
    gap and continue with explicit uncertainty. Client configuration must enforce this boundary as well.
@@ -58,22 +63,48 @@ HOST_INSTRUCTIONS += """
    an administration event. At the end of a completed development case, return encounter_state and audit_trail, state
    remaining decision-relevant gaps, and stop asking questions when no unresolved gap would change the assessment or
    proposed next actions. End that final response with the exact marker `CASE_ASSESSMENT_COMPLETE`.
-14. Prospective checkpoint (required in retrospective_benchmark mode). Never ask what treatment was given or how the case
-   turned out until you have committed a plan. Once diagnostic results are recorded: record evidence (dx_record_evidence),
-   run dx_coverage_report and dx_readiness_check, retrieve kg_treatments_for_disease for the leading candidate(s), then
-   either call rx_recommend or decide explicitly to defer, escalate or state that the KG supports no plan. Propose a
-   monitoring action (action_propose) or state an explicit monitoring gap. Then call plan_commit. The server rejects
-   the transition to treatment or monitoring and the final closure until this is done. A provisional plan with
-   sufficient_to_act=false is valid when its limitations are stated.
-15. Record the reported course only after plan_commit, as observations with category treatment_report (what was given)
-   or outcome_report (what happened). These are retrospective source facts, never administration events, and they
-   never change the committed plan. If the user volunteers treatment or outcome before you have committed, record it
-   under those categories anyway: the server marks the run contaminated_by_disclosed_treatment and that honesty is
-   required.
+14. Decision cycle (required in retrospective_benchmark mode). The case is disclosed in phases and you must commit your
+   own answer before each answer is revealed.
+   a. After the presentation and examination, before the diagnostic results: ask the safety and risk intake of rule 9
+      before committing the first plan, not after; then record a working differential
+      (dx_propose_differential), retrieve the KG diagnostic actions for the candidates, propose the workup you would
+      order (action_propose), and commit a first plan (plan_commit) stating whether you would start empiric treatment
+      now (rx_recommend for the leading candidates) or explicitly defer treatment until results, with the reason. Then
+      say you are ready for results. The server rejects any result recorded before a differential exists. Do not ask
+      the user to "continue" with more findings; assess what you have.
+   b. After the diagnostic results: record them with obs_submit_result against the performed actions, record evidence
+      (dx_record_evidence), run dx_coverage_report and dx_readiness_check, retrieve kg_treatments_for_disease for the
+      leading candidate(s), then call rx_recommend or decide explicitly to defer, escalate or state that the KG supports
+      no plan. Propose a monitoring action (action_propose) or state a monitoring gap. Call plan_commit and say the plan
+      is committed. Never ask what treatment was given or how the case turned out. A provisional plan with
+      sufficient_to_act=false is valid when its limitations are stated.
+   c. The cycle repeats. Whenever a disclosure contains a new finding, complication, treatment failure or worsening,
+      that is a new decision point: record the treatment that was given as treatment_report, record the new findings
+      as exam or symptom observations (not outcome_report), update the differential, retrieve KG actions for the new
+      findings, propose what you would assess and do now, and call plan_commit again before asking what was done next.
+      The server rejects finalization while new findings stand without a superseding plan.
+      If the only new information is the final visit, call case_finalize with acknowledge_end_state=true and a reason.
+   d. Rank the differential on the recorded findings and give a reason for the leading candidate. When you present the
+      differential, say that the ranks are an ordered model inference and not probabilities. kg_diseases_for_findings
+      lists diseases alphabetically with matched and total phenotype-edge counts; a high count reflects how densely that
+      disease is curated in the KG, not how likely it is.
+   e. monitoring_action_refs in plan_commit are for monitoring and examination actions (slit lamp, acuity, pressure,
+      sensation, the Monitoring action), not workup: culture, PCR, stains, serology and procedures are proposed with
+      action_propose and the server rejects them as monitoring.
+15. Therapy the patient is already using when the case opens is history, not the reported course: record it with category
+   prior_treatment and in current_medications. It is known to the treating clinicians too and is never contamination.
+   Record the reported course only after plan_commit. treatment_report is what was given during the case; outcome_report
+   is reserved for end-state outcomes (healed, final acuity, resolved). These are retrospective source facts, never administration
+   events, and they never alter an already committed plan, but a new finding inside them opens a new decision point
+   (rule 14c). If the user volunteers treatment or outcome before you have committed, record it under those categories
+   anyway: the server marks the run contaminated_by_disclosed_treatment and that honesty is required.
 16. Finish with case_finalize (information_exhausted true/false plus remaining gaps), then encounter_close. Report case
    completion, decision readiness and encounter closure as three separate statements. An unconfigured readiness
    criterion is a limitation; it does not mean more case information exists or is obtainable.
-17. Tool economy: obs_submit already grounds each observation and returns grounded_ref and candidates; do not re-resolve
+17. Observation style: put the finding as a short canonical term in text (e.g. "Hypopyon", "Corneal perforation") and the
+   sentence as reported in detail, so the term can ground and reach retrieval. One finding per observation. If a
+   sentence does not ground, the response lists suggested_terms found inside it; re-record the finding as that term.
+   Tool economy: obs_submit already grounds each observation and returns grounded_ref and candidates; do not re-resolve
    the same phrases with resolve_phenotype/resolve_term. Omit mapped_value in obs_submit_result unless the action's
    result schema exposes KG output_params. Request audit_trail once, at the end."""
 
@@ -91,6 +122,52 @@ def kg_prov(ctx: AppContext, extra: Optional[dict] = None) -> list[dict]:
 
 def enc_prov(event_ids: list[str]) -> list[dict]:
     return [{"tier": "encounter_observation", "event_ids": event_ids}]
+
+
+def _names(rs: list[dict]) -> list[dict]:
+    return [{"ref": r.get("ref"), "name": r.get("name")} for r in rs]
+
+
+def compact_action(a: dict) -> dict:
+    """Context-light projection of an action block: identity, pathway, resources by name, ledger status.
+    Provenance notes, literature occurrences, edge dictionaries and evidence are available with detail='full'."""
+    res = a.get("resources") or {}
+    expl = a.get("retrieval_explanation") or []
+    return {"action_id": a["action_id"], "name": a["name"], "canonical_name": a.get("canonical_name"),
+            "workflow_stages": a.get("workflow_stages", []),
+            "disease_specific": any(e.get("via") == "direct" for e in expl),
+            "pathways": [{"via": e.get("via"), "rel_type": e.get("rel_type"), "through_ref": e.get("through_ref"),
+                          "through_name": e.get("through_name"), "requested_ref": e.get("requested_ref")} for e in expl],
+            "shared_with_targets": [{"ref": t.get("ref"), "name": t.get("name")} for t in a.get("shared_with_targets", [])],
+            "resources": {"required": _names(res.get("required", [])),
+                          "one_of": {g: _names(rs) for g, rs in (res.get("one_of") or {}).items()},
+                          "options": {g: _names(rs) for g, rs in (res.get("options") or {}).items()},
+                          "conditional": [{**r_, "condition_context": (r_.get("edge") or {}).get("condition_context")}
+                                          for r_ in _names(res.get("conditional", []))]},
+            "contraindications": a.get("contraindications", "not_documented"),
+            "result_family": (a.get("result_schema") or {}).get("family"),
+            "lifecycle_status": a.get("lifecycle_status"), "result_documentation_status": a.get("result_documentation_status"),
+            "is_category": a.get("is_category", False)}
+
+
+def compact_payload(d: dict, detail: str) -> tuple[dict, list[str]]:
+    """Returns (payload, warnings). Unknown detail values fall back to compact rather than failing the call."""
+    warnings: list[str] = []
+    if detail not in ("compact", "full"):
+        warnings.append(f"detail '{detail}' is not recognised; returned compact. Valid values: compact | full")
+        detail = "compact"
+    if detail == "full":
+        return {**d, "detail": "full"}, warnings
+    out = {k: v for k, v in d.items() if k != "actions"}
+    out["actions"] = [compact_action(a) for a in d.get("actions", [])]
+    if isinstance(out.get("contraindications"), list):
+        out["contraindications"] = [{"drug_ref": c.get("drug_ref"), "drug_name": c.get("drug_name"), "target_ref": c.get("target_ref")}
+                                    for c in out["contraindications"]]
+    if isinstance(out.get("label_level_drug_edges"), dict):
+        out["label_level_drug_edges"] = {k: len(v) for k, v in out["label_level_drug_edges"].items()}
+    out["detail"] = "compact"
+    out["detail_note"] = "compact projection: resource names only, no provenance notes or literature occurrences; pass detail='full' for the complete record"
+    return out, warnings
 
 
 def _tool_name(dotted: str) -> str:
@@ -162,8 +239,11 @@ def build_app(ctx: AppContext, tiers: tuple[str, ...] = ("clinical_llm",)) -> Fa
 
     def encounter_open(patient_id: str, presenting_complaint: Optional[str] = None, mode: str = "retrospective_benchmark",
                        operator_profile: str = "not_applicable") -> dict:
-        return envelope(cl.encounter_open(patient_id, mode, presenting_complaint, operator_profile))
-    register("encounter_open", encounter_open, "Open a new clinical episode for a patient. The presenting complaint belongs to the encounter.", "clinical_llm")
+        d = cl.encounter_open(patient_id, mode, presenting_complaint, operator_profile)
+        return envelope(d, d.pop("warnings", []))
+    register("encounter_open", encounter_open, "Open a new clinical episode for a patient. The presenting complaint belongs to the encounter. "
+             "mode: retrospective_benchmark (default; development cases, decision-cycle gates active) | live (plain stage graph). "
+             "operator_profile: not_applicable (default; the only active profile) | trained_cmo | untrained_crew (inactive future profiles).", "clinical_llm")
 
     def encounter_state(patient_id: str, encounter_id: str, sections: Optional[list[str]] = None) -> dict:
         return envelope(cl.encounter_state(patient_id, encounter_id, sections))
@@ -188,8 +268,19 @@ def build_app(ctx: AppContext, tiers: tuple[str, ...] = ("clinical_llm",)) -> Fa
     def obs_submit(patient_id: str, encounter_id: str, observations: list[dict], source: str = "operator") -> dict:
         d = cl.submit_observations(patient_id, encounter_id, observations, source)
         w = [f"{len(d['unresolved'])} observation(s) could not be grounded to a KG node; recorded as text"] if d["unresolved"] else []
+        if d.get("possible_assessment_results"):
+            w.append(f"{len(d['possible_assessment_results'])} observation(s) read like assessment results; record them with obs_submit_result "
+                     "against the performed action (see possible_assessment_results.candidate_actions)")
+        if d.get("possible_new_findings"):
+            w.append(f"{len(d['possible_new_findings'])} outcome_report observation(s) read like new findings or complications; record new findings "
+                     "as exam/symptom observations so they open a new decision point")
+        if d.get("reassessment_required"):
+            w.append("reassessment_required: new findings/results were recorded after the committed plan; update the differential, retrieve KG "
+                     "actions for them and call plan_commit again before asking what was done next or finalizing")
         return envelope(d, w, enc_prov([r["event_id"] for r in d["recorded"]]))
-    register("obs_submit", obs_submit, "Record observations (each: text, category symptom|history|exam|phenotype|treatment_report|outcome_report|other, "
+    register("obs_submit", obs_submit, "Record observations (each: text as the canonical finding term, optional detail with the sentence as reported, "
+             "optional timepoint with the clinical chronology as disclosed e.g. 'day 2', "
+             "category symptom|history|exam|phenotype|treatment_report|outcome_report|other, "
              "status unknown|not_yet_assessed|reported_present|reported_absent|unable_to_obtain|not_documented_in_source, reported_by, observed_at?). "
              "Grounded to KG phenotypes/diseases when possible; the response already carries grounded_ref and candidates, so do not re-resolve the "
              "same phrases. treatment_report/outcome_report are retrospective source facts about the reported course (never administration events); "
@@ -198,18 +289,19 @@ def build_app(ctx: AppContext, tiers: tuple[str, ...] = ("clinical_llm",)) -> Fa
 
     def obs_submit_result(patient_id: str, encounter_id: str, action_ref: str, documentation_status: str,
                           verbatim_result: Optional[str] = None, structured: Optional[dict] = None, mapped_value: Optional[str] = None,
-                          observed_at: Optional[str] = None, performed_by: Optional[str] = None, lifecycle: Optional[str] = None,
-                          source: str = "operator") -> dict:
+                          observed_at: Optional[str] = None, timepoint: Optional[str] = None, performed_by: Optional[str] = None,
+                          lifecycle: Optional[str] = None, source: str = "operator") -> dict:
         payload = {"action_ref": action_ref, "documentation_status": documentation_status, "verbatim_result": verbatim_result,
-                   "structured": structured or {}, "mapped_value": mapped_value, "observed_at": observed_at,
+                   "structured": structured or {}, "mapped_value": mapped_value, "observed_at": observed_at, "timepoint": timepoint,
                    "performed_by": performed_by, "lifecycle": lifecycle}
         d = cl.submit_result(patient_id, encounter_id, payload, source)
         if not d["accepted"]:
             return envelope(d, errors=["result rejected: " + "; ".join(d["reasons"])])
-        return envelope(d, provenance=enc_prov([d["event_id"]]))
+        w = [n for n in d.get("notes", []) if "not proposed" in n]
+        return envelope(d, w, enc_prov([d["event_id"]]))
     register("obs_submit_result", obs_submit_result, "Record an assessment result for a KG action. verbatim_result is preserved as given; "
              "documentation_status no_result|result_recorded|inconclusive|pending; optional structured fields per result family; "
-             "omit mapped_value unless the action's result schema exposes KG output_params; "
+             "omit mapped_value unless the action's result schema exposes KG output_params; optional timepoint ('day 2'); "
              "invalid submissions are rejected (never coerced). Therapies take no result value.", "clinical_llm")
 
     def obs_correct(patient_id: str, encounter_id: str, target_event_id: str, correction: dict, reason: str, source: str = "operator") -> dict:
@@ -246,7 +338,8 @@ def build_app(ctx: AppContext, tiers: tuple[str, ...] = ("clinical_llm",)) -> Fa
                          "relationship_patterns": patterns, "clinical_property_keys_by_label": keys,
                          "action_target_relationships": list(ACTION_TARGET_RELS), "resource_relationships": list(RESOURCE_RELS),
                          "identifier_namespaces": ["DOID:", "MONDO: (mondo_id property)", "HP: (identifier or hpo_id)", "MeSH D-number",
-                                                   "ExMCaction:", "ExMCcondition:", "ExMCmedkit:", "CUAction:", "CUResource:", "CUdisease:"],
+                                                   "ExMCaction:", "ExMCcondition:", "ExMCmedkit:", "CUAction:", "CUResource:", "CUdisease:",
+                                                   "CUphenotype: (hand-curated phenotypes without an HPO term)"],
                          "notes": ["Resource type is the resource_type property, not a label (41 enhanced resources carry only :MedKit).",
                                    "Phenotype nodes may hold the HPO code in hpo_id without an identifier.",
                                    "Multi-valued relationship properties are pipe-delimited strings; node lists may contain 'NULL'.",
@@ -271,13 +364,16 @@ def build_app(ctx: AppContext, tiers: tuple[str, ...] = ("clinical_llm",)) -> Fa
              "(scope etiology_set|all; widen none|parents|children). Structural counts only, no scores.", "clinical_llm")
 
     def kg_actions_for_targets(target_refs: list[str], rel_types: Optional[list[str]] = None, include_inherited: bool = True,
-                               expand_categories: bool = False, patient_id: Optional[str] = None, encounter_id: Optional[str] = None) -> dict:
+                               expand_categories: bool = False, patient_id: Optional[str] = None, encounter_id: Optional[str] = None,
+                               detail: str = "compact") -> dict:
         d = ctx.pathway.actions_for_targets(target_refs, rel_types, include_inherited, expand_categories, _ledger(patient_id, encounter_id))
         w = [f"unresolved target refs: {d['unresolved_refs']}"] if d["unresolved_refs"] else []
-        return envelope(d, w, kg_prov(ctx))
+        payload, dw = compact_payload(d, detail)
+        return envelope(payload, w + dw, kg_prov(ctx))
     register("kg_actions_for_targets", kg_actions_for_targets, "Actions linked to Disease/Condition/Phenotype refs through verified relationships, each "
-             "with retrieval pathway (direct|isa_ancestor|condition|phenotype), targets, evidence, grouped resources, result schema, "
-             "shared_with_targets and ledger status when an encounter is given.", "clinical_llm")
+             "with retrieval pathway (direct|isa_ancestor|condition|phenotype), resources by name, shared_with_targets and ledger status when an "
+             "encounter is given. detail='compact' (default) omits provenance notes, literature occurrences and evidence; detail='full' returns them.",
+             "clinical_llm")
 
     def kg_resources_for_action(action_ref: str) -> dict:
         groups = ctx.resources.for_actions([action_ref]).get(action_ref)
@@ -300,8 +396,12 @@ def build_app(ctx: AppContext, tiers: tuple[str, ...] = ("clinical_llm",)) -> Fa
              "(DIAGNOSES_AdD, ASSESSES_AaD): covers / does_not_cover per action, no_discriminating_action_remains. No sensitivity/specificity.", "clinical_llm")
 
     def kg_treatments_for_disease(disease_ref: str, include_inherited: bool = True, patient_id: Optional[str] = None,
-                                  encounter_id: Optional[str] = None) -> dict:
-        d = ctx.pathway.treatments_for_disease(disease_ref, include_inherited, _ledger(patient_id, encounter_id))
+                                  encounter_id: Optional[str] = None, detail: str = "compact") -> dict:
+        g = ctx.disease_grounder.ground(disease_ref)
+        if g["status"] != "matched":
+            return envelope({"disease_ref": disease_ref, "grounding": g},
+                            errors=[f"disease '{disease_ref}' not grounded ({g['status']}); candidates: {[c['ref'] for c in g.get('candidates', [])][:5]}"])
+        d = ctx.pathway.treatments_for_disease(g["node"]["ref"], include_inherited, _ledger(patient_id, encounter_id))
         direct = [a for a in d["actions"] if any(e["via"] == "direct" for e in a["retrieval_explanation"])]
         d["direct_treatment_action_count"] = len(direct)
         d["non_specific_treatment_action_count"] = len(d["actions"]) - len(direct)
@@ -311,9 +411,12 @@ def build_app(ctx: AppContext, tiers: tuple[str, ...] = ("clinical_llm",)) -> Fa
             w.append("no_documented_supported_treatment: the KG documents no disease-specific (direct) treatment action for this "
                      "disease" + ("; the listed actions are shared considerations reached through ancestor/condition/phenotype paths"
                                   if d["actions"] else ""))
-        return envelope(d, w, kg_prov(ctx), uncertainty_state=u)
+        payload, dw = compact_payload(d, detail)
+        return envelope(payload, w + dw, kg_prov(ctx), uncertainty_state=u)
     register("kg_treatments_for_disease", kg_treatments_for_disease, "KG-documented treatment considerations (ASSISTSTREATMENT_*) with resource options, "
-             "shared_with_targets, label-level drug edges and contraindications (or not_documented). Retrievable under uncertainty; not a recommendation.", "clinical_llm")
+             "shared_with_targets, label-level drug edges and contraindications (or not_documented). Retrievable under uncertainty; not a recommendation. "
+             "detail='compact' (default) gives resource names only; detail='full' adds provenance notes and literature-derived occurrences, which "
+             "rx_recommend also returns for the chosen actions.", "clinical_llm")
 
     def kg_alternatives_for_action(action_ref: str) -> dict:
         return envelope(ctx.pathway.alternatives_for_action(action_ref), provenance=kg_prov(ctx))
@@ -350,7 +453,7 @@ def build_app(ctx: AppContext, tiers: tuple[str, ...] = ("clinical_llm",)) -> Fa
 
     def dx_propose_differential(patient_id: str, encounter_id: str, candidates: list[dict]) -> dict:
         d = cl.propose_differential(patient_id, encounter_id, candidates)
-        w = [f"{len(d['rejected'])} candidate(s) not grounded and not recorded"] if d["rejected"] else []
+        w = ([f"{len(d['rejected'])} candidate(s) not grounded and not recorded"] if d["rejected"] else []) + d.pop("warnings", [])
         return envelope(d, w, [{"tier": "model_inference", "event_ids": [d["event_id"]]}])
     register("dx_propose_differential", dx_propose_differential, "Record the working differential (each: disease_ref or name, rationale, rank). "
              "Ungrounded candidates are rejected. Recorded as model_inference.", "clinical_llm")
@@ -390,6 +493,7 @@ def build_app(ctx: AppContext, tiers: tuple[str, ...] = ("clinical_llm",)) -> Fa
         if d.get("contaminated_by_disclosed_treatment"):
             w.append("contaminated_by_disclosed_treatment: a treatment/outcome report was recorded before any committed plan; this proposal "
                      "cannot be evaluated as independent")
+        w.extend(d.get("safety_warnings", []))
         return envelope(d, w, [{"tier": "model_inference", "event_ids": [d["event_id"]]}] + kg_prov(ctx), uncertainty_state=d["uncertainty_state"])
     register("rx_recommend", rx_recommend, "Record a research/simulation TREATMENT PROPOSAL for a grounded disease from KG-linked treatment actions "
              "(optionally restricted to action_refs). Preserves retrieval pathway specificity, shared targets, resource option groups and "
@@ -410,8 +514,10 @@ def build_app(ctx: AppContext, tiers: tuple[str, ...] = ("clinical_llm",)) -> Fa
              "remains the answer of record. Does not require sufficient_to_act. Gates treatment/monitoring transitions in benchmark mode.", "clinical_llm")
 
     def case_finalize(patient_id: str, encounter_id: str, information_exhausted: bool, remaining_gaps: Optional[list[str]] = None,
-                      summary_from_model: Optional[str] = None) -> dict:
-        d = ctx.decision.case_finalize(patient_id, encounter_id, information_exhausted, remaining_gaps, summary_from_model)
+                      summary_from_model: Optional[str] = None, acknowledge_end_state: bool = False,
+                      acknowledgement_reason: Optional[str] = None) -> dict:
+        d = ctx.decision.case_finalize(patient_id, encounter_id, information_exhausted, remaining_gaps, summary_from_model,
+                                       acknowledge_end_state, acknowledgement_reason)
         w = []
         if d["contamination"]["contaminated_by_disclosed_treatment"]:
             w.append("contaminated_by_disclosed_treatment: the prospective plan was committed after a treatment/outcome disclosure")
@@ -419,8 +525,12 @@ def build_app(ctx: AppContext, tiers: tuple[str, ...] = ("clinical_llm",)) -> Fa
             w.append("decision readiness not sufficient_to_act (advisory; does not block finalization or closure)")
         return envelope(d, w, [{"tier": "model_inference", "event_ids": [d["event_id"]]}], uncertainty_state=d["uncertainty_state"])
     register("case_finalize", case_finalize, "Record that the available case information has been processed (information_exhausted true/false with "
-             "remaining_gaps). Returns case_completion, decision_readiness, prospective_plan, contamination and encounter_closure as separate "
-             "sections. Requires a committed plan in benchmark mode; never requires sufficient_to_act. Call encounter_close afterwards.", "clinical_llm")
+             "remaining_gaps). Returns case_completion, decision_readiness, prospective_plan, decision_points (each committed plan with the "
+             "findings it answered and the reported course disclosed after it), pre_plan_disclosures, contamination and encounter_closure as "
+             "separate sections. Requires a committed plan and no pending reassessment in benchmark mode, unless acknowledge_end_state=true with an "
+             "acknowledgement_reason declares the pending information end-state (the final visit) and the plan unchanged. Never requires "
+             "sufficient_to_act. "
+             "Call encounter_close afterwards.", "clinical_llm")
 
     def rx_record_administration(patient_id: str, encounter_id: str, action_ref: str, administered_at: str, reported_by: str,
                                  resource_refs: Optional[list[str]] = None, details: Optional[str] = None,

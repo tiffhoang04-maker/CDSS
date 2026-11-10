@@ -5,9 +5,12 @@ kg:
   version_label: integrated2-2026-10-26   # human label; count fingerprint and snapshot checksum are computed
   query_timeout_s: 10
   max_rows: 500
-  # APPROVED: these edge types identify potentially relevant diagnostic assessments.
-  # Neither establishes confirmation or exclusion; results must be interpreted explicitly by the LLM.
-  diagnostic_edge_types: [DIAGNOSES_AdD, ASSESSES_AaD]
+  # APPROVED: these edge types identify potentially relevant diagnostic assessments. Both are used for retrieval,
+  # differential exploration and discriminating-action logic. Only a recorded result from a confirmatory-edge action is
+  # STRUCTURALLY ELIGIBLE as the basis of a CONFIRMS/EXCLUDES verdict; an assessment-edge result can support or weaken only.
+  # Structural eligibility is not clinical validation: the server never interprets whether a result supports a verdict.
+  confirmatory_edge_types: [DIAGNOSES_AdD]
+  assessment_edge_types: [ASSESSES_AaD]
   diagnostic_edge_types_status: approved
   isa_max_depth: 4
   retrieval_paths:            # APPROVED: preserved and labelled separately in every response
