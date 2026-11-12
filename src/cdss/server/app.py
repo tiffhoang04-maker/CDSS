@@ -107,6 +107,27 @@ HOST_INSTRUCTIONS += """
    Tool economy: obs_submit already grounds each observation and returns grounded_ref and candidates; do not re-resolve
    the same phrases with resolve_phenotype/resolve_term. Omit mapped_value in obs_submit_result unless the action's
    result schema exposes KG output_params. Request audit_trail once, at the end."""
+HOST_INSTRUCTIONS += """
+18. Interactive simulation (encounter mode interactive_simulation). Open the encounter with that mode when the user asks
+   for an interactive case. You receive only the opening presentation and then only what you request; nothing else is
+   volunteered. The case moves through six workflow stages: intake and history, initial assessment, differential,
+   investigation, treatment planning, monitoring and reassessment.
+   a. Request with information_request: history questions (questions), intake fields (intake_fields), and examinations,
+      tests or follow-up examinations by KG action id (action_refs). The server tags each item with its stage. Then ask
+      the user for the same items in plain language in the same turn; the tool call is the record, the question is what
+      the user answers. Never ask the user for anything you have not requested through information_request.
+      Investigations need a recorded differential first; treatments are never requested, they are proposed with
+      rx_recommend and committed with plan_commit.
+   b. Record every answer before asking more: results with obs_submit_result against the requested action; when the user
+      says the case does not document it, action_set_status unavailable with reason_code not_performed_in_source (an
+      absent result, never a negative); observations with request_event_id (and question_index) for questions;
+      patient_update for intake fields. A new request is rejected while an earlier one is still open, and observations
+      that do not cite a request are rejected after the presentation.
+   c. Decide under uncertainty. After the configured number of request rounds since your last plan the server requires
+      plan_commit; a provisional, deferred or escalated plan with stated limitations is acceptable. Commit as soon as you
+      have nothing further that would change the decision; do not ask for information to confirm what you already think.
+   d. The published treatment and outcome are never disclosed. Follow-up findings appear only if you request monitoring
+      after committing a plan. Finish with case_finalize and encounter_close as in rule 16."""
 
 
 def envelope(data: Any = None, warnings: Optional[list[str]] = None, provenance: Optional[list[dict]] = None,
@@ -237,12 +258,16 @@ def build_app(ctx: AppContext, tiers: tuple[str, ...] = ("clinical_llm",)) -> Fa
         return envelope(cl.patient_update(patient_id, fields, reason, source))
     register("patient_update", patient_update, "Append new longitudinal field values with a reason; previous values are retained.", "clinical_llm")
 
-    def encounter_open(patient_id: str, presenting_complaint: Optional[str] = None, mode: str = "retrospective_benchmark",
+    default_mode = (ctx.server_cfg.get("scenario") or {}).get("default_mode", "retrospective_benchmark")
+
+    def encounter_open(patient_id: str, presenting_complaint: Optional[str] = None, mode: Optional[str] = None,
                        operator_profile: str = "not_applicable") -> dict:
-        d = cl.encounter_open(patient_id, mode, presenting_complaint, operator_profile)
+        d = cl.encounter_open(patient_id, mode or default_mode, presenting_complaint, operator_profile)
         return envelope(d, d.pop("warnings", []))
     register("encounter_open", encounter_open, "Open a new clinical episode for a patient. The presenting complaint belongs to the encounter. "
-             "mode: retrospective_benchmark (default; development cases, decision-cycle gates active) | live (plain stage graph). "
+             f"mode (default {default_mode}, from server config): interactive_simulation (request-driven: you receive only what you ask for "
+             "with information_request; decision-cycle gates plus request gates) | retrospective_benchmark (staged disclosure by the user, "
+             "for development) | live (plain stage graph). "
              "operator_profile: not_applicable (default; the only active profile) | trained_cmo | untrained_crew (inactive future profiles).", "clinical_llm")
 
     def encounter_state(patient_id: str, encounter_id: str, sections: Optional[list[str]] = None) -> dict:
@@ -445,11 +470,26 @@ def build_app(ctx: AppContext, tiers: tuple[str, ...] = ("clinical_llm",)) -> Fa
     register("action_propose", action_propose, "Record proposed KG actions (lifecycle proposed). A proposal is not a completion.", "clinical_llm")
 
     def action_set_status(patient_id: str, encounter_id: str, action_ref: str, status: str, reason: Optional[str] = None,
-                          source: str = "operator", resource_availability_override: Optional[dict] = None) -> dict:
-        d = cl.set_action_status(patient_id, encounter_id, action_ref, status, reason, source, resource_availability_override)
+                          source: str = "operator", resource_availability_override: Optional[dict] = None,
+                          reason_code: Optional[str] = None) -> dict:
+        d = cl.set_action_status(patient_id, encounter_id, action_ref, status, reason, source, resource_availability_override, reason_code)
         return envelope(d, provenance=enc_prov([d["event_id"]]))
     register("action_set_status", action_set_status, "Change an action's lifecycle (selected|attempted|completed|failed|inconclusive|declined|unavailable|superseded). "
-             "unavailable/declined/failed require a reason and return alternatives; completion-type statuses require a factual source.", "clinical_llm")
+             "unavailable/declined/failed require a reason and return alternatives; completion-type statuses require a factual source. "
+             "Optional reason_code not_performed_in_source | resource_unavailable | patient_declined; use not_performed_in_source when a "
+             "requested test is not documented in the case (an absent result, never a negative).", "clinical_llm")
+
+    def information_request(patient_id: str, encounter_id: str, action_refs: Optional[list[str]] = None,
+                            questions: Optional[list[str]] = None, intake_fields: Optional[list[str]] = None,
+                            timepoint: Optional[str] = None, rationale_from_model: Optional[str] = None) -> dict:
+        d = cl.request_information(patient_id, encounter_id, action_refs, questions, intake_fields, timepoint, rationale_from_model)
+        w = ["last request round before a plan is required: commit with plan_commit after these answers"] if d["rounds_remaining"] == 0 else []
+        return envelope(d, w, [{"tier": "model_inference", "event_ids": [d["request_event_id"]]}])
+    register("information_request", information_request, "Interactive mode only. Ask for information: history questions, intake fields, or "
+             "examinations / tests / follow-up examinations by KG action id. The user discloses only what you request. Each item is tagged "
+             "with its workflow stage (intake_history | initial_assessment | investigation | monitoring). Investigations need a differential; "
+             "treatments cannot be requested. One open request at a time; after the configured number of rounds since the last plan, "
+             "plan_commit is required.", "clinical_llm")
 
     def dx_propose_differential(patient_id: str, encounter_id: str, candidates: list[dict]) -> dict:
         d = cl.propose_differential(patient_id, encounter_id, candidates)
@@ -643,6 +683,11 @@ def build_app(ctx: AppContext, tiers: tuple[str, ...] = ("clinical_llm",)) -> Fa
 
     @app.prompt("clinical_host_instructions")
     def prompt_host() -> str:
+        return HOST_INSTRUCTIONS
+
+    @app.resource("cdss://clinical_host_instructions")
+    def res_host() -> str:
+        # Same text as the prompt, readable as a resource: some clients truncate server instructions and cannot invoke prompts.
         return HOST_INSTRUCTIONS
 
     app.registry = registry  # type: ignore[attr-defined]

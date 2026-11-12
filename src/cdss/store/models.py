@@ -77,6 +77,7 @@ class WorkflowStage(StrEnum):
     intake = "intake"
     assessment = "assessment"
     differential = "differential"
+    investigation = "investigation"      # diagnostic investigation: tests ordered to discriminate among differential candidates
     treatment = "treatment"
     monitoring = "monitoring"
     follow_up = "follow_up"
@@ -87,14 +88,19 @@ class WorkflowStage(StrEnum):
 LEGAL_TRANSITIONS: dict[WorkflowStage, set[WorkflowStage]] = {
     WorkflowStage.intake: {WorkflowStage.assessment, WorkflowStage.escalation},
     WorkflowStage.assessment: {WorkflowStage.differential, WorkflowStage.escalation},
-    WorkflowStage.differential: {WorkflowStage.assessment, WorkflowStage.treatment, WorkflowStage.escalation},
+    WorkflowStage.differential: {WorkflowStage.assessment, WorkflowStage.investigation, WorkflowStage.treatment, WorkflowStage.escalation},
+    WorkflowStage.investigation: {WorkflowStage.differential, WorkflowStage.treatment, WorkflowStage.escalation},
     WorkflowStage.treatment: {WorkflowStage.monitoring, WorkflowStage.escalation},
     WorkflowStage.monitoring: {WorkflowStage.assessment, WorkflowStage.follow_up, WorkflowStage.escalation},
     WorkflowStage.follow_up: {WorkflowStage.closure, WorkflowStage.monitoring, WorkflowStage.escalation},
-    WorkflowStage.escalation: {WorkflowStage.assessment, WorkflowStage.differential, WorkflowStage.treatment,
+    WorkflowStage.escalation: {WorkflowStage.assessment, WorkflowStage.differential, WorkflowStage.investigation, WorkflowStage.treatment,
                                WorkflowStage.monitoring, WorkflowStage.follow_up, WorkflowStage.closure},
     WorkflowStage.closure: set(),
 }
+
+# The six assessed clinical workflows, in order. Requests and commitments are tagged with one of these.
+WORKFLOW_STAGES = ("intake_history", "initial_assessment", "differential", "investigation", "treatment_planning", "monitoring")
+UNAVAILABLE_REASON_CODES = ("not_performed_in_source", "resource_unavailable", "patient_declined")
 
 
 class OperatorProfile(StrEnum):
@@ -105,7 +111,8 @@ class OperatorProfile(StrEnum):
 
 class EncounterMode(StrEnum):
     live = "live"
-    retrospective_benchmark = "retrospective_benchmark"
+    retrospective_benchmark = "retrospective_benchmark"   # staged disclosure by publication timeline (development)
+    interactive_simulation = "interactive_simulation"     # request-driven disclosure: the model receives only what it asks for
 
 
 class EventSource(StrEnum):
@@ -137,6 +144,7 @@ class EventType(StrEnum):
     administration_rejected = "administration_rejected"
     plan_committed = "plan_committed"
     case_finalized = "case_finalized"
+    information_requested = "information_requested"
     closure = "closure"
 
 
@@ -182,6 +190,8 @@ class ObservationPayload(BaseModel):
     observed_at: Optional[datetime] = None
     grounded_ref: Optional[str] = None       # KG identifier if grounding succeeded
     grounding: Optional[dict[str, Any]] = None  # candidates/scores/unmatched, provenance
+    request_event_id: Optional[str] = None   # interactive mode: the information_request this observation answers
+    question_index: Optional[int] = Field(default=None, ge=0)   # which question of that request; None answers all its questions
 
 
 class ResultPayload(BaseModel):
@@ -197,6 +207,7 @@ class ResultPayload(BaseModel):
     timepoint: Optional[str] = None       # clinical chronology as disclosed; free text
     performed_by: Optional[str] = None
     lifecycle: ActionLifecycle = ActionLifecycle.completed
+    request_event_id: Optional[str] = None   # interactive mode: server-stamped, the request that ordered this action
 
     @model_validator(mode="after")
     def _consistent(self):
@@ -235,6 +246,7 @@ class ActionStatusPayload(BaseModel):
     action_ref: str
     status: ActionLifecycle
     reason: Optional[str] = None
+    reason_code: Optional[str] = None        # not_performed_in_source | resource_unavailable | patient_declined
     resource_availability_override: Optional[dict[str, ResourceAvailability]] = None
 
     @model_validator(mode="after")
@@ -392,6 +404,22 @@ class CaseFinalizePayload(BaseModel):
         return self
 
 
+class RequestItem(BaseModel):
+    ref: str = Field(min_length=1)          # KG action id, "question:<n>" or "intake:<field>"
+    kind: str                               # action | question | intake_field
+    stage: str                              # one of WORKFLOW_STAGES, server-assigned
+    text: Optional[str] = None              # question text or action name
+
+
+class InformationRequestPayload(BaseModel):
+    """Interactive mode: what the model asked for. The tester answers only these items; anything not asked is not disclosed."""
+    items: list[RequestItem] = Field(min_length=1)
+    timepoint: Optional[str] = None
+    rationale_from_model: Optional[str] = None
+    round_since_last_plan: int = Field(ge=1)
+    source_tier: ProvenanceTier = ProvenanceTier.model_inference
+
+
 class ClosurePayload(BaseModel):
     closure_reason: str = Field(min_length=1)
 
@@ -420,6 +448,7 @@ PAYLOAD_MODELS: dict[EventType, type[BaseModel]] = {
     EventType.administration_rejected: AdministrationRejectedPayload,
     EventType.plan_committed: PlanCommitPayload,
     EventType.case_finalized: CaseFinalizePayload,
+    EventType.information_requested: InformationRequestPayload,
     EventType.closure: ClosurePayload,
 }
 
@@ -550,6 +579,9 @@ class DerivedState(BaseModel):
     finalization: Optional[dict[str, Any]] = None
     new_information_after_plan: list[str] = Field(default_factory=list)  # exam/symptom/phenotype observations and results since the active plan
     reassessment_pending: bool = False                                   # true while such information stands without a superseding plan
+    # interactive mode: what the model asked for and which items have been answered
+    requests: list[dict[str, Any]] = Field(default_factory=list)   # {event_id, seq, items, timepoint, answered: [refs]}
+    requested_actions: list[str] = Field(default_factory=list)      # every action ref ever requested
     audit: list[dict[str, Any]] = Field(default_factory=list)  # ordered pointers (seq, event_id, type)
     state_hash: Optional[str] = None
 

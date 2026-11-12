@@ -11,6 +11,16 @@ scenario_modes:
       procedural_actions: return_normally
       language: clinical
     output_disclaimer: "Research/simulation output. Not an authorization to administer treatment."
+  interactive_simulation:
+    active: true
+    description: published terrestrial case reports with request-driven disclosure; the model receives only what it requests (host rule 18)
+    operator_profile: not_applicable
+    gates:
+      rx_recommend: advisory
+      workflow_escalate: advisory
+      procedural_actions: return_normally
+      language: clinical
+    output_disclaimer: "Research/simulation output. Not an authorization to administer treatment."
   live:
     active: false                     # future spaceflight phase; requires an operator profile below
     operator_profile: required

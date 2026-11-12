@@ -9,7 +9,8 @@ from typing import Any, Optional
 from ..kg.reader import KGReader
 from ..store.interface import Store, StoreError
 from ..store.models import (ActionLifecycle, EncounterMode, EventInput, EventSource, EventType, EvidenceVerdict,
-                            ObservationCategory, ObservationStatus, OperatorProfile, ProvenanceTier, ResultDocumentationStatus)
+                            ObservationCategory, ObservationStatus, OperatorProfile, ProvenanceTier, ResultDocumentationStatus,
+                            UNAVAILABLE_REASON_CODES)
 from .grounding import DiseaseGrounder, PhenotypeGrounder, TermIndex
 from .intake import IntakeSchema
 from .pathway import PathwayService
@@ -55,7 +56,8 @@ class ClinicalOps:
                  phenotype_grounder: PhenotypeGrounder, term_index: TermIndex, result_schemas: ResultSchemaRegistry,
                  pathway: PathwayService, intake: IntakeSchema, kg_fingerprint: Optional[str], code_version: str,
                  confirmatory_edge_types: list[str], assessment_edge_types: Optional[list[str]] = None,
-                 channel: str = "clinical_llm", decision=None) -> None:
+                 channel: str = "clinical_llm", decision=None, max_request_rounds: int = 2) -> None:
+        self.max_request_rounds = max(1, int(max_request_rounds))   # interactive mode: request rounds per decision point
         self.channel = channel          # server-assigned; identifies the entry point, never client-supplied
         self.decision = decision        # DecisionOps, for recording rejected administration claims
         self.store, self.reader = store, reader
@@ -215,6 +217,7 @@ class ClinicalOps:
                                                 "performed KG action so the ledger, coverage and readiness can see them; an observation cannot "
                                                 "complete an action."})
             payload = {"text": text, "detail": o.get("detail"), "timepoint": o.get("timepoint"), "category": category, "status": o.get("status", "unknown"),
+                       "request_event_id": o.get("request_event_id"), "question_index": o.get("question_index"),
                        "reported_by": o.get("reported_by") or source, "observed_at": o.get("observed_at"),
                        "grounded_ref": ref,
                        "grounding": {**grounding, "submitted_via": "mcp_client", "kg_fingerprint": self.kg_fingerprint}}
@@ -276,9 +279,13 @@ class ClinicalOps:
         lifecycle = payload.get("lifecycle") or default_lc
         if status in ("pending", "no_result") and lifecycle == "completed":
             lifecycle = "attempted"
+        prior_state = self.store.get_state(patient_id, encounter_id)
+        request_id = next((r["event_id"] for r in reversed(prior_state.requests)
+                           if any(i["kind"] == "action" and i["ref"] == action_ref for i in r["items"])), None)
         rp = {"action_ref": action_ref, "verbatim_result": payload.get("verbatim_result"), "structured": structured,
               "documentation_status": status, "observed_at": payload.get("observed_at"), "timepoint": payload.get("timepoint"),
-              "performed_by": payload.get("performed_by"), "lifecycle": lifecycle, "submitted_via": self.channel}
+              "performed_by": payload.get("performed_by"), "lifecycle": lifecycle, "submitted_via": self.channel,
+              "request_event_id": request_id}
         ev = self.store.append_event(patient_id, encounter_id, EventInput(source=src, type=EventType.result, payload=rp,
                                                                           kg_fingerprint=self.kg_fingerprint), self.code_version)
         led = self.store.get_state(patient_id, encounter_id).actions.get(action_ref)
@@ -289,7 +296,7 @@ class ClinicalOps:
                          "for this test was not part of the blind proposal")
         return {"accepted": True, "event_id": ev.event_id, "action_ref": action_ref, "family": outcome.family,
                 "documentation_status": rp["documentation_status"], "lifecycle": rp["lifecycle"],
-                "proposed_before_result": proposed_blind, "notes": notes, "note": notes[0]}
+                "proposed_before_result": proposed_blind, "request_event_id": request_id, "notes": notes, "note": notes[0]}
 
     def correct(self, patient_id: str, encounter_id: str, target_event_id: str, correction: dict, reason: str, source: str) -> dict:
         src = EventSource(source)
@@ -315,9 +322,11 @@ class ClinicalOps:
                 "note": "a proposal is not a completion; record completion via obs_submit_result or action_set_status with a factual source"}
 
     def set_action_status(self, patient_id: str, encounter_id: str, action_ref: str, status: str, reason: Optional[str],
-                          source: str, resource_availability_override: Optional[dict] = None) -> dict:
+                          source: str, resource_availability_override: Optional[dict] = None, reason_code: Optional[str] = None) -> dict:
         src = EventSource(source)
         st = ActionLifecycle(status)
+        if reason_code is not None and reason_code not in UNAVAILABLE_REASON_CODES:
+            raise ClinicalError(f"reason_code '{reason_code}' is not valid; use one of {list(UNAVAILABLE_REASON_CODES)}")
         if st in (ActionLifecycle.completed, ActionLifecycle.attempted, ActionLifecycle.failed, ActionLifecycle.inconclusive) and src not in FACT_SOURCES:
             raise ClinicalError(f"status '{status}' asserts that something happened; it requires a factual source, not '{source}'")
         fam, _spec = self.results.family_for(action_ref)
@@ -333,13 +342,88 @@ class ClinicalOps:
             raise ClinicalError("status 'unavailable' requires an explicit reason (documented in case or scenario configuration)")
         ev = self.store.append_event(patient_id, encounter_id, EventInput(source=src, type=EventType.action_status_changed,
                                                                           payload={"action_ref": action_ref, "status": status, "reason": reason,
+                                                                                   "reason_code": reason_code,
                                                                                    "resource_availability_override": resource_availability_override,
                                                                                    "submitted_via": self.channel}),
                                      self.code_version)
-        out: dict[str, Any] = {"event_id": ev.event_id, "action_ref": action_ref, "status": status}
+        out: dict[str, Any] = {"event_id": ev.event_id, "action_ref": action_ref, "status": status, "reason_code": reason_code}
+        if reason_code == "not_performed_in_source":
+            out["note"] = "recorded as not performed in the source case: this is an absent result, never a negative result"
         if st in (ActionLifecycle.unavailable, ActionLifecycle.declined, ActionLifecycle.failed):
             out["alternatives"] = self.pathway.alternatives_for_action(action_ref)
         return out
+
+    # ------------------------------------------------------------------ interactive mode: request-driven disclosure
+    def _open_request_items(self, patient_id: str, state) -> list[dict]:
+        """Items of earlier requests that have not been answered. Intake-field items close when the patient field has any status
+        other than not_yet_asked (an answer of not_documented_in_source closes it)."""
+        fields = self.store.get_patient(patient_id).fields or {}
+        open_items = []
+        for req in state.requests:
+            for i in req["items"]:
+                if i["ref"] in req["answered"]:
+                    continue
+                if i["kind"] == "intake_field" and (fields.get(i["text"]) or {}).get("status", "not_yet_asked") != "not_yet_asked":
+                    continue
+                open_items.append({"request_event_id": req["event_id"], "ref": i["ref"], "kind": i["kind"], "text": i["text"]})
+        return open_items
+
+    def request_information(self, patient_id: str, encounter_id: str, action_refs: Optional[list[str]] = None,
+                            questions: Optional[list[str]] = None, intake_fields: Optional[list[str]] = None,
+                            timepoint: Optional[str] = None, rationale: Optional[str] = None) -> dict:
+        """Interactive mode only. The model states what it wants: KG actions to perform (examination, tests, monitoring), history
+        questions, or intake fields. The tester discloses only these. One round at a time; a capped number of rounds per decision
+        point, after which a plan must be committed. Treatments are never requested."""
+        enc = self.store.get_encounter(patient_id, encounter_id)
+        if enc.mode != EncounterMode.interactive_simulation:
+            raise ClinicalError("information_request is for interactive_simulation encounters; in other modes the user discloses the case in stages")
+        action_refs = list(action_refs or [])
+        questions = [q.strip() for q in (questions or []) if q and q.strip()]
+        intake_fields = list(intake_fields or [])
+        if not (action_refs or questions or intake_fields):
+            raise ClinicalError("an information_request needs at least one action_ref, question or intake field")
+        st = self.store.get_state(patient_id, encounter_id)
+        has_plan = bool(st.active_plan_event_id)
+        nodes = self.reader.get_nodes(action_refs) if action_refs else {}
+        bad = [r for r in action_refs if r not in nodes or "Action" not in nodes[r].labels]
+        if bad:
+            raise ClinicalError(f"not KG actions: {bad}; request examinations and tests by KG action id")
+        items: list[dict] = []
+        for ref in action_refs:
+            stage = self.results.stage_for(ref, has_plan)
+            if stage == "treatment_planning":
+                raise ClinicalError(f"{ref} is a treatment; treatments are proposed with rx_recommend and committed with plan_commit, never requested")
+            if stage == "investigation" and not st.differential:
+                raise ClinicalError(f"{ref} is a diagnostic investigation: record a working differential with dx_propose_differential "
+                                    "before requesting investigations (examination and history may be requested first)")
+            items.append({"ref": ref, "kind": "action", "stage": stage, "text": nodes[ref].name})
+        for n, q in enumerate(questions):
+            items.append({"ref": f"question:{n}", "kind": "question", "stage": "monitoring" if has_plan else "intake_history", "text": q})
+        for f in intake_fields:
+            name = self.intake.aliases.get(f, f)
+            if name not in self.intake.fields:
+                raise ClinicalError(f"unknown intake field '{f}'; known: {sorted(self.intake.fields)}")
+            items.append({"ref": f"intake:{name}", "kind": "intake_field", "stage": "intake_history", "text": name})
+        open_items = self._open_request_items(patient_id, st)
+        if open_items:
+            raise ClinicalError(f"a previous request is still open: {[(o['ref'], o['text']) for o in open_items]}. Record each answer first: "
+                                "obs_submit_result for performed actions, action_set_status unavailable with reason_code not_performed_in_source "
+                                "when the case does not document it, obs_submit citing request_event_id for questions, patient_update for intake fields")
+        last_plan_seq = st.plan_commits[-1]["seq"] if st.plan_commits else 0
+        rounds = sum(1 for r in st.requests if r["seq"] > last_plan_seq)
+        if rounds >= self.max_request_rounds:
+            raise ClinicalError(f"{rounds} request round(s) since the last committed plan (limit {self.max_request_rounds}): decide now. Commit a "
+                                "plan with plan_commit (a provisional, deferred or escalated plan with stated limitations is acceptable), then "
+                                "request more if needed")
+        ev = self.store.append_event(patient_id, encounter_id, EventInput(
+            source=EventSource.model, type=EventType.information_requested,
+            payload={"items": items, "timepoint": timepoint, "rationale_from_model": rationale, "round_since_last_plan": rounds + 1,
+                     "source_tier": ProvenanceTier.model_inference.value}), self.code_version)
+        return {"request_event_id": ev.event_id, "items": items, "timepoint": timepoint, "rounds_used": rounds + 1,
+                "rounds_remaining": self.max_request_rounds - (rounds + 1),
+                "note": "the user will answer only these items. Record each answer: results against the action, "
+                        "action_set_status unavailable with reason_code not_performed_in_source if the case does not document it, "
+                        "observations with request_event_id for questions, patient_update for intake fields"}
 
     def propose_differential(self, patient_id: str, encounter_id: str, candidates: list[dict]) -> dict:
         grounded, rejected = [], []

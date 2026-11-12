@@ -49,6 +49,33 @@ This client restriction complements, but does not replace, the server prompt: `c
 not to browse, search PubMed or call other connectors. Tool availability must still be restricted by the client because a
 prompt alone is not a security boundary.
 
+## Interactive simulation protocol (benchmark default)
+
+Request-driven disclosure, adopted after mentor review on 2026-11-10. Launch either runner with
+`CDSS_CASE_MODE=interactive_simulation` (the default); `CDSS_CASE_MODE=retrospective_benchmark` keeps the staged protocol below
+for development. Host rule 18 carries the protocol.
+
+1. **Opening presentation only.** Paste age, sex, the chief complaint and anything the patient says unprompted. No
+   examination findings, no test results, no history the patient would not volunteer.
+2. **The model asks; you answer from the answer sheet.** The model calls `information_request` with history questions, intake
+   fields, and examinations or tests by KG action id. The server tags each item with one of six workflow stages: intake and
+   history, initial assessment, differential, investigation, treatment planning, monitoring. Answer only the requested items,
+   from the case answer sheet prepared before the run. For anything the sheet does not hold, say "not documented in this case";
+   the model records it as `unavailable` with reason code `not_performed_in_source`, which is never a negative result.
+3. **Server gates.** A result is accepted only for a requested action. After the presentation, every observation must cite the
+   request it answers. Investigations require a recorded differential. Treatments cannot be requested. Only one request may be
+   open at a time, and after `max_request_rounds_per_decision_point` rounds (config `server.yaml`, default 2) since the last
+   plan, `plan_commit` is required before further requests.
+4. **No reported course.** The published treatment and outcome are never disclosed. Follow-up findings are given only when the
+   model requests monitoring after a committed plan, and only if its committed treatment is in the same action class as the
+   published one; otherwise the case ends at the treatment decision. Scoring against the published course is done offline.
+5. **Finalization** adds `workflow_stages`: one row per stage with the items requested, answered and not performed in the
+   source, and the events that committed the differential and plans. Whether a stage exists in the source case comes from the
+   answer sheet; a stage the source lacks is scored as not applicable.
+
+The stage of a requested action comes from its result family in `config/result_schemas.yaml` (`workflow_stage`, with
+per-action overrides in `workflow_stage_overrides`).
+
 ## Decision-cycle protocol for development cases
 
 The manual progressive-disclosure workflow is unchanged: you paste the case in phases and reveal each answer only after

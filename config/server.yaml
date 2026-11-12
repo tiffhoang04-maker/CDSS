@@ -37,5 +37,9 @@ dynamic_cypher:
 schema_discovery:
   enabled: true               # kg_schema tool: verified labels, relationship patterns, clinical-tier property keys, examples
 scenario:
-  default_mode: retrospective_benchmark
+  default_mode: interactive_simulation      # MCP encounter_open default; staged development runs pass mode=retrospective_benchmark
   default_operator_profile: not_applicable
+interactive_simulation:
+  # Request-driven disclosure (mentor review 2026-11-10): after the opening presentation the model receives only what it requests.
+  # The tester answers from a case answer sheet prepared before the run; anything not on the sheet is "not documented in this case".
+  max_request_rounds_per_decision_point: 2   # request rounds allowed since the last plan_commit before a plan is required

@@ -17,7 +17,7 @@ from ..kg.normalize import normalize_name
 from ..kg.reader import KGReader
 from ..store.interface import InvalidEvent, Store
 from ..store.models import (ActionLifecycle, DISCLOSURE_CATEGORIES, Event, EventInput, EventSource, EventType,
-                            ProvenanceTier, RecommendationStatus, ResourceAvailability, UncertaintyState)
+                            ProvenanceTier, RecommendationStatus, ResourceAvailability, UncertaintyState, WORKFLOW_STAGES)
 from .pathway import PathwayService
 
 SUPPORTIVE = {"SUPPORTS", "CONFIRMS"}
@@ -137,7 +137,9 @@ class DecisionOps:
             lifecycle = led.lifecycle.value if led else None
             avail = {k: v.value for k, v in led.resource_availability.items()} if led else {}
             r.setdefault("edge_role", "assessment")
+            last_code = next((h.get("reason_code") for h in reversed(led.history) if h.get("lifecycle") == lifecycle), None) if led else None
             out.append({**r, "rel_types": sorted(r["rel_types"]), "lifecycle": lifecycle,
+                        "not_performed_in_source": lifecycle == ActionLifecycle.unavailable.value and last_code == "not_performed_in_source",
                         "result_documentation_status": led.result_documentation_status.value if led else None,
                         "resource_availability": avail or "unknown",
                         "tested": lifecycle in TESTED_LIFECYCLES,
@@ -182,6 +184,7 @@ class DecisionOps:
                 "diagnostic_actions": dx_actions,
                 "untested_direct_diagnostic_actions": [a["action_id"] for a in direct if not a["tested"] and not a["unavailable"]],
                 "unavailable_direct_diagnostic_actions": [a["action_id"] for a in direct if a["unavailable"]],
+                "not_performed_in_source_actions": [a["action_id"] for a in dx_actions if a["not_performed_in_source"]],
                 "kg_diagnostic_documentation": ("direct" if direct else "assessment_only" if direct_all
                                                 else "ancestor_only" if dx_actions else "none"),
                 "note": None if direct else ("no confirmatory-edge (DIAGNOSES_AdD) action documented in the KG for this disease: structural "
@@ -298,6 +301,10 @@ class DecisionOps:
                                "documentation limit, not evidence against them)")
         if not_configured:
             limitations.append("criteria not configured (reported, not silently passed): " + ", ".join(not_configured))
+        npis = sorted({a for c in per for a in c.get("not_performed_in_source_actions", [])})
+        if npis:
+            limitations.append("requested but not performed in the source case: " + ", ".join(npis) +
+                               "; an absent result, not a negative: it neither supports nor excludes any candidate")
         if not per:
             limitations.append("no differential has been recorded")
         cannot_exclude = [c["disease_ref"] for c in per if not c["excludes_with_qualifying_basis"]]
@@ -478,6 +485,37 @@ class DecisionOps:
                         "preceded_by_treatment_disclosure": c["preceded_by_treatment_disclosure"]})
         return out, pre_plan
 
+    def _workflow_stages(self, patient_id: str, encounter_id: str, state) -> list[dict]:
+        """Six-row projection of requests, answers and commitments by workflow stage. Descriptive only."""
+        fields = self.store.get_patient(patient_id).fields or {}
+        rows = {s: {"stage": s, "requested": [], "answered": [], "not_performed_in_source": [], "committed_event_ids": []}
+                for s in WORKFLOW_STAGES}
+        first_monitoring_seq = None
+        for req in state.requests:
+            for i in req["items"]:
+                row = rows.get(i["stage"])
+                if row is None:
+                    continue
+                row["requested"].append(i["ref"])
+                answered = i["ref"] in req["answered"] or (
+                    i["kind"] == "intake_field" and (fields.get(i["text"]) or {}).get("status", "not_yet_asked") != "not_yet_asked")
+                if i["kind"] == "action":
+                    led = state.actions.get(i["ref"])
+                    code = next((h.get("reason_code") for h in reversed(led.history) if h.get("lifecycle") == "unavailable"), None) if led else None
+                    if led and led.lifecycle == ActionLifecycle.unavailable and code == "not_performed_in_source":
+                        row["not_performed_in_source"].append(i["ref"])
+                        answered = False      # requested, but nothing was disclosed
+                if answered:
+                    row["answered"].append(i["ref"])
+                if i["stage"] == "monitoring" and first_monitoring_seq is None:
+                    first_monitoring_seq = req["seq"]
+        events = self.store.list_events(patient_id, encounter_id)
+        rows["differential"]["committed_event_ids"] = [e.event_id for e in events if e.type == EventType.differential_revised]
+        rows["treatment_planning"]["committed_event_ids"] = [c["event_id"] for c in state.plan_commits]
+        if first_monitoring_seq is not None:
+            rows["monitoring"]["committed_event_ids"] = [c["event_id"] for c in state.plan_commits if c["seq"] > first_monitoring_seq]
+        return [rows[s] for s in WORKFLOW_STAGES]
+
     def case_finalize(self, patient_id: str, encounter_id: str, information_exhausted: bool, remaining_gaps: Optional[list[str]] = None,
                       summary_from_model: Optional[str] = None, acknowledge_end_state: bool = False,
                       acknowledgement_reason: Optional[str] = None) -> dict:
@@ -503,6 +541,10 @@ class DecisionOps:
         post = [d for d in new_state.treatment_disclosures if not d["before_first_plan"]]
         decision_points, pre_plan = self._decision_points(new_state)
         return {"event_id": ev.event_id, "seq": ev.seq, "decision_points": decision_points, "pre_plan_disclosures": pre_plan,
+                "workflow_stages": self._workflow_stages(patient_id, encounter_id, new_state),
+                "workflow_stages_note": "one row per assessed workflow stage: what was requested, answered, or not performed in the source, and "
+                                        "which events committed the stage. Whether a stage is present in the source case (source_presence) comes "
+                                        "from the case answer sheet, not the server; score an absent stage as not applicable",
                 "case_completion": {"finalized": True, "information_exhausted": bool(information_exhausted),
                                     "remaining_gaps": list(remaining_gaps or []),
                                     "note": "available decision-relevant case information has been processed" if information_exhausted

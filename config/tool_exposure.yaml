@@ -42,6 +42,7 @@ tiers:
     - rx.recommend              # Step 5
     - plan.commit               # prospective checkpoint: immutable plan snapshot before the reported course is disclosed
     - case.finalize             # prospective checkpoint: information exhaustion, separate from readiness and closure
+    - information.request       # interactive mode: the model requests history, examination, tests and follow-up; only these are disclosed
     - workflow.transition
     - workflow.escalate
     - workflow.set_uncertainty

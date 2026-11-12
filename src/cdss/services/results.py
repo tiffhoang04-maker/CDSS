@@ -25,10 +25,24 @@ class ResultSchemaRegistry:
         for fam, spec in self.families.items():
             for a in spec.get("actions", []):
                 self._by_action[a] = fam
+        self.stage_overrides: dict[str, str] = dict(data.get("workflow_stage_overrides") or {})
 
     @staticmethod
     def from_yaml(path: Path) -> "ResultSchemaRegistry":
         return ResultSchemaRegistry(yaml.safe_load(Path(path).read_text()) or {})
+
+    def stage_for(self, action_ref: str, has_plan: bool) -> str:
+        """Workflow stage a requested action belongs to, from its result family (config). Examination families are initial assessment
+        before the first plan and monitoring after it; diagnostic families are investigation; therapies are treatment planning.
+        Unconfigured actions default to investigation."""
+        override = self.stage_overrides.get(action_ref)
+        if override:
+            return override
+        fam = self._by_action.get(action_ref)
+        stage = (self.families.get(fam) or {}).get("workflow_stage", "investigation") if fam else "investigation"
+        if stage == "examination":
+            return "monitoring" if has_plan else "initial_assessment"
+        return stage
 
     def actions_hinted_by_text(self, text: str) -> list[str]:
         """Action refs whose family text_hints appear in the text. Advisory only; never used for validation."""

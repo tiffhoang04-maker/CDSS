@@ -34,6 +34,27 @@ def _note_disclosure(st: DerivedState, ev: Event, category: ObservationCategory,
         st.contamination.first_contaminating_category = category.value
 
 
+def _answer_action(st: DerivedState, action_ref: str, event_id: str) -> None:
+    """A result or a non-proposed status answers the most recent open request item for that action."""
+    for req in reversed(st.requests):
+        if any(i["kind"] == "action" and i["ref"] == action_ref for i in req["items"]) and action_ref not in req["answered"]:
+            req["answered"].append(action_ref)
+            return
+
+
+def _answer_questions(st: DerivedState, request_event_id: str, question_index) -> None:
+    """An observation citing a request answers one question (by index) or, with no index, all of its questions."""
+    for req in st.requests:
+        if req["event_id"] != request_event_id:
+            continue
+        for i in req["items"]:
+            if i["kind"] != "question" or i["ref"] in req["answered"]:
+                continue
+            if question_index is None or i["ref"] == f"question:{question_index}":
+                req["answered"].append(i["ref"])
+        return
+
+
 def derive_state(encounter: Encounter, events: list[Event]) -> DerivedState:
     st = DerivedState(encounter_id=encounter.encounter_id, patient_id=encounter.patient_id)
     by_id: dict[str, Event] = {}
@@ -59,7 +80,10 @@ def derive_state(encounter: Encounter, events: list[Event]) -> DerivedState:
             elif st.active_plan_event_id and p.category in NEW_FINDING_CATEGORIES:
                 st.new_information_after_plan.append(ev.event_id)
                 st.reassessment_pending = True
+            if p.request_event_id:
+                _answer_questions(st, p.request_event_id, p.question_index)
         elif t == EventType.result:
+            _answer_action(st, p.action_ref, ev.event_id)
             existing = st.actions.get(p.action_ref)
             entry = st.actions.setdefault(p.action_ref, ActionLedgerEntry(action_ref=p.action_ref,
                                                                            lifecycle=ActionLifecycle.proposed))
@@ -88,9 +112,24 @@ def derive_state(encounter: Encounter, events: list[Event]) -> DerivedState:
             entry = st.actions.setdefault(p.action_ref, ActionLedgerEntry(action_ref=p.action_ref,
                                                                            lifecycle=ActionLifecycle.proposed))
             entry.lifecycle = p.status
-            entry.history.append({"event_id": ev.event_id, "lifecycle": p.status.value, "reason": p.reason})
+            entry.history.append({"event_id": ev.event_id, "lifecycle": p.status.value, "reason": p.reason, "reason_code": p.reason_code})
             if p.resource_availability_override:
                 entry.resource_availability.update(p.resource_availability_override)
+            if p.status != ActionLifecycle.proposed:
+                _answer_action(st, p.action_ref, ev.event_id)
+        elif t == EventType.information_requested:
+            items = [i.model_dump() for i in p.items]
+            st.requests.append({"event_id": ev.event_id, "seq": ev.seq, "items": items, "timepoint": p.timepoint,
+                                "round_since_last_plan": p.round_since_last_plan, "answered": []})
+            for i in p.items:
+                if i.kind == "action":
+                    if i.ref not in st.requested_actions:
+                        st.requested_actions.append(i.ref)
+                    if i.ref not in st.actions:     # requesting an action is proposing it
+                        st.actions[i.ref] = ActionLedgerEntry(action_ref=i.ref, lifecycle=ActionLifecycle.proposed,
+                                                              history=[{"event_id": ev.event_id, "lifecycle": "proposed", "via": "information_request"}])
+                    else:
+                        st.actions[i.ref].history.append({"event_id": ev.event_id, "lifecycle": "proposed", "via": "information_request"})
         elif t == EventType.differential_revised:
             st.differential = list(p.candidates)
         elif t == EventType.evidence_recorded:

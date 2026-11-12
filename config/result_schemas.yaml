@@ -13,6 +13,19 @@ default:
   structured_fields: []
   kg_output_params_policy: offer_as_optional_mapped_value   # KG output_params/normal_range are offered, never enforced or coerced
   unknown_structured_field_policy: reject                   # structured keys must belong to the family
+# Interactive mode: the workflow stage a REQUESTED action belongs to. Each family carries workflow_stage:
+#   examination        -> initial_assessment before the first plan, monitoring after it
+#   investigation      -> diagnostic investigation (requires a recorded differential)
+#   treatment_planning -> never requestable; treatments go through rx_recommend / plan_commit
+# Unconfigured actions default to investigation. Per-action overrides below win over the family.
+workflow_stage_overrides:
+  CUAction:009: investigation        # confocal microscopy: diagnostic, although stored in the imaging family
+  CUAction:002: treatment_planning   # amniotic membrane transplantation
+  CUAction:007: treatment_planning   # therapeutic contact lens placement
+  CUAction:010: treatment_planning   # corneal cross-linking
+  CUAction:014: treatment_planning   # corneal tissue adhesive application
+  CUAction:016: treatment_planning   # enucleation
+  CUAction:033: treatment_planning   # therapeutic keratoplasty
 families:
   microbiological_culture:
     actions: [ExMCaction:39]
@@ -36,24 +49,28 @@ families:
       - {name: organisms_seen, type: enum, values: [seen, not_seen, indeterminate]}
   imaging_and_examination:
     actions: [ExMCaction:65, CUAction:018, CUAction:003, CUAction:026, CUAction:009, ExMCaction:29, ExMCaction:53, ExMCaction:114]
+    workflow_stage: examination
     text_hints: [confocal, oct, photograph, fluorescein staining]   # advisory only: suggests obs_submit_result when obs_submit text resembles a result
     structured_fields:
       - {name: findings_description, type: text}
       - {name: laterality, type: enum, values: [OD, OS, OU, not_recorded]}
   corneal_sensation:
     actions: [CUAction:013]
+    workflow_stage: examination
     text_hints: [corneal sensation, esthesiometry, aesthesiometer, hypoesthesia]   # advisory only: suggests obs_submit_result when obs_submit text resembles a result
     structured_fields:
       - {name: finding, type: enum, values: [normal, reduced, absent, not_recorded]}
       - {name: method, type: string}
   visual_acuity:
     actions: [ExMCaction:77]
+    workflow_stage: examination
     text_hints: [visual acuity, bcva, 20/, 6/, logmar, counting fingers]   # advisory only: suggests obs_submit_result when obs_submit text resembles a result
     structured_fields:
       - {name: acuity_as_recorded, type: string}
       - {name: laterality, type: enum, values: [OD, OS, OU, not_recorded]}
   intraocular_pressure:
     actions: [ExMCaction:34]
+    workflow_stage: examination
     text_hints: [intraocular pressure, iop, mmhg, tonometry]   # advisory only: suggests obs_submit_result when obs_submit text resembles a result
     structured_fields:
       - {name: value_as_recorded, type: string}
@@ -61,6 +78,7 @@ families:
       - {name: laterality, type: enum, values: [OD, OS, OU, not_recorded]}
   tear_film:
     actions: [CUAction:040, CUAction:041]
+    workflow_stage: examination
     text_hints: [schirmer, tear break-up, break-up time, tbut, tear film]   # advisory only: suggests obs_submit_result when obs_submit text resembles a result
     structured_fields:
       - {name: value_as_recorded, type: string}
@@ -77,6 +95,7 @@ families:
     # separate observation; administration is recorded only on an explicit authorized report.
     actions: [CUAction:005, CUAction:015, CUAction:020, CUAction:021, CUAction:031, CUAction:032, CUAction:034,
               CUAction:035, CUAction:036, CUAction:037, CUAction:038, CUAction:039]
+    workflow_stage: treatment_planning
     structured_fields: []
     result_values_allowed: false
   procedure:

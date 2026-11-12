@@ -8,14 +8,19 @@ from typing import Optional
 from uuid import uuid4
 
 
+_REPO_DIR = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
+
+
 def code_version() -> str:
+    """Commit of the server's own repository, resolved from this file's location rather than the launch folder, so a server
+    started from an external runner folder still records the real commit."""
     env = os.environ.get("CDSS_CODE_VERSION")
     if env:
         return env
     try:
-        sha = subprocess.check_output(["git", "rev-parse", "--short", "HEAD"], stderr=subprocess.DEVNULL,
+        sha = subprocess.check_output(["git", "rev-parse", "--short", "HEAD"], cwd=_REPO_DIR, stderr=subprocess.DEVNULL,
                                       timeout=5).decode().strip()
-        dirty = subprocess.call(["git", "diff", "--quiet"], stderr=subprocess.DEVNULL, timeout=5) != 0
+        dirty = subprocess.call(["git", "diff", "--quiet"], cwd=_REPO_DIR, stderr=subprocess.DEVNULL, timeout=5) != 0
         return sha + ("-dirty" if dirty else "")
     except Exception:  # noqa: BLE001
         return "unknown"

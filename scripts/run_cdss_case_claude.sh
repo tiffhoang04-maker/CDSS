@@ -23,6 +23,19 @@ fi
 scratch=$(mktemp -d "${TMPDIR:-/tmp}/cdss-case.XXXXXX")
 cd "${scratch}"
 
+# CDSS_CASE_MODE selects the protocol: interactive_simulation (default; request-driven disclosure) or retrospective_benchmark
+# (staged disclosure by the user, for development).
+mode=${CDSS_CASE_MODE:-interactive_simulation}
+base="Before anything else, read and follow the cdss-kg server prompt clinical_host_instructions. Use only the cdss-kg MCP tools and the facts I provide in the conversation: no web search, apps, connectors, browser tools, shell commands, repository files, or other MCP servers. Treat this as a new patient unless I explicitly identify an existing patient."
+case "${mode}" in
+  interactive_simulation)
+    prompt="${base} This is an interactive case: open the encounter with mode interactive_simulation. After the opening presentation I will answer only what you request with information_request (rule 18)." ;;
+  retrospective_benchmark)
+    prompt="${base} I will disclose the case in phases and reveal each answer only after you have committed yours (rule 14)." ;;
+  *)
+    echo "CDSS_CASE_MODE must be interactive_simulation or retrospective_benchmark" >&2; exit 1 ;;
+esac
+
 exec "${claude_bin}" \
   --model "${model}" \
   --mcp-config "${repo_dir}/scripts/cdss_mcp_claude.json" \
@@ -31,4 +44,4 @@ exec "${claude_bin}" \
   --disallowedTools "WebSearch,WebFetch,Bash,Read,Edit,Write,NotebookEdit,Glob,Grep,Agent,Task,TodoWrite,Skill,EnterPlanMode,ExitPlanMode,EnterWorktree,ExitWorktree,Workflow,CronCreate,CronDelete,CronList,ScheduleWakeup,SendMessage,ListAgents,Monitor,ToolSearch" \
   --permission-mode acceptEdits \
   -- \
-  "Before anything else, read and follow the cdss-kg server prompt clinical_host_instructions; it defines the decision-cycle protocol for this development case. Use only the cdss-kg MCP tools and the facts I provide in the conversation: no web search, apps, connectors, browser tools, shell commands, repository files, or other MCP servers. Treat this as a new patient unless I explicitly identify an existing patient. I will disclose the case in phases and reveal each answer only after you have committed yours."
+  "${prompt}"

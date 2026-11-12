@@ -127,8 +127,10 @@ def build_context(settings: Optional[Settings] = None, reader: Optional[KGReader
     pg = PhenotypeGrounder(index, reader)
     decision = DecisionOps(store, reader, pathway, dg, readiness_cfg, scenario_cfg, run.kg_fingerprint, run.code_version,
                            confirmatory, assessment, results)
+    interactive_cfg = server_cfg.get("interactive_simulation", {}) or {}
     clinical = ClinicalOps(store, reader, dg, pg, index, results, pathway, intake, run.kg_fingerprint, run.code_version,
-                           confirmatory, assessment, channel="clinical_llm", decision=decision)
+                           confirmatory, assessment, channel="clinical_llm", decision=decision,
+                           max_request_rounds=interactive_cfg.get("max_request_rounds_per_decision_point", 2))
     ctx = AppContext(settings, cfg_dir, server_cfg, exposure, store, reader, policy, aliases, intake, results, resources, pathway,
                      index, dg, pg, clinical, decision, readiness_cfg, scenario_cfg, run, fp, adapter, self_test, startup_warnings=warnings)
     dc = server_cfg.get("dynamic_cypher", {})

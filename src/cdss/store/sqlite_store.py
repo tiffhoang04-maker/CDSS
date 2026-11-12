@@ -252,8 +252,8 @@ class SQLiteStore(Store):
             if pc.supersedes_plan_event_id and (pc.supersedes_plan_event_id not in known
                                                 or known[pc.supersedes_plan_event_id].type != EventType.plan_committed):
                 raise InvalidEvent("supersedes_plan_event_id is not a plan_committed event in this encounter")
-        if enc.mode == EncounterMode.retrospective_benchmark:
-            self._benchmark_gates(ev, payload_model, state)
+        if enc.mode in (EncounterMode.retrospective_benchmark, EncounterMode.interactive_simulation):
+            self._benchmark_gates(ev, payload_model, state, interactive=enc.mode == EncounterMode.interactive_simulation)
         if ev.supersedes_event_id and not any(p.event_id == ev.supersedes_event_id for p in prior):
             raise InvalidEvent("supersedes_event_id does not exist in this encounter")
         seq = (prior[-1].seq + 1) if prior else 1
@@ -274,11 +274,25 @@ class SQLiteStore(Store):
         return event
 
     @staticmethod
-    def _benchmark_gates(ev: EventInput, payload_model, state: Optional[DerivedState]) -> None:
-        """Prospective-checkpoint gates. Active only in retrospective_benchmark (development) mode so that other
-        encounter modes keep the plain stage graph. Rejections are instructive: the model can repair and retry."""
+    def _benchmark_gates(ev: EventInput, payload_model, state: Optional[DerivedState], interactive: bool = False) -> None:
+        """Prospective-checkpoint gates. Active in retrospective_benchmark and interactive_simulation so that live mode keeps the
+        plain stage graph. Rejections are instructive: the model can repair and retry.
+        interactive_simulation adds request-driven disclosure: a result is accepted only for a requested action, and after the
+        first request every observation must cite the request it answers. The differential-before-investigation rule is
+        enforced at request time there (exam results may precede the differential)."""
         has_plan = bool(state and state.active_plan_event_id)
-        if ev.type == EventType.result and not (state and state.differential):
+        if interactive:
+            if ev.type == EventType.result and not (state and payload_model.action_ref in state.requested_actions):
+                raise InvalidEvent(f"result for {payload_model.action_ref} rejected: that action was not requested. In interactive mode "
+                                   "only requested information is disclosed; request it with information_request first")
+            if ev.type == EventType.observation and state and state.requests:
+                rid = payload_model.request_event_id
+                if not rid:
+                    raise InvalidEvent("after the opening presentation every observation must answer a request: pass request_event_id "
+                                       "(and question_index for a specific question) from the information_request it answers")
+                if not any(r["event_id"] == rid for r in state.requests):
+                    raise InvalidEvent(f"request_event_id {rid} is not an information_request in this encounter")
+        elif ev.type == EventType.result and not (state and state.differential):
             raise InvalidEvent("a result cannot be recorded before a working differential exists: record what you suspect with "
                                "dx_propose_differential (and the workup you would order with action_propose) before entering results")
         if ev.type == EventType.workflow_transition:
