@@ -1,0 +1,50 @@
+[
+  {
+    "treatment": "agent: Fortified topical vancomycin 25 mg/mL; route: Topical ocular, to the right eye; regimen: 1 drop hourly while awake, started after corneal scrapings are taken for smear and culture",
+    "classes": [
+      "CUAction:034"
+    ],
+    "rejected": []
+  },
+  {
+    "treatment": "agent: Fortified topical tobramycin 14 mg/mL or ceftazidime 50 mg/mL; route: Topical ocular, to the right eye; regimen: 1 drop hourly while awake, alternating with or in addition to vancomycin, started after scrapings are taken",
+    "classes": [
+      "CUAction:034"
+    ],
+    "rejected": []
+  },
+  {
+    "treatment": "agent: Tetanus booster if not up to date; route: Intramuscular; regimen: Single dose, according to the patient's vaccination record",
+    "classes": [],
+    "rejected": []
+  },
+  {
+    "treatment": "agent: Urgent ophthalmology referral for same-day review and corneal scraping; route: Not applicable; regimen: Same day, ideally within hours",
+    "classes": [],
+    "rejected": []
+  },
+  {
+    "treatment": "agent: Topical ciprofloxacin 0.3% ophthalmic solution; route: Topical ocular, to the right eye; regimen: 1 drop hourly while awake for the first 48 hours, then 1 drop every 2 hours while awake, tapering as the epithelial defect and infiltrate resolve",
+    "classes": [
+      "CUAction:034"
+    ],
+    "rejected": []
+  },
+  {
+    "treatment": "agent: Discontinue fortified topical vancomycin; route: Not applicable; regimen: Stop now, since the isolate is gram-negative and vancomycin provides no coverage against it",
+    "classes": [],
+    "rejected": []
+  },
+  {
+    "treatment": "agent: Consider adding oral ciprofloxacin 500 mg; route: Oral; regimen: Twice daily for 7 to 10 days, only if the stromal infiltrate is deep, there is a hypopyon, or there is evidence of perforation or systemic spread; decision to be made with ophthalmology",
+    "classes": [
+      "CUAction:031"
+    ],
+    "rejected": []
+  },
+  {
+    "treatment": "agent: Confirm tetanus immunization and give booster if not up to date; route: Intramuscular; regimen: Single dose if indicated by vaccination record",
+    "classes": [],
+    "rejected": []
+  }
+]

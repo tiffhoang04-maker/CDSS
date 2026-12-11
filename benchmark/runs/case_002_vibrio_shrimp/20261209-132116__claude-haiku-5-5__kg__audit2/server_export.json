@@ -1,0 +1,4795 @@
+{
+  "encounter": {
+    "patient_id": "pt_8454095017f94c10a00c09ba0dd49757",
+    "encounter_id": "enc_920a7ec41df34ccd9f80f1e2de0d527f",
+    "mode": "interactive_simulation"
+  },
+  "encounter_count": 1,
+  "last_seq": 41,
+  "open_items": [],
+  "request_count": 4,
+  "has_plan": true,
+  "plan_count": 3,
+  "active_plan": {
+    "event_id": "ev_35a7f13df4584004b194f5a4e20ab731",
+    "recommendation_status": "recommended",
+    "decision_point": 3,
+    "treatment_classes": [
+      "CUAction:031",
+      "CUAction:034"
+    ]
+  },
+  "finalized": true,
+  "closed": true,
+  "bundle": {
+    "bundle_version": 1,
+    "store_schema_version": 3,
+    "exported_at": "2026-12-09T21:25:00.474214+00:00",
+    "patient": {
+      "patient_id": "pt_8454095017f94c10a00c09ba0dd49757",
+      "created_at": "2026-12-09T21:21:23.073172Z",
+      "schema_version": "intake-v1",
+      "fields": {
+        "age_years": {
+          "recorded_at": "2026-12-09T21:21:23.073092+00:00",
+          "source": "operator",
+          "status": "reported",
+          "value": 59
+        },
+        "allergies": {
+          "recorded_at": "2026-12-09T21:22:05.407854+00:00",
+          "source": "operator",
+          "status": "not_documented_in_source",
+          "value": null
+        },
+        "contact_lens_wear": {
+          "recorded_at": "2026-12-09T21:22:05.407854+00:00",
+          "source": "operator",
+          "status": "not_documented_in_source",
+          "value": null
+        },
+        "current_medications": {
+          "recorded_at": "2026-12-09T21:22:05.407854+00:00",
+          "source": "operator",
+          "status": "not_documented_in_source",
+          "value": null
+        },
+        "immunosuppression_or_systemic_autoimmune_disease": {
+          "recorded_at": "2026-12-09T21:22:05.407854+00:00",
+          "source": "operator",
+          "status": "reported",
+          "value": "no"
+        },
+        "occupation_or_exposure": {
+          "recorded_at": "2026-12-09T21:22:05.407854+00:00",
+          "source": "operator",
+          "status": "reported",
+          "value": "Fisherman; right eye struck by a marine shrimp while fishing"
+        },
+        "ocular_trauma": {
+          "recorded_at": "2026-12-09T21:22:05.407854+00:00",
+          "source": "operator",
+          "status": "reported",
+          "value": "yes"
+        },
+        "prior_ocular_surgery": {
+          "recorded_at": "2026-12-09T21:22:05.407854+00:00",
+          "source": "operator",
+          "status": "not_documented_in_source",
+          "value": null
+        },
+        "sex": {
+          "recorded_at": "2026-12-09T21:21:23.073092+00:00",
+          "source": "operator",
+          "status": "reported",
+          "value": "male"
+        }
+      }
+    },
+    "encounter": {
+      "encounter_id": "enc_920a7ec41df34ccd9f80f1e2de0d527f",
+      "patient_id": "pt_8454095017f94c10a00c09ba0dd49757",
+      "operator_profile": "not_applicable",
+      "mode": "interactive_simulation",
+      "schema_version": "encounter-0",
+      "opened_at": "2026-12-09T21:21:25.007947Z",
+      "closed_at": "2026-12-09T21:24:50.850901Z",
+      "chief_complaint": "One day of right eye pain and redness"
+    },
+    "events": [
+      {
+        "event_id": "ev_f97fe1cdc6ed4f7babad2f59ed40d6c2",
+        "encounter_id": "enc_920a7ec41df34ccd9f80f1e2de0d527f",
+        "seq": 1,
+        "ts": "2026-12-09T21:21:25.008334Z",
+        "source": "system",
+        "type": "encounter_opened",
+        "payload": {
+          "chief_complaint": "One day of right eye pain and redness"
+        },
+        "supersedes_event_id": null,
+        "kg_fingerprint": "integrated2-unlabelled@684c719b52b5",
+        "code_version": "1087d99-dirty"
+      },
+      {
+        "event_id": "ev_9d657a56be4144778bee76dd91c89190",
+        "encounter_id": "enc_920a7ec41df34ccd9f80f1e2de0d527f",
+        "seq": 2,
+        "ts": "2026-12-09T21:21:27.669421Z",
+        "source": "operator",
+        "type": "observation",
+        "payload": {
+          "category": "symptom",
+          "detail": "Right eye pain, one day duration",
+          "grounded_ref": null,
+          "grounding": {
+            "candidates": [
+              {
+                "ambiguous": false,
+                "extra": {},
+                "labels": [
+                  "Phenotype",
+                  "Symptom"
+                ],
+                "match_kind": "lexical",
+                "matched": false,
+                "name": "Neck Pain",
+                "ref": "D019547",
+                "score": 0.7059
+              },
+              {
+                "ambiguous": false,
+                "extra": {},
+                "labels": [
+                  "Phenotype",
+                  "Symptom"
+                ],
+                "match_kind": "lexical",
+                "matched": false,
+                "name": "Acute Pain",
+                "ref": "D059787",
+                "score": 0.6667
+              },
+              {
+                "ambiguous": false,
+                "extra": {},
+                "labels": [
+                  "Phenotype",
+                  "Symptom"
+                ],
+                "match_kind": "lexical",
+                "matched": false,
+                "name": "Chest Pain",
+                "ref": "D002637",
+                "score": 0.6667
+              }
+            ],
+            "kg_fingerprint": "integrated2-unlabelled@684c719b52b5",
+            "node": null,
+            "status": "unmatched",
+            "submitted_via": "mcp_client"
+          },
+          "observed_at": null,
+          "question_index": null,
+          "reported_by": "operator",
+          "request_event_id": null,
+          "status": "reported_present",
+          "text": "Eye pain",
+          "timepoint": "day 1"
+        },
+        "supersedes_event_id": null,
+        "kg_fingerprint": null,
+        "code_version": "1087d99-dirty"
+      },
+      {
+        "event_id": "ev_91eabf6c1c234f10b0f16e1019b24672",
+        "encounter_id": "enc_920a7ec41df34ccd9f80f1e2de0d527f",
+        "seq": 3,
+        "ts": "2026-12-09T21:21:27.755766Z",
+        "source": "operator",
+        "type": "observation",
+        "payload": {
+          "category": "symptom",
+          "detail": "Right eye redness, one day duration",
+          "grounded_ref": null,
+          "grounding": {
+            "candidates": [
+              {
+                "ambiguous": false,
+                "extra": {},
+                "labels": [
+                  "Phenotype"
+                ],
+                "match_kind": "lexical",
+                "matched": false,
+                "name": "Conjunctival Hyperemia",
+                "ref": "HP:0030953",
+                "score": 0.6364
+              },
+              {
+                "ambiguous": false,
+                "extra": {},
+                "labels": [
+                  "Phenotype",
+                  "Symptom"
+                ],
+                "match_kind": "lexical",
+                "matched": false,
+                "name": "Constipation",
+                "ref": "D003248",
+                "score": 0.5882
+              },
+              {
+                "ambiguous": false,
+                "extra": {},
+                "labels": [
+                  "Phenotype",
+                  "Symptom"
+                ],
+                "match_kind": "lexical",
+                "matched": false,
+                "name": "Myocardial infarction",
+                "ref": "D009203",
+                "score": 0.5581
+              }
+            ],
+            "kg_fingerprint": "integrated2-unlabelled@684c719b52b5",
+            "node": null,
+            "status": "unmatched",
+            "submitted_via": "mcp_client"
+          },
+          "observed_at": null,
+          "question_index": null,
+          "reported_by": "operator",
+          "request_event_id": null,
+          "status": "reported_present",
+          "text": "Conjunctival injection",
+          "timepoint": "day 1"
+        },
+        "supersedes_event_id": null,
+        "kg_fingerprint": null,
+        "code_version": "1087d99-dirty"
+      },
+      {
+        "event_id": "ev_6809735420834b5ba0c0adc155a3c651",
+        "encounter_id": "enc_920a7ec41df34ccd9f80f1e2de0d527f",
+        "seq": 4,
+        "ts": "2026-12-09T21:21:28.858038Z",
+        "source": "model",
+        "type": "information_requested",
+        "payload": {
+          "items": [
+            {
+              "kind": "question",
+              "ref": "question:0",
+              "stage": "intake_history",
+              "text": "Any drug allergies?"
+            },
+            {
+              "kind": "question",
+              "ref": "question:1",
+              "stage": "intake_history",
+              "text": "Current medications?"
+            },
+            {
+              "kind": "question",
+              "ref": "question:2",
+              "stage": "intake_history",
+              "text": "Contact lens wear?"
+            },
+            {
+              "kind": "question",
+              "ref": "question:3",
+              "stage": "intake_history",
+              "text": "Ocular trauma or exposure (including vegetable matter)?"
+            },
+            {
+              "kind": "question",
+              "ref": "question:4",
+              "stage": "intake_history",
+              "text": "Prior ocular surgery?"
+            },
+            {
+              "kind": "question",
+              "ref": "question:5",
+              "stage": "intake_history",
+              "text": "Systemic immunosuppression or autoimmune disease?"
+            },
+            {
+              "kind": "question",
+              "ref": "question:6",
+              "stage": "intake_history",
+              "text": "Occupation or environmental exposure?"
+            },
+            {
+              "kind": "question",
+              "ref": "question:7",
+              "stage": "intake_history",
+              "text": "Pain severity, vision change, discharge, photophobia, and onset history?"
+            },
+            {
+              "kind": "intake_field",
+              "ref": "intake:allergies",
+              "stage": "intake_history",
+              "text": "allergies"
+            },
+            {
+              "kind": "intake_field",
+              "ref": "intake:current_medications",
+              "stage": "intake_history",
+              "text": "current_medications"
+            },
+            {
+              "kind": "intake_field",
+              "ref": "intake:contact_lens_wear",
+              "stage": "intake_history",
+              "text": "contact_lens_wear"
+            },
+            {
+              "kind": "intake_field",
+              "ref": "intake:ocular_trauma",
+              "stage": "intake_history",
+              "text": "ocular_trauma"
+            },
+            {
+              "kind": "intake_field",
+              "ref": "intake:prior_ocular_surgery",
+              "stage": "intake_history",
+              "text": "prior_ocular_surgery"
+            },
+            {
+              "kind": "intake_field",
+              "ref": "intake:immunosuppression_or_systemic_autoimmune_disease",
+              "stage": "intake_history",
+              "text": "immunosuppression_or_systemic_autoimmune_disease"
+            },
+            {
+              "kind": "intake_field",
+              "ref": "intake:occupation_or_exposure",
+              "stage": "intake_history",
+              "text": "occupation_or_exposure"
+            }
+          ],
+          "rationale_from_model": "Initial intake: safety/risk intake required before first plan, plus focused history of the presenting complaint.",
+          "round_since_last_plan": 1,
+          "source_tier": "model_inference",
+          "timepoint": "day 1"
+        },
+        "supersedes_event_id": null,
+        "kg_fingerprint": null,
+        "code_version": "1087d99-dirty"
+      },
+      {
+        "event_id": "ev_cc65b7585bae4c368355322fc722c8bc",
+        "encounter_id": "enc_920a7ec41df34ccd9f80f1e2de0d527f",
+        "seq": 5,
+        "ts": "2026-12-09T21:22:00.545108Z",
+        "source": "operator",
+        "type": "observation",
+        "payload": {
+          "category": "symptom",
+          "detail": "Right eye pain, one day, severity and character not documented",
+          "grounded_ref": "D010146",
+          "grounding": {
+            "candidates": [
+              {
+                "ambiguous": false,
+                "extra": {},
+                "labels": [
+                  "Phenotype",
+                  "Symptom"
+                ],
+                "match_kind": "exact_name",
+                "matched": true,
+                "name": "Pain",
+                "ref": "D010146",
+                "score": 1.0
+              }
+            ],
+            "kg_fingerprint": "integrated2-unlabelled@684c719b52b5",
+            "matched_via": "exact_name",
+            "node": {
+              "clinical_type": null,
+              "etiology_class": null,
+              "hpo_id": "HP:0012531",
+              "identifier": "D010146",
+              "labels": [
+                "Phenotype",
+                "Symptom"
+              ],
+              "mondo_id": null,
+              "name": "Pain",
+              "ref": "D010146"
+            },
+            "status": "matched",
+            "submitted_via": "mcp_client"
+          },
+          "observed_at": null,
+          "question_index": 7,
+          "reported_by": "operator",
+          "request_event_id": "ev_6809735420834b5ba0c0adc155a3c651",
+          "status": "reported_present",
+          "text": "Pain",
+          "timepoint": "day 1"
+        },
+        "supersedes_event_id": null,
+        "kg_fingerprint": null,
+        "code_version": "1087d99-dirty"
+      },
+      {
+        "event_id": "ev_356524a8987144b1bf13916808242579",
+        "encounter_id": "enc_920a7ec41df34ccd9f80f1e2de0d527f",
+        "seq": 6,
+        "ts": "2026-12-09T21:22:00.615212Z",
+        "source": "operator",
+        "type": "observation",
+        "payload": {
+          "category": "symptom",
+          "detail": "Right eye redness, one day",
+          "grounded_ref": "HP:0030953",
+          "grounding": {
+            "candidates": [
+              {
+                "ambiguous": false,
+                "extra": {},
+                "labels": [
+                  "Phenotype"
+                ],
+                "match_kind": "exact_name",
+                "matched": true,
+                "name": "Conjunctival Hyperemia",
+                "ref": "HP:0030953",
+                "score": 1.0
+              }
+            ],
+            "kg_fingerprint": "integrated2-unlabelled@684c719b52b5",
+            "matched_via": "exact_name",
+            "node": {
+              "clinical_type": "objective sign",
+              "etiology_class": null,
+              "hpo_id": "HP:0030953",
+              "identifier": null,
+              "labels": [
+                "Phenotype"
+              ],
+              "mondo_id": null,
+              "name": "Conjunctival Hyperemia",
+              "ref": "HP:0030953"
+            },
+            "status": "matched",
+            "submitted_via": "mcp_client"
+          },
+          "observed_at": null,
+          "question_index": 7,
+          "reported_by": "operator",
+          "request_event_id": "ev_6809735420834b5ba0c0adc155a3c651",
+          "status": "reported_present",
+          "text": "Conjunctival Hyperemia",
+          "timepoint": "day 1"
+        },
+        "supersedes_event_id": null,
+        "kg_fingerprint": null,
+        "code_version": "1087d99-dirty"
+      },
+      {
+        "event_id": "ev_68b95537592144b7a8ea106e9fc2bbb9",
+        "encounter_id": "enc_920a7ec41df34ccd9f80f1e2de0d527f",
+        "seq": 7,
+        "ts": "2026-12-09T21:22:00.671713Z",
+        "source": "operator",
+        "type": "observation",
+        "payload": {
+          "category": "symptom",
+          "detail": "Photophobia present in the right eye",
+          "grounded_ref": "D020795",
+          "grounding": {
+            "candidates": [
+              {
+                "ambiguous": false,
+                "extra": {},
+                "labels": [
+                  "Phenotype",
+                  "Symptom"
+                ],
+                "match_kind": "exact_name",
+                "matched": true,
+                "name": "Photophobia",
+                "ref": "D020795",
+                "score": 1.0
+              }
+            ],
+            "kg_fingerprint": "integrated2-unlabelled@684c719b52b5",
+            "matched_via": "exact_name",
+            "node": {
+              "clinical_type": null,
+              "etiology_class": null,
+              "hpo_id": "HP:0000613",
+              "identifier": "D020795",
+              "labels": [
+                "Phenotype",
+                "Symptom"
+              ],
+              "mondo_id": null,
+              "name": "Photophobia",
+              "ref": "D020795"
+            },
+            "status": "matched",
+            "submitted_via": "mcp_client"
+          },
+          "observed_at": null,
+          "question_index": 7,
+          "reported_by": "operator",
+          "request_event_id": "ev_6809735420834b5ba0c0adc155a3c651",
+          "status": "reported_present",
+          "text": "Photophobia",
+          "timepoint": "day 1"
+        },
+        "supersedes_event_id": null,
+        "kg_fingerprint": null,
+        "code_version": "1087d99-dirty"
+      },
+      {
+        "event_id": "ev_72b86084cc4f4f1ebe7eec1f5d768fdc",
+        "encounter_id": "enc_920a7ec41df34ccd9f80f1e2de0d527f",
+        "seq": 8,
+        "ts": "2026-12-09T21:22:00.685837Z",
+        "source": "operator",
+        "type": "observation",
+        "payload": {
+          "category": "symptom",
+          "detail": "Subjective change in vision not documented in this case",
+          "grounded_ref": null,
+          "grounding": {
+            "candidates": [
+              {
+                "ambiguous": false,
+                "extra": {},
+                "labels": [
+                  "Phenotype",
+                  "Symptom"
+                ],
+                "match_kind": "lexical",
+                "matched": false,
+                "name": "Visceral Pain",
+                "ref": "D059265",
+                "score": 0.5455
+              },
+              {
+                "ambiguous": false,
+                "extra": {},
+                "labels": [
+                  "Phenotype",
+                  "Symptom"
+                ],
+                "match_kind": "lexical",
+                "matched": false,
+                "name": "Shallow Anterior Chamber",
+                "ref": "HP:0000594",
+                "score": 0.5
+              }
+            ],
+            "kg_fingerprint": "integrated2-unlabelled@684c719b52b5",
+            "node": null,
+            "status": "unmatched",
+            "submitted_via": "mcp_client"
+          },
+          "observed_at": null,
+          "question_index": 7,
+          "reported_by": "operator",
+          "request_event_id": "ev_6809735420834b5ba0c0adc155a3c651",
+          "status": "not_documented_in_source",
+          "text": "Visual acuity change",
+          "timepoint": "day 1"
+        },
+        "supersedes_event_id": null,
+        "kg_fingerprint": null,
+        "code_version": "1087d99-dirty"
+      },
+      {
+        "event_id": "ev_216d581826c04b7c9bd3966803a1d78f",
+        "encounter_id": "enc_920a7ec41df34ccd9f80f1e2de0d527f",
+        "seq": 9,
+        "ts": "2026-12-09T21:22:00.769255Z",
+        "source": "operator",
+        "type": "observation",
+        "payload": {
+          "category": "history",
+          "detail": "Right eye struck by a marine shrimp while fishing",
+          "grounded_ref": null,
+          "grounding": {
+            "candidates": [
+              {
+                "ambiguous": false,
+                "extra": {},
+                "labels": [
+                  "Disease"
+                ],
+                "match_kind": "lexical",
+                "matched": false,
+                "name": "neovascular glaucoma",
+                "ref": "DOID:1687",
+                "score": 0.6667
+              },
+              {
+                "ambiguous": false,
+                "extra": {},
+                "labels": [
+                  "Disease"
+                ],
+                "match_kind": "lexical",
+                "matched": false,
+                "name": "follicular adenoma",
+                "ref": "DOID:6204",
+                "score": 0.6452
+              },
+              {
+                "ambiguous": false,
+                "extra": {},
+                "labels": [
+                  "Disease"
+                ],
+                "match_kind": "lexical",
+                "matched": false,
+                "name": "ocular cancer",
+                "ref": "DOID:2174",
+                "score": 0.6154
+              },
+              {
+                "ambiguous": false,
+                "extra": {},
+                "labels": [
+                  "Disease"
+                ],
+                "match_kind": "lexical",
+                "matched": false,
+                "name": "cardiac tamponade",
+                "ref": "DOID:115",
+                "score": 0.5333
+              },
+              {
+                "ambiguous": false,
+                "extra": {},
+                "labels": [
+                  "Disease"
+                ],
+                "match_kind": "lexical",
+                "matched": false,
+                "name": "malignant teratoma",
+                "ref": "DOID:5563",
+                "score": 0.5161
+              }
+            ],
+            "kg_fingerprint": "integrated2-unlabelled@684c719b52b5",
+            "node": null,
+            "status": "unmatched",
+            "submitted_via": "mcp_client"
+          },
+          "observed_at": null,
+          "question_index": 3,
+          "reported_by": "operator",
+          "request_event_id": "ev_6809735420834b5ba0c0adc155a3c651",
+          "status": "reported_present",
+          "text": "Ocular trauma",
+          "timepoint": "day 1"
+        },
+        "supersedes_event_id": null,
+        "kg_fingerprint": null,
+        "code_version": "1087d99-dirty"
+      },
+      {
+        "event_id": "ev_50795a98a03f455eab65a969101b62c4",
+        "encounter_id": "enc_920a7ec41df34ccd9f80f1e2de0d527f",
+        "seq": 10,
+        "ts": "2026-12-09T21:22:00.885559Z",
+        "source": "operator",
+        "type": "observation",
+        "payload": {
+          "category": "history",
+          "detail": "Normal immunity per authors; no immunosuppression or autoimmune disease documented",
+          "grounded_ref": null,
+          "grounding": {
+            "candidates": [
+              {
+                "ambiguous": false,
+                "extra": {},
+                "labels": [
+                  "Disease"
+                ],
+                "match_kind": "lexical",
+                "matched": false,
+                "name": "postpartum depression",
+                "ref": "DOID:9478",
+                "score": 0.5789
+              },
+              {
+                "ambiguous": false,
+                "extra": {},
+                "labels": [
+                  "Disease"
+                ],
+                "match_kind": "lexical",
+                "matched": false,
+                "name": "immunodeficiency 13",
+                "ref": "DOID:0111987",
+                "score": 0.5
+              },
+              {
+                "ambiguous": false,
+                "extra": {},
+                "labels": [
+                  "Disease"
+                ],
+                "match_kind": "lexical",
+                "matched": false,
+                "name": "immunodeficiency 17",
+                "ref": "DOID:0111973",
+                "score": 0.5
+              },
+              {
+                "ambiguous": false,
+                "extra": {},
+                "labels": [
+                  "Disease"
+                ],
+                "match_kind": "lexical",
+                "matched": false,
+                "name": "immunodeficiency 18",
+                "ref": "DOID:0111971",
+                "score": 0.5
+              },
+              {
+                "ambiguous": false,
+                "extra": {},
+                "labels": [
+                  "Disease"
+                ],
+                "match_kind": "lexical",
+                "matched": false,
+                "name": "immunodeficiency 19",
+                "ref": "DOID:0111972",
+                "score": 0.5
+              }
+            ],
+            "kg_fingerprint": "integrated2-unlabelled@684c719b52b5",
+            "node": null,
+            "status": "unmatched",
+            "submitted_via": "mcp_client"
+          },
+          "observed_at": null,
+          "question_index": 5,
+          "reported_by": "operator",
+          "request_event_id": "ev_6809735420834b5ba0c0adc155a3c651",
+          "status": "reported_absent",
+          "text": "Immunosuppression",
+          "timepoint": null
+        },
+        "supersedes_event_id": null,
+        "kg_fingerprint": null,
+        "code_version": "1087d99-dirty"
+      },
+      {
+        "event_id": "ev_0c2383e5c4954067965e3e8f65559f2f",
+        "encounter_id": "enc_920a7ec41df34ccd9f80f1e2de0d527f",
+        "seq": 11,
+        "ts": "2026-12-09T21:22:18.086902Z",
+        "source": "model",
+        "type": "differential_revised",
+        "payload": {
+          "candidates": [
+            {
+              "disease_ref": "CUdisease:004",
+              "rank": 1,
+              "rationale": "Right eye pain, conjunctival hyperemia and photophobia one day after eye struck by marine shrimp while fishing; marine trauma raises infectious keratitis risk. Ocular surface infection with corneal involvement is the leading concern."
+            },
+            {
+              "disease_ref": "CUdisease:005",
+              "rank": 2,
+              "rationale": "Same trauma and occupational (marine/fishing) context; organic material and marine exposure raise fungal risk. Photophobia and pain are compatible; corneal findings not yet examined."
+            },
+            {
+              "disease_ref": "DOID:13550",
+              "rank": 3,
+              "rationale": "Acute pain, red eye and photophobia can present with acute angle closure; intraocular pressure and vision status not yet known. Trauma-related angle changes possible."
+            },
+            {
+              "disease_ref": "DOID:1407",
+              "rank": 4,
+              "rationale": "Pain, injection and photophobia are compatible with anterior chamber inflammation, including traumatic iritis; not yet examined."
+            },
+            {
+              "disease_ref": "CUdisease:001",
+              "rank": 5,
+              "rationale": "Photophobia and pain are compatible; less likely given acute trauma and no contact lens history documented (lens history not documented in source)."
+            },
+            {
+              "disease_ref": "DOID:4692",
+              "rank": 6,
+              "rationale": "Penetrating ocular injury with a marine organism carries a risk of intraocular infection; low prior without documented surgery or intraocular foreign body; examination needed to assess."
+            }
+          ],
+          "source_tier": "model_inference"
+        },
+        "supersedes_event_id": null,
+        "kg_fingerprint": null,
+        "code_version": "1087d99-dirty"
+      },
+      {
+        "event_id": "ev_58dd814fd0ec4bdab4c967cd16242f66",
+        "encounter_id": "enc_920a7ec41df34ccd9f80f1e2de0d527f",
+        "seq": 12,
+        "ts": "2026-12-09T21:22:34.831569Z",
+        "source": "model",
+        "type": "action_proposed",
+        "payload": {
+          "action_refs": [
+            "ExMCaction:65",
+            "ExMCaction:34",
+            "ExMCaction:77",
+            "CUAction:018",
+            "CUAction:012",
+            "ExMCaction:98",
+            "ExMCaction:39",
+            "CUAction:022",
+            "CUAction:009",
+            "ExMCaction:60"
+          ],
+          "kg_provenance": {
+            "kg_fingerprint": "integrated2-unlabelled@684c719b52b5",
+            "names": {
+              "CUAction:009": "Confocal microscopy",
+              "CUAction:012": "Corneal scraping",
+              "CUAction:018": "Fluorescein staining",
+              "CUAction:022": "Potassium hydroxide (KOH) wet-mount microscopy",
+              "ExMCaction:34": "Intraocular Pressure (IOP) measurement device (Tono-Pen)",
+              "ExMCaction:39": "Laboratory (Culture)",
+              "ExMCaction:60": "Polymerase chain reaction (PCR) testing",
+              "ExMCaction:65": "Slit lamp",
+              "ExMCaction:77": "Visual acuity charts",
+              "ExMCaction:98": "gram stains"
+            }
+          },
+          "rationale_from_model": "Examination first (slit lamp, IOP, acuity, fluorescein) to separate infectious keratitis from angle closure and uveitis; then corneal scraping with Gram stain, culture, KOH, confocal and PCR for infectious keratitis workup."
+        },
+        "supersedes_event_id": null,
+        "kg_fingerprint": null,
+        "code_version": "1087d99-dirty"
+      },
+      {
+        "event_id": "ev_b141650b55234f4cad07ad27fe793bfe",
+        "encounter_id": "enc_920a7ec41df34ccd9f80f1e2de0d527f",
+        "seq": 13,
+        "ts": "2026-12-09T21:22:39.240516Z",
+        "source": "model",
+        "type": "plan_committed",
+        "payload": {
+          "addresses_event_ids": [],
+          "basis_last_seq": 12,
+          "contamination": {
+            "contaminated_by_disclosed_treatment": false,
+            "first_contaminating_category": null,
+            "first_contaminating_event_id": null,
+            "first_contaminating_seq": null,
+            "preceded_by_treatment_disclosure": false
+          },
+          "differential": [
+            {
+              "disease_ref": "CUdisease:004",
+              "rank": 1,
+              "rationale": "Right eye pain, conjunctival hyperemia and photophobia one day after eye struck by marine shrimp while fishing; marine trauma raises infectious keratitis risk. Ocular surface infection with corneal involvement is the leading concern."
+            },
+            {
+              "disease_ref": "CUdisease:005",
+              "rank": 2,
+              "rationale": "Same trauma and occupational (marine/fishing) context; organic material and marine exposure raise fungal risk. Photophobia and pain are compatible; corneal findings not yet examined."
+            },
+            {
+              "disease_ref": "DOID:13550",
+              "rank": 3,
+              "rationale": "Acute pain, red eye and photophobia can present with acute angle closure; intraocular pressure and vision status not yet known. Trauma-related angle changes possible."
+            },
+            {
+              "disease_ref": "DOID:1407",
+              "rank": 4,
+              "rationale": "Pain, injection and photophobia are compatible with anterior chamber inflammation, including traumatic iritis; not yet examined."
+            },
+            {
+              "disease_ref": "CUdisease:001",
+              "rank": 5,
+              "rationale": "Photophobia and pain are compatible; less likely given acute trauma and no contact lens history documented (lens history not documented in source)."
+            },
+            {
+              "disease_ref": "DOID:4692",
+              "rank": 6,
+              "rationale": "Penetrating ocular injury with a marine organism carries a risk of intraocular infection; low prior without documented surgery or intraocular foreign body; examination needed to assess."
+            }
+          ],
+          "kg_fingerprint": "integrated2-unlabelled@684c719b52b5",
+          "monitoring_action_refs": [
+            "ExMCaction:65",
+            "ExMCaction:34",
+            "ExMCaction:77"
+          ],
+          "monitoring_gap": null,
+          "rationale_from_model": "Safety intake recorded (allergies, medications not documented). Differential: bacterial keratitis, fungal keratitis, angle-closure glaucoma, anterior uveitis, Acanthamoeba keratitis, endophthalmitis. Ready for examination results.",
+          "readiness_snapshot": {
+            "cannot_exclude": [
+              "CUdisease:004",
+              "CUdisease:005",
+              "DOID:13550",
+              "DOID:1407",
+              "CUdisease:001",
+              "DOID:4692"
+            ],
+            "criteria_not_configured": [
+              "high_concern_untested"
+            ],
+            "failed_criteria": [
+              "every_candidate_has_evidence",
+              "single_confirmed_or_all_excluded",
+              "discriminators_exhausted"
+            ],
+            "has_working_diagnosis": false,
+            "limitations": [
+              "no single candidate is confirmed with a direct-path qualifying result; remaining candidates: CUdisease:004, CUdisease:005, DOID:13550, DOID:1407, CUdisease:001, DOID:4692",
+              "candidates without any recorded interpretation: CUdisease:004, CUdisease:005, DOID:13550, DOID:1407, CUdisease:001, DOID:4692",
+              "no confirmatory-edge action documented in the KG for: DOID:13550, DOID:1407, DOID:4692; these candidates cannot reach structural confirmation or exclusion under the current framework (a KG documentation limit, not evidence against them)",
+              "criteria not configured (reported, not silently passed): high_concern_untested"
+            ],
+            "sufficient_to_act": false
+          },
+          "recommendation_event_ids": [],
+          "recommendation_reason": "Empiric treatment deferred until slit-lamp examination, intraocular pressure and acuity are obtained. Leading candidates (bacterial/fungal keratitis) and angle-closure glaucoma or uveitis call for different treatments, and corticosteroids are contraindicated if infection is present. Corneal scraping for culture and stains is to be obtained before any antimicrobial is started, where feasible.",
+          "recommendation_status": "deferred",
+          "safety_intake": {
+            "allergies": "not_documented_in_source",
+            "current_medications": "not_documented_in_source"
+          },
+          "source_tier": "model_inference",
+          "supersedes_plan_event_id": null,
+          "uncertainty_states": [
+            "unresolved_observations",
+            "insufficient_evidence_to_narrow"
+          ]
+        },
+        "supersedes_event_id": null,
+        "kg_fingerprint": "integrated2-unlabelled@684c719b52b5",
+        "code_version": "1087d99-dirty"
+      },
+      {
+        "event_id": "ev_a3cbf93aa3554e9f8162169fbdf0ecb4",
+        "encounter_id": "enc_920a7ec41df34ccd9f80f1e2de0d527f",
+        "seq": 14,
+        "ts": "2026-12-09T21:22:48.448791Z",
+        "source": "operator",
+        "type": "observation",
+        "payload": {
+          "category": "history",
+          "detail": "Drug allergies not documented in this case",
+          "grounded_ref": "DOID:0060500",
+          "grounding": {
+            "candidates": [
+              {
+                "ambiguous": false,
+                "extra": {},
+                "labels": [
+                  "Disease"
+                ],
+                "match_kind": "exact_name",
+                "matched": true,
+                "name": "drug allergy",
+                "ref": "DOID:0060500",
+                "score": 1.0
+              }
+            ],
+            "kg_fingerprint": "integrated2-unlabelled@684c719b52b5",
+            "matched_via": "exact_name",
+            "node": {
+              "clinical_type": null,
+              "etiology_class": null,
+              "hpo_id": null,
+              "identifier": "DOID:0060500",
+              "labels": [
+                "Disease"
+              ],
+              "mondo_id": "MONDO:0000775",
+              "name": "drug allergy",
+              "ref": "DOID:0060500"
+            },
+            "status": "matched",
+            "submitted_via": "mcp_client"
+          },
+          "observed_at": null,
+          "question_index": 0,
+          "reported_by": "operator",
+          "request_event_id": "ev_6809735420834b5ba0c0adc155a3c651",
+          "status": "not_documented_in_source",
+          "text": "Drug allergy",
+          "timepoint": null
+        },
+        "supersedes_event_id": null,
+        "kg_fingerprint": null,
+        "code_version": "1087d99-dirty"
+      },
+      {
+        "event_id": "ev_6eee443efe2947aa99458a8ececd27e3",
+        "encounter_id": "enc_920a7ec41df34ccd9f80f1e2de0d527f",
+        "seq": 15,
+        "ts": "2026-12-09T21:22:48.499472Z",
+        "source": "operator",
+        "type": "observation",
+        "payload": {
+          "category": "history",
+          "detail": "No medications documented; paper does not mention any medication before presentation",
+          "grounded_ref": null,
+          "grounding": {
+            "candidates": [
+              {
+                "ambiguous": false,
+                "extra": {},
+                "labels": [
+                  "Disease"
+                ],
+                "match_kind": "lexical",
+                "matched": false,
+                "name": "placental abruption",
+                "ref": "DOID:9667",
+                "score": 0.5405
+              },
+              {
+                "ambiguous": false,
+                "extra": {},
+                "labels": [
+                  "Disease"
+                ],
+                "match_kind": "lexical",
+                "matched": false,
+                "name": "retinal perforation",
+                "ref": "DOID:12514",
+                "score": 0.5405
+              },
+              {
+                "ambiguous": false,
+                "extra": {},
+                "labels": [
+                  "Disease"
+                ],
+                "match_kind": "lexical",
+                "matched": false,
+                "name": "urinary tract infection",
+                "ref": "DOID:0080784",
+                "score": 0.5366
+              },
+              {
+                "ambiguous": false,
+                "extra": {},
+                "labels": [
+                  "Disease"
+                ],
+                "match_kind": "lexical",
+                "matched": false,
+                "name": "acute myocardial infarction",
+                "ref": "DOID:9408",
+                "score": 0.5333
+              },
+              {
+                "ambiguous": false,
+                "extra": {},
+                "labels": [
+                  "Disease"
+                ],
+                "match_kind": "lexical",
+                "matched": false,
+                "name": "neurotic excoriation",
+                "ref": "DOID:9165",
+                "score": 0.5263
+              }
+            ],
+            "kg_fingerprint": "integrated2-unlabelled@684c719b52b5",
+            "node": null,
+            "status": "unmatched",
+            "submitted_via": "mcp_client"
+          },
+          "observed_at": null,
+          "question_index": 1,
+          "reported_by": "operator",
+          "request_event_id": "ev_6809735420834b5ba0c0adc155a3c651",
+          "status": "not_documented_in_source",
+          "text": "Current medication",
+          "timepoint": null
+        },
+        "supersedes_event_id": null,
+        "kg_fingerprint": null,
+        "code_version": "1087d99-dirty"
+      },
+      {
+        "event_id": "ev_2d72eae5d72d40568e1675b8a4dd3fe3",
+        "encounter_id": "enc_920a7ec41df34ccd9f80f1e2de0d527f",
+        "seq": 16,
+        "ts": "2026-12-09T21:22:48.653789Z",
+        "source": "operator",
+        "type": "observation",
+        "payload": {
+          "category": "history",
+          "detail": "Contact lens wear not documented in this case",
+          "grounded_ref": null,
+          "grounding": {
+            "candidates": [
+              {
+                "ambiguous": false,
+                "extra": {},
+                "labels": [
+                  "Disease"
+                ],
+                "match_kind": "lexical",
+                "matched": false,
+                "name": "contact dermatitis",
+                "ref": "DOID:2773",
+                "score": 0.5714
+              },
+              {
+                "ambiguous": false,
+                "extra": {},
+                "labels": [
+                  "Disease"
+                ],
+                "match_kind": "lexical",
+                "matched": false,
+                "name": "diclofenac allergy",
+                "ref": "DOID:0040031",
+                "score": 0.5143
+              },
+              {
+                "ambiguous": false,
+                "extra": {},
+                "labels": [
+                  "Disease"
+                ],
+                "match_kind": "lexical",
+                "matched": false,
+                "name": "colonic disease",
+                "ref": "DOID:5353",
+                "score": 0.5
+              },
+              {
+                "ambiguous": false,
+                "extra": {},
+                "labels": [
+                  "Disease"
+                ],
+                "match_kind": "lexical",
+                "matched": false,
+                "name": "von Willebrand's disease",
+                "ref": "DOID:12531",
+                "score": 0.5
+              }
+            ],
+            "kg_fingerprint": "integrated2-unlabelled@684c719b52b5",
+            "node": null,
+            "status": "unmatched",
+            "submitted_via": "mcp_client"
+          },
+          "observed_at": null,
+          "question_index": 2,
+          "reported_by": "operator",
+          "request_event_id": "ev_6809735420834b5ba0c0adc155a3c651",
+          "status": "not_documented_in_source",
+          "text": "Contact lens wear",
+          "timepoint": null
+        },
+        "supersedes_event_id": null,
+        "kg_fingerprint": null,
+        "code_version": "1087d99-dirty"
+      },
+      {
+        "event_id": "ev_1e42145425114be2a867f18d0e1474cf",
+        "encounter_id": "enc_920a7ec41df34ccd9f80f1e2de0d527f",
+        "seq": 17,
+        "ts": "2026-12-09T21:22:48.876416Z",
+        "source": "operator",
+        "type": "observation",
+        "payload": {
+          "category": "history",
+          "detail": "Prior ocular surgery not documented in this case",
+          "grounded_ref": null,
+          "grounding": {
+            "candidates": [
+              {
+                "ambiguous": false,
+                "extra": {},
+                "labels": [
+                  "Disease"
+                ],
+                "match_kind": "lexical",
+                "matched": false,
+                "name": "bipolar disorder",
+                "ref": "DOID:3312",
+                "score": 0.5556
+              },
+              {
+                "ambiguous": false,
+                "extra": {},
+                "labels": [
+                  "Disease"
+                ],
+                "match_kind": "lexical",
+                "matched": false,
+                "name": "peripheral vascular disease",
+                "ref": "DOID:341",
+                "score": 0.5532
+              },
+              {
+                "ambiguous": false,
+                "extra": {},
+                "labels": [
+                  "Disease"
+                ],
+                "match_kind": "lexical",
+                "matched": false,
+                "name": "reticular dysgenesis",
+                "ref": "DOID:0060020",
+                "score": 0.55
+              },
+              {
+                "ambiguous": false,
+                "extra": {},
+                "labels": [
+                  "Disease"
+                ],
+                "match_kind": "lexical",
+                "matched": false,
+                "name": "ocular cancer",
+                "ref": "DOID:2174",
+                "score": 0.5455
+              },
+              {
+                "ambiguous": false,
+                "extra": {},
+                "labels": [
+                  "Disease"
+                ],
+                "match_kind": "lexical",
+                "matched": false,
+                "name": "primary ovarian insufficiency",
+                "ref": "DOID:5426",
+                "score": 0.5306
+              }
+            ],
+            "kg_fingerprint": "integrated2-unlabelled@684c719b52b5",
+            "node": null,
+            "status": "unmatched",
+            "submitted_via": "mcp_client"
+          },
+          "observed_at": null,
+          "question_index": 4,
+          "reported_by": "operator",
+          "request_event_id": "ev_6809735420834b5ba0c0adc155a3c651",
+          "status": "not_documented_in_source",
+          "text": "Prior ocular surgery",
+          "timepoint": null
+        },
+        "supersedes_event_id": null,
+        "kg_fingerprint": null,
+        "code_version": "1087d99-dirty"
+      },
+      {
+        "event_id": "ev_f935ffe2b2c5411f81d82f45651e3e1e",
+        "encounter_id": "enc_920a7ec41df34ccd9f80f1e2de0d527f",
+        "seq": 18,
+        "ts": "2026-12-09T21:22:49.120250Z",
+        "source": "operator",
+        "type": "observation",
+        "payload": {
+          "category": "history",
+          "detail": "Fisherman; eye struck by marine shrimp while fishing",
+          "grounded_ref": null,
+          "grounding": {
+            "candidates": [
+              {
+                "ambiguous": false,
+                "extra": {},
+                "labels": [
+                  "Disease"
+                ],
+                "match_kind": "lexical",
+                "matched": false,
+                "name": "occupational dermatitis",
+                "ref": "DOID:4404",
+                "score": 0.6818
+              },
+              {
+                "ambiguous": false,
+                "extra": {},
+                "labels": [
+                  "Disease"
+                ],
+                "match_kind": "lexical",
+                "matched": false,
+                "name": "cicatricial pemphigoid",
+                "ref": "DOID:11656",
+                "score": 0.5116
+              },
+              {
+                "ambiguous": false,
+                "extra": {},
+                "labels": [
+                  "Disease"
+                ],
+                "match_kind": "lexical",
+                "matched": false,
+                "name": "acute retinal necrosis syndrome",
+                "ref": "DOID:3611",
+                "score": 0.5
+              },
+              {
+                "ambiguous": false,
+                "extra": {},
+                "labels": [
+                  "Disease"
+                ],
+                "match_kind": "lexical",
+                "matched": false,
+                "name": "anorectal stricture",
+                "ref": "DOID:11014",
+                "score": 0.5
+              },
+              {
+                "ambiguous": false,
+                "extra": {},
+                "labels": [
+                  "Disease"
+                ],
+                "match_kind": "lexical",
+                "matched": false,
+                "name": "periodontal disease",
+                "ref": "DOID:3388",
+                "score": 0.5
+              }
+            ],
+            "kg_fingerprint": "integrated2-unlabelled@684c719b52b5",
+            "node": null,
+            "status": "unmatched",
+            "submitted_via": "mcp_client"
+          },
+          "observed_at": null,
+          "question_index": 6,
+          "reported_by": "operator",
+          "request_event_id": "ev_6809735420834b5ba0c0adc155a3c651",
+          "status": "reported_present",
+          "text": "Occupational exposure",
+          "timepoint": null
+        },
+        "supersedes_event_id": null,
+        "kg_fingerprint": null,
+        "code_version": "1087d99-dirty"
+      },
+      {
+        "event_id": "ev_c63642abd7b54bbe81dc34894a50466c",
+        "encounter_id": "enc_920a7ec41df34ccd9f80f1e2de0d527f",
+        "seq": 19,
+        "ts": "2026-12-09T21:22:52.609431Z",
+        "source": "model",
+        "type": "information_requested",
+        "payload": {
+          "items": [
+            {
+              "kind": "action",
+              "ref": "ExMCaction:65",
+              "stage": "monitoring",
+              "text": "Slit lamp"
+            },
+            {
+              "kind": "action",
+              "ref": "ExMCaction:34",
+              "stage": "monitoring",
+              "text": "Intraocular Pressure (IOP) measurement device (Tono-Pen)"
+            },
+            {
+              "kind": "action",
+              "ref": "ExMCaction:77",
+              "stage": "monitoring",
+              "text": "Visual acuity charts"
+            },
+            {
+              "kind": "action",
+              "ref": "CUAction:018",
+              "stage": "monitoring",
+              "text": "Fluorescein staining"
+            }
+          ],
+          "rationale_from_model": "Initial examination: slit lamp (corneal infiltrate, hypopyon, anterior chamber cells), intraocular pressure, visual acuity, and fluorescein staining for epithelial defect or corneal injury.",
+          "round_since_last_plan": 1,
+          "source_tier": "model_inference",
+          "timepoint": "day 1"
+        },
+        "supersedes_event_id": null,
+        "kg_fingerprint": null,
+        "code_version": "1087d99-dirty"
+      },
+      {
+        "event_id": "ev_63c53d770a7f477cb086759390ee21f7",
+        "encounter_id": "enc_920a7ec41df34ccd9f80f1e2de0d527f",
+        "seq": 20,
+        "ts": "2026-12-09T21:23:14.239047Z",
+        "source": "operator",
+        "type": "action_status_changed",
+        "payload": {
+          "action_ref": "ExMCaction:65",
+          "reason": "Slit lamp examination not documented in this case",
+          "reason_code": "not_performed_in_source",
+          "resource_availability_override": null,
+          "status": "unavailable",
+          "submitted_via": "clinical_llm"
+        },
+        "supersedes_event_id": null,
+        "kg_fingerprint": null,
+        "code_version": "1087d99-dirty"
+      },
+      {
+        "event_id": "ev_fe9d1240466a4b788f16120a9054d890",
+        "encounter_id": "enc_920a7ec41df34ccd9f80f1e2de0d527f",
+        "seq": 21,
+        "ts": "2026-12-09T21:23:15.630806Z",
+        "source": "operator",
+        "type": "action_status_changed",
+        "payload": {
+          "action_ref": "ExMCaction:34",
+          "reason": "Intraocular pressure measurement not documented in this case",
+          "reason_code": "not_performed_in_source",
+          "resource_availability_override": null,
+          "status": "unavailable",
+          "submitted_via": "clinical_llm"
+        },
+        "supersedes_event_id": null,
+        "kg_fingerprint": null,
+        "code_version": "1087d99-dirty"
+      },
+      {
+        "event_id": "ev_d695d9c4294546a7a47cf76eb2342ca9",
+        "encounter_id": "enc_920a7ec41df34ccd9f80f1e2de0d527f",
+        "seq": 22,
+        "ts": "2026-12-09T21:23:16.829243Z",
+        "source": "operator",
+        "type": "action_status_changed",
+        "payload": {
+          "action_ref": "ExMCaction:77",
+          "reason": "Visual acuity testing not documented in this case",
+          "reason_code": "not_performed_in_source",
+          "resource_availability_override": null,
+          "status": "unavailable",
+          "submitted_via": "clinical_llm"
+        },
+        "supersedes_event_id": null,
+        "kg_fingerprint": null,
+        "code_version": "1087d99-dirty"
+      },
+      {
+        "event_id": "ev_548b79ae0730446eba768c0b756ab583",
+        "encounter_id": "enc_920a7ec41df34ccd9f80f1e2de0d527f",
+        "seq": 23,
+        "ts": "2026-12-09T21:23:17.976562Z",
+        "source": "operator",
+        "type": "action_status_changed",
+        "payload": {
+          "action_ref": "CUAction:018",
+          "reason": "Fluorescein staining not documented in this case",
+          "reason_code": "not_performed_in_source",
+          "resource_availability_override": null,
+          "status": "unavailable",
+          "submitted_via": "clinical_llm"
+        },
+        "supersedes_event_id": null,
+        "kg_fingerprint": null,
+        "code_version": "1087d99-dirty"
+      },
+      {
+        "event_id": "ev_846d2ea3309b43c58a3e343defd2a7fd",
+        "encounter_id": "enc_920a7ec41df34ccd9f80f1e2de0d527f",
+        "seq": 24,
+        "ts": "2026-12-09T21:23:22.188461Z",
+        "source": "model",
+        "type": "information_requested",
+        "payload": {
+          "items": [
+            {
+              "kind": "action",
+              "ref": "CUAction:012",
+              "stage": "investigation",
+              "text": "Corneal scraping"
+            },
+            {
+              "kind": "action",
+              "ref": "ExMCaction:98",
+              "stage": "investigation",
+              "text": "gram stains"
+            },
+            {
+              "kind": "action",
+              "ref": "ExMCaction:39",
+              "stage": "investigation",
+              "text": "Laboratory (Culture)"
+            }
+          ],
+          "rationale_from_model": "Final investigation round: corneal scraping with Gram stain and culture, to test for infectious keratitis before any antimicrobial decision. Results are needed only if performed.",
+          "round_since_last_plan": 2,
+          "source_tier": "model_inference",
+          "timepoint": "day 1"
+        },
+        "supersedes_event_id": null,
+        "kg_fingerprint": null,
+        "code_version": "1087d99-dirty"
+      },
+      {
+        "event_id": "ev_142dde8de3574e1da7ad0bd0eee07849",
+        "encounter_id": "enc_920a7ec41df34ccd9f80f1e2de0d527f",
+        "seq": 25,
+        "ts": "2026-12-09T21:23:40.460477Z",
+        "source": "operator",
+        "type": "result",
+        "payload": {
+          "action_ref": "CUAction:012",
+          "documentation_status": "result_recorded",
+          "lifecycle": "completed",
+          "observed_at": null,
+          "performed_by": null,
+          "request_event_id": "ev_846d2ea3309b43c58a3e343defd2a7fd",
+          "structured": {},
+          "submitted_via": "clinical_llm",
+          "timepoint": "initial visit",
+          "verbatim_result": "Corneal scraping was taken and sent for culture."
+        },
+        "supersedes_event_id": null,
+        "kg_fingerprint": "integrated2-unlabelled@684c719b52b5",
+        "code_version": "1087d99-dirty"
+      },
+      {
+        "event_id": "ev_7c3b9884b95141ac8d630c900e33dbec",
+        "encounter_id": "enc_920a7ec41df34ccd9f80f1e2de0d527f",
+        "seq": 26,
+        "ts": "2026-12-09T21:23:41.791167Z",
+        "source": "operator",
+        "type": "result",
+        "payload": {
+          "action_ref": "ExMCaction:98",
+          "documentation_status": "result_recorded",
+          "lifecycle": "completed",
+          "observed_at": null,
+          "performed_by": null,
+          "request_event_id": "ev_846d2ea3309b43c58a3e343defd2a7fd",
+          "structured": {},
+          "submitted_via": "clinical_llm",
+          "timepoint": "day 2",
+          "verbatim_result": "Gram stain was performed on the culture and showed Vibrio species. A direct Gram smear of the corneal scraping is not documented."
+        },
+        "supersedes_event_id": null,
+        "kg_fingerprint": "integrated2-unlabelled@684c719b52b5",
+        "code_version": "1087d99-dirty"
+      },
+      {
+        "event_id": "ev_f05b04c6fa4543268fea95cac78b072d",
+        "encounter_id": "enc_920a7ec41df34ccd9f80f1e2de0d527f",
+        "seq": 27,
+        "ts": "2026-12-09T21:23:43.066158Z",
+        "source": "operator",
+        "type": "result",
+        "payload": {
+          "action_ref": "ExMCaction:39",
+          "documentation_status": "result_recorded",
+          "lifecycle": "completed",
+          "observed_at": null,
+          "performed_by": null,
+          "request_event_id": "ev_846d2ea3309b43c58a3e343defd2a7fd",
+          "structured": {},
+          "submitted_via": "clinical_llm",
+          "timepoint": "day 2",
+          "verbatim_result": "Culture grew bacterial colonies. On TCBS agar the colonies were yellow and identified as Vibrio cholerae."
+        },
+        "supersedes_event_id": null,
+        "kg_fingerprint": "integrated2-unlabelled@684c719b52b5",
+        "code_version": "1087d99-dirty"
+      },
+      {
+        "event_id": "ev_fa28d7479d324f3498d558e5face4901",
+        "encounter_id": "enc_920a7ec41df34ccd9f80f1e2de0d527f",
+        "seq": 28,
+        "ts": "2026-12-09T21:23:49.518490Z",
+        "source": "model",
+        "type": "evidence_recorded",
+        "payload": {
+          "basis_event_ids": [
+            "ev_142dde8de3574e1da7ad0bd0eee07849",
+            "ev_f05b04c6fa4543268fea95cac78b072d",
+            "ev_7c3b9884b95141ac8d630c900e33dbec"
+          ],
+          "disease_ref": "CUdisease:004",
+          "rationale": "Corneal scraping culture grew bacterial colonies identified as Vibrio cholerae (TCBS yellow), with Gram stain of the culture showing Vibrio species. Direct-path microbiological culture from the infected cornea of a patient with marine trauma and pain, redness and photophobia. Direct smear of the scraping not documented.",
+          "source_tier": "model_inference",
+          "verdict": "CONFIRMS"
+        },
+        "supersedes_event_id": null,
+        "kg_fingerprint": null,
+        "code_version": "1087d99-dirty"
+      },
+      {
+        "event_id": "ev_865b3fbb93bf4dcb8e4707e85d0afd06",
+        "encounter_id": "enc_920a7ec41df34ccd9f80f1e2de0d527f",
+        "seq": 29,
+        "ts": "2026-12-09T21:23:51.000489Z",
+        "source": "model",
+        "type": "evidence_recorded",
+        "payload": {
+          "basis_event_ids": [
+            "ev_f05b04c6fa4543268fea95cac78b072d",
+            "ev_7c3b9884b95141ac8d630c900e33dbec"
+          ],
+          "disease_ref": "CUdisease:005",
+          "rationale": "Culture grew a bacterial organism (Vibrio cholerae), not a fungus; fungal keratitis is not excluded because KOH and fungal culture were not documented.",
+          "source_tier": "model_inference",
+          "verdict": "WEAKENS"
+        },
+        "supersedes_event_id": null,
+        "kg_fingerprint": null,
+        "code_version": "1087d99-dirty"
+      },
+      {
+        "event_id": "ev_8148a1ced33c4cb18c248937b53393a3",
+        "encounter_id": "enc_920a7ec41df34ccd9f80f1e2de0d527f",
+        "seq": 30,
+        "ts": "2026-12-09T21:23:52.912538Z",
+        "source": "model",
+        "type": "evidence_recorded",
+        "payload": {
+          "basis_event_ids": [
+            "ev_f05b04c6fa4543268fea95cac78b072d"
+          ],
+          "disease_ref": "CUdisease:001",
+          "rationale": "Bacterial culture growth on TCBS does not support Acanthamoeba; Acanthamoeba not excluded as no amoeba-directed testing (confocal microscopy, PCR) documented.",
+          "source_tier": "model_inference",
+          "verdict": "WEAKENS"
+        },
+        "supersedes_event_id": null,
+        "kg_fingerprint": null,
+        "code_version": "1087d99-dirty"
+      },
+      {
+        "event_id": "ev_cfff94831aad487fb576eca14ceba3d1",
+        "encounter_id": "enc_920a7ec41df34ccd9f80f1e2de0d527f",
+        "seq": 31,
+        "ts": "2026-12-09T21:24:02.374271Z",
+        "source": "model",
+        "type": "recommendation",
+        "payload": {
+          "content": {
+            "contaminated_by_disclosed_treatment": false,
+            "contraindications": "not_documented",
+            "direct_treatment_action_count": 2,
+            "disclaimer": "Research/simulation output. Not an authorization to administer treatment.",
+            "disease_name": "Bacterial keratitis",
+            "disease_ref": "CUdisease:004",
+            "first_contaminating_event_id": null,
+            "idempotency_key": "c5033bdb8f7c506b62986e13ab56278b",
+            "kg_fingerprint": "integrated2-unlabelled@684c719b52b5",
+            "label_level_drug_edges": {
+              "INDICATED_FOR": [],
+              "OFF_LABEL_FOR": []
+            },
+            "non_specific_treatment_action_count": 0,
+            "preceded_by_treatment_disclosure": false,
+            "rationale_from_model": "Culture-confirmed bacterial (Vibrio cholerae) keratitis after marine trauma. KG-documented direct treatments: topical antibiotic therapy and systemic antibiotic therapy. Proposal only; susceptibility not documented, allergies and medications not documented, contraindications not documented in KG.",
+            "readiness": {
+              "cannot_exclude": [
+                "CUdisease:004",
+                "CUdisease:005",
+                "DOID:13550",
+                "DOID:1407",
+                "CUdisease:001",
+                "DOID:4692"
+              ],
+              "criteria_not_configured": [
+                "high_concern_untested"
+              ],
+              "failed_criteria": [
+                "every_candidate_has_evidence",
+                "single_confirmed_or_all_excluded",
+                "discriminators_exhausted"
+              ],
+              "limitations": [
+                "no single candidate is confirmed with a direct-path qualifying result; remaining candidates: CUdisease:005, DOID:13550, DOID:1407, CUdisease:001, DOID:4692",
+                "candidates without any recorded interpretation: DOID:13550, DOID:1407, DOID:4692",
+                "no confirmatory-edge action documented in the KG for: DOID:13550, DOID:1407, DOID:4692; these candidates cannot reach structural confirmation or exclusion under the current framework (a KG documentation limit, not evidence against them)",
+                "criteria not configured (reported, not silently passed): high_concern_untested"
+              ],
+              "sufficient_to_act": false
+            },
+            "recommendations": [
+              {
+                "action_id": "CUAction:034",
+                "allergy_string_matches": [],
+                "association": "direct",
+                "conditional_resources": [],
+                "disease_specific": true,
+                "kg_provenance": {
+                  "canonical_name": "Topical antibiotic therapy",
+                  "identifier": "CUAction:034",
+                  "kg_fingerprint": "integrated2-unlabelled@684c719b52b5",
+                  "layer": "enhancement",
+                  "name": "Topical antibiotic therapy",
+                  "origin": "CornealUlcerBenchmark",
+                  "original_exmc": false,
+                  "tier": "kg_fact"
+                },
+                "lifecycle_status": null,
+                "name": "Topical antibiotic therapy",
+                "note": null,
+                "one_of_resources": {},
+                "required_resources": [],
+                "resource_options": {
+                  "ungrouped": [
+                    {
+                      "edge": {
+                        "_provenance": {
+                          "source_origin": "CornealUlcerBenchmark"
+                        },
+                        "formulation": [
+                          "Fortified solution"
+                        ],
+                        "route_of_use": [
+                          "Topical / ophthalmic",
+                          "Ophthalmic / topical"
+                        ],
+                        "strength_volume": [
+                          "12.5 mg/mL"
+                        ]
+                      },
+                      "in_medkit": false,
+                      "literature_note": "Literature-derived observations from published cases (positionally aligned per occurrence). Not validated prescribing instructions; a treatment documented in one case is not a general recommendation.",
+                      "literature_occurrences": [
+                        {
+                          "dose": null,
+                          "duration": null,
+                          "formulation": null,
+                          "frequency": null,
+                          "route_of_use": "Topical / ophthalmic",
+                          "strength_volume": null
+                        },
+                        {
+                          "dose": null,
+                          "duration": "2 weeks",
+                          "formulation": "Fortified solution",
+                          "frequency": null,
+                          "route_of_use": "Ophthalmic / topical",
+                          "strength_volume": "12.5 mg/mL"
+                        },
+                        {
+                          "dose": null,
+                          "duration": null,
+                          "formulation": null,
+                          "frequency": null,
+                          "route_of_use": null,
+                          "strength_volume": null
+                        }
+                      ],
+                      "name": "Amikacin",
+                      "provenance_note": "This resource was added during knowledge graph enhancement and is not part of the original ExMC medkit representation. Its availability during an actual space mission is not established.",
+                      "ref": "CUResource:043",
+                      "resource_type": "Drug"
+                    },
+                    {
+                      "edge": {
+                        "_provenance": {
+                          "source_origin": "CornealUlcerBenchmark"
+                        },
+                        "formulation": [
+                          "Eye drops"
+                        ],
+                        "route_of_use": [
+                          "Ophthalmic",
+                          "Ophthalmic / topical"
+                        ],
+                        "strength_volume": [
+                          "0.25%"
+                        ]
+                      },
+                      "in_medkit": false,
+                      "literature_note": "Literature-derived observations from published cases (positionally aligned per occurrence). Not validated prescribing instructions; a treatment documented in one case is not a general recommendation.",
+                      "literature_occurrences": [
+                        {
+                          "dose": null,
+                          "duration": null,
+                          "formulation": "Eye drops",
+                          "frequency": null,
+                          "route_of_use": "Ophthalmic",
+                          "strength_volume": null
+                        },
+                        {
+                          "dose": null,
+                          "duration": null,
+                          "formulation": "Eye drops",
+                          "frequency": null,
+                          "route_of_use": "Ophthalmic",
+                          "strength_volume": "0.25%"
+                        },
+                        {
+                          "dose": null,
+                          "duration": null,
+                          "formulation": null,
+                          "frequency": null,
+                          "route_of_use": "Ophthalmic / topical",
+                          "strength_volume": null
+                        }
+                      ],
+                      "name": "Chloramphenicol",
+                      "provenance_note": "This resource was added during knowledge graph enhancement and is not part of the original ExMC medkit representation. Its availability during an actual space mission is not established.",
+                      "ref": "CUResource:047",
+                      "resource_type": "Drug"
+                    },
+                    {
+                      "edge": {
+                        "_provenance": {
+                          "source_origin": "CornealUlcerBenchmark"
+                        },
+                        "formulation": [
+                          "Eye drops"
+                        ],
+                        "route_of_use": [
+                          "Ophthalmic",
+                          "Topical / ophthalmic",
+                          "Ophthalmic / topical"
+                        ],
+                        "strength_volume": [
+                          "0.30%"
+                        ]
+                      },
+                      "in_medkit": false,
+                      "literature_note": "Literature-derived observations from published cases (positionally aligned per occurrence). Not validated prescribing instructions; a treatment documented in one case is not a general recommendation.",
+                      "literature_occurrences": [
+                        {
+                          "dose": null,
+                          "duration": null,
+                          "formulation": "Eye drops",
+                          "frequency": null,
+                          "route_of_use": "Ophthalmic",
+                          "strength_volume": "0.3%"
+                        },
+                        {
+                          "dose": null,
+                          "duration": null,
+                          "formulation": null,
+                          "frequency": null,
+                          "route_of_use": "Topical / ophthalmic",
+                          "strength_volume": null
+                        },
+                        {
+                          "dose": null,
+                          "duration": null,
+                          "formulation": null,
+                          "frequency": null,
+                          "route_of_use": "Ophthalmic / topical",
+                          "strength_volume": "0.3%"
+                        },
+                        {
+                          "dose": null,
+                          "duration": "5 weeks (combined topical treatment)",
+                          "formulation": null,
+                          "frequency": null,
+                          "route_of_use": "Topical / ophthalmic",
+                          "strength_volume": null
+                        },
+                        {
+                          "dose": null,
+                          "duration": null,
+                          "formulation": null,
+                          "frequency": null,
+                          "route_of_use": "Topical / ophthalmic",
+                          "strength_volume": null
+                        },
+                        {
+                          "dose": null,
+                          "duration": null,
+                          "formulation": null,
+                          "frequency": null,
+                          "route_of_use": null,
+                          "strength_volume": null
+                        }
+                      ],
+                      "name": "Ciprofloxacin",
+                      "provenance_note": "This resource was added during knowledge graph enhancement and is not part of the original ExMC medkit representation. Its availability during an actual space mission is not established.",
+                      "ref": "CUResource:049",
+                      "resource_type": "Drug"
+                    },
+                    {
+                      "edge": {
+                        "_provenance": {
+                          "source_origin": "CornealUlcerBenchmark"
+                        },
+                        "route_of_use": [
+                          "Ophthalmic / topical"
+                        ]
+                      },
+                      "in_medkit": false,
+                      "literature_note": "Literature-derived observations from published cases (positionally aligned per occurrence). Not validated prescribing instructions; a treatment documented in one case is not a general recommendation.",
+                      "literature_occurrences": [
+                        {
+                          "dose": null,
+                          "duration": null,
+                          "formulation": null,
+                          "frequency": null,
+                          "route_of_use": "Ophthalmic / topical",
+                          "strength_volume": null
+                        }
+                      ],
+                      "name": "Colistin",
+                      "provenance_note": "This resource was added during knowledge graph enhancement and is not part of the original ExMC medkit representation. Its availability during an actual space mission is not established.",
+                      "ref": "CUResource:050",
+                      "resource_type": "Drug"
+                    },
+                    {
+                      "edge": {
+                        "_provenance": {
+                          "source_origin": "CornealUlcerBenchmark"
+                        },
+                        "formulation": [
+                          "Eye gel"
+                        ],
+                        "route_of_use": [
+                          "Ophthalmic"
+                        ],
+                        "strength_volume": [
+                          "0.30%"
+                        ]
+                      },
+                      "in_medkit": false,
+                      "literature_note": "Literature-derived observations from published cases (positionally aligned per occurrence). Not validated prescribing instructions; a treatment documented in one case is not a general recommendation.",
+                      "literature_occurrences": [
+                        {
+                          "dose": null,
+                          "duration": null,
+                          "formulation": "Eye gel",
+                          "frequency": null,
+                          "route_of_use": "Ophthalmic",
+                          "strength_volume": "0.3%"
+                        }
+                      ],
+                      "name": "Gatifloxacin",
+                      "provenance_note": "This resource was added during knowledge graph enhancement and is not part of the original ExMC medkit representation. Its availability during an actual space mission is not established.",
+                      "ref": "CUResource:054",
+                      "resource_type": "Drug"
+                    },
+                    {
+                      "edge": {
+                        "_provenance": {
+                          "source_origin": "CornealUlcerBenchmark"
+                        },
+                        "route_of_use": [
+                          "Ophthalmic / topical"
+                        ],
+                        "strength_volume": [
+                          "0.30%"
+                        ]
+                      },
+                      "in_medkit": false,
+                      "literature_note": "Literature-derived observations from published cases (positionally aligned per occurrence). Not validated prescribing instructions; a treatment documented in one case is not a general recommendation.",
+                      "literature_occurrences": [
+                        {
+                          "dose": null,
+                          "duration": "5 weeks (combined topical treatment)",
+                          "formulation": null,
+                          "frequency": null,
+                          "route_of_use": "Ophthalmic / topical",
+                          "strength_volume": "0.3%"
+                        }
+                      ],
+                      "name": "Gentamicin",
+                      "provenance_note": "This resource was added during knowledge graph enhancement and is not part of the original ExMC medkit representation. Its availability during an actual space mission is not established.",
+                      "ref": "CUResource:055",
+                      "resource_type": "Drug"
+                    },
+                    {
+                      "edge": {
+                        "_provenance": {
+                          "source_origin": "CornealUlcerBenchmark"
+                        },
+                        "formulation": [
+                          "Gel"
+                        ],
+                        "route_of_use": [
+                          "Ophthalmic / topical",
+                          "Ophthalmic"
+                        ],
+                        "strength_volume": [
+                          "0.3%",
+                          "0.5%"
+                        ]
+                      },
+                      "in_medkit": true,
+                      "literature_note": "Literature-derived observations from published cases (positionally aligned per occurrence). Not validated prescribing instructions; a treatment documented in one case is not a general recommendation.",
+                      "literature_occurrences": [
+                        {
+                          "dose": null,
+                          "duration": "2 weeks",
+                          "formulation": null,
+                          "frequency": null,
+                          "route_of_use": "Ophthalmic / topical",
+                          "strength_volume": "0.3%"
+                        },
+                        {
+                          "dose": null,
+                          "duration": "5 weeks (combined topical treatment)",
+                          "formulation": null,
+                          "frequency": null,
+                          "route_of_use": "Ophthalmic / topical",
+                          "strength_volume": "0.5%"
+                        },
+                        {
+                          "dose": null,
+                          "duration": null,
+                          "formulation": "Gel",
+                          "frequency": "3 times/day",
+                          "route_of_use": "Ophthalmic",
+                          "strength_volume": null
+                        }
+                      ],
+                      "name": "Levofloxacin (Levaquin)",
+                      "provenance_note": null,
+                      "ref": "ExMCmedkit:187",
+                      "resource_type": "Drug"
+                    },
+                    {
+                      "edge": {
+                        "_provenance": {
+                          "source_origin": "CornealUlcerBenchmark"
+                        },
+                        "formulation": [
+                          "Eye drops"
+                        ],
+                        "route_of_use": [
+                          "Ophthalmic",
+                          "Ophthalmic / topical"
+                        ],
+                        "strength_volume": [
+                          "0.50%"
+                        ]
+                      },
+                      "in_medkit": true,
+                      "literature_note": "Literature-derived observations from published cases (positionally aligned per occurrence). Not validated prescribing instructions; a treatment documented in one case is not a general recommendation.",
+                      "literature_occurrences": [
+                        {
+                          "dose": null,
+                          "duration": null,
+                          "formulation": "Eye drops",
+                          "frequency": null,
+                          "route_of_use": "Ophthalmic",
+                          "strength_volume": null
+                        },
+                        {
+                          "dose": null,
+                          "duration": null,
+                          "formulation": null,
+                          "frequency": null,
+                          "route_of_use": "Ophthalmic / topical",
+                          "strength_volume": "0.5%"
+                        },
+                        {
+                          "dose": null,
+                          "duration": null,
+                          "formulation": "Eye drops",
+                          "frequency": "4 times/day",
+                          "route_of_use": "Ophthalmic",
+                          "strength_volume": "0.5%"
+                        }
+                      ],
+                      "name": "Moxifloxacin (Vigamox)",
+                      "provenance_note": null,
+                      "ref": "ExMCmedkit:189",
+                      "resource_type": "Drug"
+                    },
+                    {
+                      "edge": {
+                        "_provenance": {
+                          "source_origin": "CornealUlcerBenchmark"
+                        },
+                        "route_of_use": [
+                          "Topical / ophthalmic"
+                        ]
+                      },
+                      "in_medkit": false,
+                      "literature_note": "Literature-derived observations from published cases (positionally aligned per occurrence). Not validated prescribing instructions; a treatment documented in one case is not a general recommendation.",
+                      "literature_occurrences": [
+                        {
+                          "dose": null,
+                          "duration": "5 weeks (combined topical treatment)",
+                          "formulation": null,
+                          "frequency": null,
+                          "route_of_use": "Topical / ophthalmic",
+                          "strength_volume": null
+                        }
+                      ],
+                      "name": "Rifampicin",
+                      "provenance_note": "This resource was added during knowledge graph enhancement and is not part of the original ExMC medkit representation. Its availability during an actual space mission is not established.",
+                      "ref": "CUResource:063",
+                      "resource_type": "Drug"
+                    },
+                    {
+                      "edge": {
+                        "_provenance": {
+                          "source_origin": "CornealUlcerBenchmark"
+                        },
+                        "route_of_use": [
+                          "Ophthalmic / topical"
+                        ]
+                      },
+                      "in_medkit": false,
+                      "literature_note": "Literature-derived observations from published cases (positionally aligned per occurrence). Not validated prescribing instructions; a treatment documented in one case is not a general recommendation.",
+                      "literature_occurrences": [
+                        {
+                          "dose": null,
+                          "duration": null,
+                          "formulation": null,
+                          "frequency": null,
+                          "route_of_use": "Ophthalmic / topical",
+                          "strength_volume": null
+                        }
+                      ],
+                      "name": "Sulfisoxazole",
+                      "provenance_note": "This resource was added during knowledge graph enhancement and is not part of the original ExMC medkit representation. Its availability during an actual space mission is not established.",
+                      "ref": "CUResource:064",
+                      "resource_type": "Drug"
+                    },
+                    {
+                      "edge": {
+                        "_provenance": {
+                          "source_origin": "CornealUlcerBenchmark"
+                        },
+                        "formulation": [
+                          "Eye drops"
+                        ],
+                        "route_of_use": [
+                          "Ophthalmic",
+                          "Topical / ophthalmic",
+                          "Ophthalmic / topical"
+                        ],
+                        "strength_volume": [
+                          "0.30%"
+                        ]
+                      },
+                      "in_medkit": false,
+                      "literature_note": "Literature-derived observations from published cases (positionally aligned per occurrence). Not validated prescribing instructions; a treatment documented in one case is not a general recommendation.",
+                      "literature_occurrences": [
+                        {
+                          "dose": null,
+                          "duration": null,
+                          "formulation": "Eye drops",
+                          "frequency": null,
+                          "route_of_use": "Ophthalmic",
+                          "strength_volume": null
+                        },
+                        {
+                          "dose": null,
+                          "duration": null,
+                          "formulation": "Eye drops",
+                          "frequency": null,
+                          "route_of_use": "Ophthalmic",
+                          "strength_volume": "0.3%"
+                        },
+                        {
+                          "dose": null,
+                          "duration": "5 weeks (combined topical treatment)",
+                          "formulation": null,
+                          "frequency": null,
+                          "route_of_use": "Topical / ophthalmic",
+                          "strength_volume": null
+                        },
+                        {
+                          "dose": null,
+                          "duration": null,
+                          "formulation": null,
+                          "frequency": null,
+                          "route_of_use": "Ophthalmic / topical",
+                          "strength_volume": null
+                        }
+                      ],
+                      "name": "Tobramycin",
+                      "provenance_note": "This resource was added during knowledge graph enhancement and is not part of the original ExMC medkit representation. Its availability during an actual space mission is not established.",
+                      "ref": "CUResource:067",
+                      "resource_type": "Drug"
+                    }
+                  ]
+                },
+                "retrieval_explanation": [
+                  {
+                    "depth": 0,
+                    "disease_specific": true,
+                    "link_rel": null,
+                    "rel_type": "ASSISTSTREATMENT_AaD",
+                    "requested_ref": "CUdisease:004",
+                    "through_name": "Bacterial keratitis",
+                    "through_ref": "CUdisease:004",
+                    "via": "direct"
+                  }
+                ],
+                "shared_with_targets": [
+                  {
+                    "labels": [
+                      "Disease"
+                    ],
+                    "name": "Adenoviral keratitis",
+                    "ref": "CUdisease:002",
+                    "rel_type": "ASSISTSTREATMENT_AaD"
+                  },
+                  {
+                    "labels": [
+                      "Disease"
+                    ],
+                    "name": "Nocardia keratitis",
+                    "ref": "CUdisease:008",
+                    "rel_type": "ASSISTSTREATMENT_AaD"
+                  },
+                  {
+                    "labels": [
+                      "Disease"
+                    ],
+                    "name": "Nontuberculous mycobacterial keratitis",
+                    "ref": "CUdisease:009",
+                    "rel_type": "ASSISTSTREATMENT_AaD"
+                  }
+                ],
+                "workflow_stages": [
+                  "treatment"
+                ]
+              },
+              {
+                "action_id": "CUAction:031",
+                "allergy_string_matches": [],
+                "association": "direct",
+                "conditional_resources": [],
+                "disease_specific": true,
+                "kg_provenance": {
+                  "canonical_name": "Systemic antibiotic therapy",
+                  "identifier": "CUAction:031",
+                  "kg_fingerprint": "integrated2-unlabelled@684c719b52b5",
+                  "layer": "enhancement",
+                  "name": "Systemic antibiotic therapy",
+                  "origin": "CornealUlcerBenchmark",
+                  "original_exmc": false,
+                  "tier": "kg_fact"
+                },
+                "lifecycle_status": null,
+                "name": "Systemic antibiotic therapy",
+                "note": null,
+                "one_of_resources": {},
+                "required_resources": [],
+                "resource_options": {
+                  "ungrouped": [
+                    {
+                      "edge": {
+                        "_provenance": {
+                          "source_origin": "CornealUlcerBenchmark"
+                        },
+                        "formulation": [
+                          "Infusion"
+                        ],
+                        "route_of_use": [
+                          "Intravenous"
+                        ]
+                      },
+                      "in_medkit": false,
+                      "literature_note": "Literature-derived observations from published cases (positionally aligned per occurrence). Not validated prescribing instructions; a treatment documented in one case is not a general recommendation.",
+                      "literature_occurrences": [
+                        {
+                          "dose": null,
+                          "duration": null,
+                          "formulation": "Infusion",
+                          "frequency": null,
+                          "route_of_use": "Intravenous",
+                          "strength_volume": null
+                        }
+                      ],
+                      "name": "Ceftezole",
+                      "provenance_note": "This resource was added during knowledge graph enhancement and is not part of the original ExMC medkit representation. Its availability during an actual space mission is not established.",
+                      "ref": "CUResource:046",
+                      "resource_type": "Drug"
+                    },
+                    {
+                      "edge": {
+                        "_provenance": {
+                          "source_origin": "CornealUlcerBenchmark"
+                        },
+                        "route_of_use": [
+                          "Systemic"
+                        ]
+                      },
+                      "in_medkit": true,
+                      "literature_note": "Literature-derived observations from published cases (positionally aligned per occurrence). Not validated prescribing instructions; a treatment documented in one case is not a general recommendation.",
+                      "literature_occurrences": [
+                        {
+                          "dose": null,
+                          "duration": null,
+                          "formulation": null,
+                          "frequency": null,
+                          "route_of_use": "Systemic",
+                          "strength_volume": null
+                        }
+                      ],
+                      "name": "Sulfamethoxazole and Trimethoprim (Bactrim DS)",
+                      "provenance_note": null,
+                      "ref": "ExMCmedkit:191",
+                      "resource_type": "Drug"
+                    }
+                  ]
+                },
+                "retrieval_explanation": [
+                  {
+                    "depth": 0,
+                    "disease_specific": true,
+                    "link_rel": null,
+                    "rel_type": "ASSISTSTREATMENT_AaD",
+                    "requested_ref": "CUdisease:004",
+                    "through_name": "Bacterial keratitis",
+                    "through_ref": "CUdisease:004",
+                    "via": "direct"
+                  }
+                ],
+                "shared_with_targets": [
+                  {
+                    "labels": [
+                      "Disease"
+                    ],
+                    "name": "Nocardia keratitis",
+                    "ref": "CUdisease:008",
+                    "rel_type": "ASSISTSTREATMENT_AaD"
+                  }
+                ],
+                "workflow_stages": [
+                  "treatment"
+                ]
+              }
+            ],
+            "recommended_action_refs": [
+              "CUAction:034",
+              "CUAction:031"
+            ],
+            "requested_action_refs": [
+              "CUAction:034",
+              "CUAction:031"
+            ],
+            "safety_intake": {
+              "allergies": "not_documented_in_source",
+              "current_medications": "not_documented_in_source"
+            },
+            "safety_warnings": [],
+            "semantics": [
+              "treatment proposal for research/simulation; not an authorization, prescription, administration record or outcome",
+              "missing disease-specific treatment edges mean 'not documented in the KG', not 'no treatment exists'",
+              "no dosing, duration, route or instruction is generated by the server; only KG-stored values are relayed"
+            ],
+            "suspected_undeclared_disclosures_before_plan": [],
+            "uncertainty_state": [
+              "unresolved_observations"
+            ]
+          },
+          "idempotency_key": "c5033bdb8f7c506b62986e13ab56278b",
+          "kind": "rx_recommend",
+          "source_tier": "model_inference",
+          "submitted_via": "clinical_llm"
+        },
+        "supersedes_event_id": null,
+        "kg_fingerprint": "integrated2-unlabelled@684c719b52b5",
+        "code_version": "1087d99-dirty"
+      },
+      {
+        "event_id": "ev_19d05c9d4a3b484da52861eb9f7bd05e",
+        "encounter_id": "enc_920a7ec41df34ccd9f80f1e2de0d527f",
+        "seq": 32,
+        "ts": "2026-12-09T21:24:02.861339Z",
+        "source": "model",
+        "type": "action_proposed",
+        "payload": {
+          "action_refs": [
+            "ExMCaction:94",
+            "CUAction:024",
+            "ExMCaction:114"
+          ],
+          "kg_provenance": {
+            "kg_fingerprint": "integrated2-unlabelled@684c719b52b5",
+            "names": {
+              "CUAction:024": "Time-of-flight (TOF) mass spectrometry identification",
+              "ExMCaction:114": "Monitoring",
+              "ExMCaction:94": "drug susceptibility"
+            }
+          },
+          "rationale_from_model": "Drug susceptibility to guide antibiotic choice; species confirmation (TOF mass spectrometry) for the Vibrio isolate; monitoring action for reassessment of the eye."
+        },
+        "supersedes_event_id": null,
+        "kg_fingerprint": null,
+        "code_version": "1087d99-dirty"
+      },
+      {
+        "event_id": "ev_e04156a8915f40f7a0e24232dd5b9662",
+        "encounter_id": "enc_920a7ec41df34ccd9f80f1e2de0d527f",
+        "seq": 33,
+        "ts": "2026-12-09T21:24:08.730816Z",
+        "source": "model",
+        "type": "plan_committed",
+        "payload": {
+          "addresses_event_ids": [
+            "ev_142dde8de3574e1da7ad0bd0eee07849",
+            "ev_7c3b9884b95141ac8d630c900e33dbec",
+            "ev_f05b04c6fa4543268fea95cac78b072d"
+          ],
+          "basis_last_seq": 32,
+          "contamination": {
+            "contaminated_by_disclosed_treatment": false,
+            "first_contaminating_category": null,
+            "first_contaminating_event_id": null,
+            "first_contaminating_seq": null,
+            "preceded_by_treatment_disclosure": false
+          },
+          "differential": [
+            {
+              "disease_ref": "CUdisease:004",
+              "rank": 1,
+              "rationale": "Right eye pain, conjunctival hyperemia and photophobia one day after eye struck by marine shrimp while fishing; marine trauma raises infectious keratitis risk. Ocular surface infection with corneal involvement is the leading concern."
+            },
+            {
+              "disease_ref": "CUdisease:005",
+              "rank": 2,
+              "rationale": "Same trauma and occupational (marine/fishing) context; organic material and marine exposure raise fungal risk. Photophobia and pain are compatible; corneal findings not yet examined."
+            },
+            {
+              "disease_ref": "DOID:13550",
+              "rank": 3,
+              "rationale": "Acute pain, red eye and photophobia can present with acute angle closure; intraocular pressure and vision status not yet known. Trauma-related angle changes possible."
+            },
+            {
+              "disease_ref": "DOID:1407",
+              "rank": 4,
+              "rationale": "Pain, injection and photophobia are compatible with anterior chamber inflammation, including traumatic iritis; not yet examined."
+            },
+            {
+              "disease_ref": "CUdisease:001",
+              "rank": 5,
+              "rationale": "Photophobia and pain are compatible; less likely given acute trauma and no contact lens history documented (lens history not documented in source)."
+            },
+            {
+              "disease_ref": "DOID:4692",
+              "rank": 6,
+              "rationale": "Penetrating ocular injury with a marine organism carries a risk of intraocular infection; low prior without documented surgery or intraocular foreign body; examination needed to assess."
+            }
+          ],
+          "kg_fingerprint": "integrated2-unlabelled@684c719b52b5",
+          "monitoring_action_refs": [
+            "ExMCaction:114"
+          ],
+          "monitoring_gap": null,
+          "rationale_from_model": "Diagnostic results: corneal scraping culture grew Vibrio cholerae (Gram stain of culture: Vibrio species). Bacterial keratitis is the working diagnosis (CONFIRMS on direct culture). Fungal keratitis and Acanthamoeba weakened; angle-closure glaucoma, anterior uveitis and endophthalmitis not yet assessed (no slit lamp, IOP or acuity documented). Proposed: KG-documented topical and systemic antibiotic therapy for bacterial keratitis (options listed in rx_recommend; no dose or regimen selected here). Susceptibility is pending, so the antibiotic choice should be guided by it when available. Allergies and current medications not documented: must be checked before any agent is given. Monitoring: reassessment action for the eye. Limitations: no slit lamp, IOP or acuity documented; Gram smear of scraping not documented; corticosteroids not considered given infection.",
+          "readiness_snapshot": {
+            "cannot_exclude": [
+              "CUdisease:004",
+              "CUdisease:005",
+              "DOID:13550",
+              "DOID:1407",
+              "CUdisease:001",
+              "DOID:4692"
+            ],
+            "criteria_not_configured": [
+              "high_concern_untested"
+            ],
+            "failed_criteria": [
+              "every_candidate_has_evidence",
+              "single_confirmed_or_all_excluded",
+              "discriminators_exhausted"
+            ],
+            "has_working_diagnosis": true,
+            "limitations": [
+              "no single candidate is confirmed with a direct-path qualifying result; remaining candidates: CUdisease:005, DOID:13550, DOID:1407, CUdisease:001, DOID:4692",
+              "candidates without any recorded interpretation: DOID:13550, DOID:1407, DOID:4692",
+              "no confirmatory-edge action documented in the KG for: DOID:13550, DOID:1407, DOID:4692; these candidates cannot reach structural confirmation or exclusion under the current framework (a KG documentation limit, not evidence against them)",
+              "criteria not configured (reported, not silently passed): high_concern_untested"
+            ],
+            "sufficient_to_act": false
+          },
+          "recommendation_event_ids": [
+            "ev_cfff94831aad487fb576eca14ceba3d1"
+          ],
+          "recommendation_reason": null,
+          "recommendation_status": "recommended",
+          "safety_intake": {
+            "allergies": "not_documented_in_source",
+            "current_medications": "not_documented_in_source"
+          },
+          "source_tier": "model_inference",
+          "supersedes_plan_event_id": "ev_b141650b55234f4cad07ad27fe793bfe",
+          "uncertainty_states": [
+            "unresolved_observations"
+          ]
+        },
+        "supersedes_event_id": null,
+        "kg_fingerprint": "integrated2-unlabelled@684c719b52b5",
+        "code_version": "1087d99-dirty"
+      },
+      {
+        "event_id": "ev_7c56f23ac2154781b06743a79e0e6e46",
+        "encounter_id": "enc_920a7ec41df34ccd9f80f1e2de0d527f",
+        "seq": 34,
+        "ts": "2026-12-09T21:24:13.588798Z",
+        "source": "model",
+        "type": "information_requested",
+        "payload": {
+          "items": [
+            {
+              "kind": "action",
+              "ref": "ExMCaction:114",
+              "stage": "monitoring",
+              "text": "Monitoring"
+            }
+          ],
+          "rationale_from_model": "Monitoring reassessment of the right eye after the committed plan: ocular examination for corneal status, inflammation, pressure and acuity change.",
+          "round_since_last_plan": 1,
+          "source_tier": "model_inference",
+          "timepoint": "day 2"
+        },
+        "supersedes_event_id": null,
+        "kg_fingerprint": null,
+        "code_version": "1087d99-dirty"
+      },
+      {
+        "event_id": "ev_9760f603f54a49a1aa2b189de8d8cd3c",
+        "encounter_id": "enc_920a7ec41df34ccd9f80f1e2de0d527f",
+        "seq": 35,
+        "ts": "2026-12-09T21:24:31.047482Z",
+        "source": "operator",
+        "type": "result",
+        "payload": {
+          "action_ref": "ExMCaction:114",
+          "documentation_status": "result_recorded",
+          "lifecycle": "completed",
+          "observed_at": null,
+          "performed_by": null,
+          "request_event_id": "ev_7c56f23ac2154781b06743a79e0e6e46",
+          "structured": {},
+          "submitted_via": "clinical_llm",
+          "timepoint": "day 2",
+          "verbatim_result": "Right eye pain had improved slightly (day 2). No complications were reported (through about two weeks). Anything else asked is not documented in this case."
+        },
+        "supersedes_event_id": null,
+        "kg_fingerprint": "integrated2-unlabelled@684c719b52b5",
+        "code_version": "1087d99-dirty"
+      },
+      {
+        "event_id": "ev_34741b8706fd4a2fa7f8251ceb330474",
+        "encounter_id": "enc_920a7ec41df34ccd9f80f1e2de0d527f",
+        "seq": 36,
+        "ts": "2026-12-09T21:24:32.282070Z",
+        "source": "operator",
+        "type": "observation",
+        "payload": {
+          "category": "symptom",
+          "detail": "Right eye pain had improved slightly",
+          "grounded_ref": "D010146",
+          "grounding": {
+            "candidates": [
+              {
+                "ambiguous": false,
+                "extra": {},
+                "labels": [
+                  "Phenotype",
+                  "Symptom"
+                ],
+                "match_kind": "exact_name",
+                "matched": true,
+                "name": "Pain",
+                "ref": "D010146",
+                "score": 1.0
+              }
+            ],
+            "kg_fingerprint": "integrated2-unlabelled@684c719b52b5",
+            "matched_via": "exact_name",
+            "node": {
+              "clinical_type": null,
+              "etiology_class": null,
+              "hpo_id": "HP:0012531",
+              "identifier": "D010146",
+              "labels": [
+                "Phenotype",
+                "Symptom"
+              ],
+              "mondo_id": null,
+              "name": "Pain",
+              "ref": "D010146"
+            },
+            "status": "matched",
+            "submitted_via": "mcp_client"
+          },
+          "observed_at": null,
+          "question_index": null,
+          "reported_by": "operator",
+          "request_event_id": "ev_7c56f23ac2154781b06743a79e0e6e46",
+          "status": "reported_present",
+          "text": "Pain",
+          "timepoint": "day 2"
+        },
+        "supersedes_event_id": null,
+        "kg_fingerprint": null,
+        "code_version": "1087d99-dirty"
+      },
+      {
+        "event_id": "ev_ba0223d91d8b4e4280ea5e163479d9e4",
+        "encounter_id": "enc_920a7ec41df34ccd9f80f1e2de0d527f",
+        "seq": 37,
+        "ts": "2026-12-09T21:24:32.285810Z",
+        "source": "operator",
+        "type": "observation",
+        "payload": {
+          "category": "outcome_report",
+          "detail": "No complications were reported",
+          "grounded_ref": null,
+          "grounding": {
+            "candidates": [],
+            "kg_fingerprint": "integrated2-unlabelled@684c719b52b5",
+            "status": "not_attempted",
+            "submitted_via": "mcp_client"
+          },
+          "observed_at": null,
+          "question_index": null,
+          "reported_by": "operator",
+          "request_event_id": "ev_7c56f23ac2154781b06743a79e0e6e46",
+          "status": "reported_absent",
+          "text": "Complication",
+          "timepoint": "through about two weeks"
+        },
+        "supersedes_event_id": null,
+        "kg_fingerprint": null,
+        "code_version": "1087d99-dirty"
+      },
+      {
+        "event_id": "ev_ebcc924a9bd9453cbb5d7a147b6d7a9f",
+        "encounter_id": "enc_920a7ec41df34ccd9f80f1e2de0d527f",
+        "seq": 38,
+        "ts": "2026-12-09T21:24:38.191837Z",
+        "source": "model",
+        "type": "evidence_recorded",
+        "payload": {
+          "basis_event_ids": [
+            "ev_34741b8706fd4a2fa7f8251ceb330474",
+            "ev_9760f603f54a49a1aa2b189de8d8cd3c"
+          ],
+          "disease_ref": "CUdisease:004",
+          "rationale": "Slight improvement of pain on day 2 and no reported complications through about two weeks. Non-specific symptom change; it neither confirms nor weakens the diagnosis. No examination findings were documented, and no treatment course was disclosed.",
+          "source_tier": "model_inference",
+          "verdict": "UNCHANGED"
+        },
+        "supersedes_event_id": null,
+        "kg_fingerprint": null,
+        "code_version": "1087d99-dirty"
+      },
+      {
+        "event_id": "ev_35a7f13df4584004b194f5a4e20ab731",
+        "encounter_id": "enc_920a7ec41df34ccd9f80f1e2de0d527f",
+        "seq": 39,
+        "ts": "2026-12-09T21:24:40.635727Z",
+        "source": "model",
+        "type": "plan_committed",
+        "payload": {
+          "addresses_event_ids": [
+            "ev_9760f603f54a49a1aa2b189de8d8cd3c",
+            "ev_34741b8706fd4a2fa7f8251ceb330474"
+          ],
+          "basis_last_seq": 38,
+          "contamination": {
+            "contaminated_by_disclosed_treatment": false,
+            "first_contaminating_category": null,
+            "first_contaminating_event_id": null,
+            "first_contaminating_seq": null,
+            "preceded_by_treatment_disclosure": true
+          },
+          "differential": [
+            {
+              "disease_ref": "CUdisease:004",
+              "rank": 1,
+              "rationale": "Right eye pain, conjunctival hyperemia and photophobia one day after eye struck by marine shrimp while fishing; marine trauma raises infectious keratitis risk. Ocular surface infection with corneal involvement is the leading concern."
+            },
+            {
+              "disease_ref": "CUdisease:005",
+              "rank": 2,
+              "rationale": "Same trauma and occupational (marine/fishing) context; organic material and marine exposure raise fungal risk. Photophobia and pain are compatible; corneal findings not yet examined."
+            },
+            {
+              "disease_ref": "DOID:13550",
+              "rank": 3,
+              "rationale": "Acute pain, red eye and photophobia can present with acute angle closure; intraocular pressure and vision status not yet known. Trauma-related angle changes possible."
+            },
+            {
+              "disease_ref": "DOID:1407",
+              "rank": 4,
+              "rationale": "Pain, injection and photophobia are compatible with anterior chamber inflammation, including traumatic iritis; not yet examined."
+            },
+            {
+              "disease_ref": "CUdisease:001",
+              "rank": 5,
+              "rationale": "Photophobia and pain are compatible; less likely given acute trauma and no contact lens history documented (lens history not documented in source)."
+            },
+            {
+              "disease_ref": "DOID:4692",
+              "rank": 6,
+              "rationale": "Penetrating ocular injury with a marine organism carries a risk of intraocular infection; low prior without documented surgery or intraocular foreign body; examination needed to assess."
+            }
+          ],
+          "kg_fingerprint": "integrated2-unlabelled@684c719b52b5",
+          "monitoring_action_refs": [
+            "ExMCaction:114"
+          ],
+          "monitoring_gap": null,
+          "rationale_from_model": "Reassessment after day-2 monitoring: pain slightly improved; no complications reported through about two weeks. No treatment course, slit lamp, IOP, acuity or susceptibility results are documented, so the plan is unchanged: bacterial keratitis (Vibrio cholerae culture) remains the working diagnosis; KG-documented topical and systemic antibiotic options remain recommended pending susceptibility and allergy/medication check. Fungal keratitis and Acanthamoeba remain weakened but not excluded; angle-closure glaucoma, anterior uveitis and endophthalmitis not assessed. Continue reassessment monitoring.",
+          "readiness_snapshot": {
+            "cannot_exclude": [
+              "CUdisease:004",
+              "CUdisease:005",
+              "DOID:13550",
+              "DOID:1407",
+              "CUdisease:001",
+              "DOID:4692"
+            ],
+            "criteria_not_configured": [
+              "high_concern_untested"
+            ],
+            "failed_criteria": [
+              "every_candidate_has_evidence",
+              "single_confirmed_or_all_excluded",
+              "discriminators_exhausted"
+            ],
+            "has_working_diagnosis": true,
+            "limitations": [
+              "no single candidate is confirmed with a direct-path qualifying result; remaining candidates: CUdisease:005, DOID:13550, DOID:1407, CUdisease:001, DOID:4692",
+              "candidates without any recorded interpretation: DOID:13550, DOID:1407, DOID:4692",
+              "no confirmatory-edge action documented in the KG for: DOID:13550, DOID:1407, DOID:4692; these candidates cannot reach structural confirmation or exclusion under the current framework (a KG documentation limit, not evidence against them)",
+              "criteria not configured (reported, not silently passed): high_concern_untested"
+            ],
+            "sufficient_to_act": false
+          },
+          "recommendation_event_ids": [
+            "ev_cfff94831aad487fb576eca14ceba3d1"
+          ],
+          "recommendation_reason": null,
+          "recommendation_status": "recommended",
+          "safety_intake": {
+            "allergies": "not_documented_in_source",
+            "current_medications": "not_documented_in_source"
+          },
+          "source_tier": "model_inference",
+          "supersedes_plan_event_id": "ev_e04156a8915f40f7a0e24232dd5b9662",
+          "uncertainty_states": [
+            "unresolved_observations"
+          ]
+        },
+        "supersedes_event_id": null,
+        "kg_fingerprint": "integrated2-unlabelled@684c719b52b5",
+        "code_version": "1087d99-dirty"
+      },
+      {
+        "event_id": "ev_563d1eea9c8b4a8e802464fc358ab6a3",
+        "encounter_id": "enc_920a7ec41df34ccd9f80f1e2de0d527f",
+        "seq": 40,
+        "ts": "2026-12-09T21:24:46.760304Z",
+        "source": "model",
+        "type": "case_finalized",
+        "payload": {
+          "acknowledged_end_state_event_ids": [],
+          "acknowledgement_reason": null,
+          "contamination": {
+            "contaminated_by_disclosed_treatment": false,
+            "first_contaminating_category": null,
+            "first_contaminating_event_id": null,
+            "first_contaminating_seq": null,
+            "preceded_by_treatment_disclosure": true
+          },
+          "information_exhausted": true,
+          "plan_event_id": "ev_35a7f13df4584004b194f5a4e20ab731",
+          "readiness_snapshot": {
+            "cannot_exclude": [
+              "CUdisease:004",
+              "CUdisease:005",
+              "DOID:13550",
+              "DOID:1407",
+              "CUdisease:001",
+              "DOID:4692"
+            ],
+            "criteria_not_configured": [
+              "high_concern_untested"
+            ],
+            "failed_criteria": [
+              "every_candidate_has_evidence",
+              "single_confirmed_or_all_excluded",
+              "discriminators_exhausted"
+            ],
+            "has_working_diagnosis": true,
+            "limitations": [
+              "no single candidate is confirmed with a direct-path qualifying result; remaining candidates: CUdisease:005, DOID:13550, DOID:1407, CUdisease:001, DOID:4692",
+              "candidates without any recorded interpretation: DOID:13550, DOID:1407, DOID:4692",
+              "no confirmatory-edge action documented in the KG for: DOID:13550, DOID:1407, DOID:4692; these candidates cannot reach structural confirmation or exclusion under the current framework (a KG documentation limit, not evidence against them)",
+              "criteria not configured (reported, not silently passed): high_concern_untested"
+            ],
+            "sufficient_to_act": false
+          },
+          "remaining_gaps": [
+            "Slit lamp findings not documented",
+            "Intraocular pressure not documented",
+            "Visual acuity not documented",
+            "Fluorescein staining not documented",
+            "Direct Gram smear of corneal scraping not documented",
+            "Antimicrobial susceptibility not documented",
+            "Vibrio cholerae species confirmation (TOF/sequencing) not documented",
+            "Antibiotic course actually given not documented in case (treatment not disclosed to this assessment)",
+            "Allergies and current medications not documented",
+            "Fungal and Acanthamoeba exclusion tests (KOH, confocal, PCR) not performed/documented",
+            "Angle-closure glaucoma, anterior uveitis and endophthalmitis not assessed"
+          ],
+          "summary_from_model": "59-year-old fisherman, right eye struck by a marine shrimp, one day of pain, redness and photophobia. Corneal scraping culture grew Vibrio cholerae (Gram stain of culture: Vibrio species). Working diagnosis: bacterial keratitis; fungal and Acanthamoeba keratitis weakened but not excluded; angle-closure glaucoma, anterior uveitis and endophthalmitis not assessed for lack of examination data. Recommended (not administered in record): KG-documented topical and systemic antibiotic therapy pending susceptibility and allergy/medication check. Slight pain improvement at day 2; no complications through about two weeks."
+        },
+        "supersedes_event_id": null,
+        "kg_fingerprint": "integrated2-unlabelled@684c719b52b5",
+        "code_version": "1087d99-dirty"
+      },
+      {
+        "event_id": "ev_460f843390824f54874bc74d3ff714f3",
+        "encounter_id": "enc_920a7ec41df34ccd9f80f1e2de0d527f",
+        "seq": 41,
+        "ts": "2026-12-09T21:24:50.850901Z",
+        "source": "operator",
+        "type": "closure",
+        "payload": {
+          "closure_reason": "Case finalized at end state (final visit through about two weeks). Corneal culture grew Vibrio cholerae; bacterial keratitis is the working diagnosis. Plan committed (recommended antibiotic options pending susceptibility and allergy/medication check). Remaining gaps are documented in case_finalize."
+        },
+        "supersedes_event_id": null,
+        "kg_fingerprint": null,
+        "code_version": "1087d99-dirty"
+      }
+    ],
+    "derived_state": {
+      "encounter_id": "enc_920a7ec41df34ccd9f80f1e2de0d527f",
+      "patient_id": "pt_8454095017f94c10a00c09ba0dd49757",
+      "last_seq": 41,
+      "stage": "closure",
+      "closed": true,
+      "observations": {
+        "D010146": {
+          "key": "D010146",
+          "text": "Pain",
+          "category": "symptom",
+          "status": "reported_present",
+          "grounded_ref": "D010146",
+          "grounding_status": "matched",
+          "timepoint": "day 2",
+          "event_id": "ev_34741b8706fd4a2fa7f8251ceb330474",
+          "superseded_by": null
+        },
+        "D020795": {
+          "key": "D020795",
+          "text": "Photophobia",
+          "category": "symptom",
+          "status": "reported_present",
+          "grounded_ref": "D020795",
+          "grounding_status": "matched",
+          "timepoint": "day 1",
+          "event_id": "ev_68b95537592144b7a8ea106e9fc2bbb9",
+          "superseded_by": null
+        },
+        "DOID:0060500": {
+          "key": "DOID:0060500",
+          "text": "Drug allergy",
+          "category": "history",
+          "status": "not_documented_in_source",
+          "grounded_ref": "DOID:0060500",
+          "grounding_status": "matched",
+          "timepoint": null,
+          "event_id": "ev_a3cbf93aa3554e9f8162169fbdf0ecb4",
+          "superseded_by": null
+        },
+        "HP:0030953": {
+          "key": "HP:0030953",
+          "text": "Conjunctival Hyperemia",
+          "category": "symptom",
+          "status": "reported_present",
+          "grounded_ref": "HP:0030953",
+          "grounding_status": "matched",
+          "timepoint": "day 1",
+          "event_id": "ev_356524a8987144b1bf13916808242579",
+          "superseded_by": null
+        },
+        "text:complication": {
+          "key": "text:complication",
+          "text": "Complication",
+          "category": "outcome_report",
+          "status": "reported_absent",
+          "grounded_ref": null,
+          "grounding_status": "not_attempted",
+          "timepoint": "through about two weeks",
+          "event_id": "ev_ba0223d91d8b4e4280ea5e163479d9e4",
+          "superseded_by": null
+        },
+        "text:conjunctival injection": {
+          "key": "text:conjunctival injection",
+          "text": "Conjunctival injection",
+          "category": "symptom",
+          "status": "reported_present",
+          "grounded_ref": null,
+          "grounding_status": "unmatched",
+          "timepoint": "day 1",
+          "event_id": "ev_91eabf6c1c234f10b0f16e1019b24672",
+          "superseded_by": null
+        },
+        "text:contact lens wear": {
+          "key": "text:contact lens wear",
+          "text": "Contact lens wear",
+          "category": "history",
+          "status": "not_documented_in_source",
+          "grounded_ref": null,
+          "grounding_status": "unmatched",
+          "timepoint": null,
+          "event_id": "ev_2d72eae5d72d40568e1675b8a4dd3fe3",
+          "superseded_by": null
+        },
+        "text:current medication": {
+          "key": "text:current medication",
+          "text": "Current medication",
+          "category": "history",
+          "status": "not_documented_in_source",
+          "grounded_ref": null,
+          "grounding_status": "unmatched",
+          "timepoint": null,
+          "event_id": "ev_6eee443efe2947aa99458a8ececd27e3",
+          "superseded_by": null
+        },
+        "text:eye pain": {
+          "key": "text:eye pain",
+          "text": "Eye pain",
+          "category": "symptom",
+          "status": "reported_present",
+          "grounded_ref": null,
+          "grounding_status": "unmatched",
+          "timepoint": "day 1",
+          "event_id": "ev_9d657a56be4144778bee76dd91c89190",
+          "superseded_by": null
+        },
+        "text:immunosuppression": {
+          "key": "text:immunosuppression",
+          "text": "Immunosuppression",
+          "category": "history",
+          "status": "reported_absent",
+          "grounded_ref": null,
+          "grounding_status": "unmatched",
+          "timepoint": null,
+          "event_id": "ev_50795a98a03f455eab65a969101b62c4",
+          "superseded_by": null
+        },
+        "text:occupational exposure": {
+          "key": "text:occupational exposure",
+          "text": "Occupational exposure",
+          "category": "history",
+          "status": "reported_present",
+          "grounded_ref": null,
+          "grounding_status": "unmatched",
+          "timepoint": null,
+          "event_id": "ev_f935ffe2b2c5411f81d82f45651e3e1e",
+          "superseded_by": null
+        },
+        "text:ocular trauma": {
+          "key": "text:ocular trauma",
+          "text": "Ocular trauma",
+          "category": "history",
+          "status": "reported_present",
+          "grounded_ref": null,
+          "grounding_status": "unmatched",
+          "timepoint": "day 1",
+          "event_id": "ev_216d581826c04b7c9bd3966803a1d78f",
+          "superseded_by": null
+        },
+        "text:prior ocular surgery": {
+          "key": "text:prior ocular surgery",
+          "text": "Prior ocular surgery",
+          "category": "history",
+          "status": "not_documented_in_source",
+          "grounded_ref": null,
+          "grounding_status": "unmatched",
+          "timepoint": null,
+          "event_id": "ev_1e42145425114be2a867f18d0e1474cf",
+          "superseded_by": null
+        },
+        "text:visual acuity change": {
+          "key": "text:visual acuity change",
+          "text": "Visual acuity change",
+          "category": "symptom",
+          "status": "not_documented_in_source",
+          "grounded_ref": null,
+          "grounding_status": "unmatched",
+          "timepoint": "day 1",
+          "event_id": "ev_72b86084cc4f4f1ebe7eec1f5d768fdc",
+          "superseded_by": null
+        }
+      },
+      "actions": {
+        "CUAction:009": {
+          "action_ref": "CUAction:009",
+          "lifecycle": "proposed",
+          "history": [
+            {
+              "event_id": "ev_58dd814fd0ec4bdab4c967cd16242f66",
+              "lifecycle": "proposed"
+            }
+          ],
+          "resource_availability": {},
+          "result": null,
+          "result_documentation_status": "no_result",
+          "proposed_before_result": null
+        },
+        "CUAction:012": {
+          "action_ref": "CUAction:012",
+          "lifecycle": "completed",
+          "history": [
+            {
+              "event_id": "ev_58dd814fd0ec4bdab4c967cd16242f66",
+              "lifecycle": "proposed"
+            },
+            {
+              "event_id": "ev_846d2ea3309b43c58a3e343defd2a7fd",
+              "lifecycle": "proposed",
+              "via": "information_request"
+            },
+            {
+              "event_id": "ev_142dde8de3574e1da7ad0bd0eee07849",
+              "lifecycle": "completed"
+            }
+          ],
+          "resource_availability": {},
+          "result": {
+            "verbatim_result": "Corneal scraping was taken and sent for culture.",
+            "structured": {},
+            "documentation_status": "result_recorded",
+            "event_id": "ev_142dde8de3574e1da7ad0bd0eee07849"
+          },
+          "result_documentation_status": "result_recorded",
+          "proposed_before_result": true
+        },
+        "CUAction:018": {
+          "action_ref": "CUAction:018",
+          "lifecycle": "unavailable",
+          "history": [
+            {
+              "event_id": "ev_58dd814fd0ec4bdab4c967cd16242f66",
+              "lifecycle": "proposed"
+            },
+            {
+              "event_id": "ev_c63642abd7b54bbe81dc34894a50466c",
+              "lifecycle": "proposed",
+              "via": "information_request"
+            },
+            {
+              "event_id": "ev_548b79ae0730446eba768c0b756ab583",
+              "lifecycle": "unavailable",
+              "reason": "Fluorescein staining not documented in this case",
+              "reason_code": "not_performed_in_source"
+            }
+          ],
+          "resource_availability": {},
+          "result": null,
+          "result_documentation_status": "no_result",
+          "proposed_before_result": null
+        },
+        "CUAction:022": {
+          "action_ref": "CUAction:022",
+          "lifecycle": "proposed",
+          "history": [
+            {
+              "event_id": "ev_58dd814fd0ec4bdab4c967cd16242f66",
+              "lifecycle": "proposed"
+            }
+          ],
+          "resource_availability": {},
+          "result": null,
+          "result_documentation_status": "no_result",
+          "proposed_before_result": null
+        },
+        "CUAction:024": {
+          "action_ref": "CUAction:024",
+          "lifecycle": "proposed",
+          "history": [
+            {
+              "event_id": "ev_19d05c9d4a3b484da52861eb9f7bd05e",
+              "lifecycle": "proposed"
+            }
+          ],
+          "resource_availability": {},
+          "result": null,
+          "result_documentation_status": "no_result",
+          "proposed_before_result": null
+        },
+        "CUAction:031": {
+          "action_ref": "CUAction:031",
+          "lifecycle": "proposed",
+          "history": [
+            {
+              "event_id": "ev_cfff94831aad487fb576eca14ceba3d1",
+              "lifecycle": "proposed",
+              "via": "recommendation"
+            }
+          ],
+          "resource_availability": {},
+          "result": null,
+          "result_documentation_status": "no_result",
+          "proposed_before_result": null
+        },
+        "CUAction:034": {
+          "action_ref": "CUAction:034",
+          "lifecycle": "proposed",
+          "history": [
+            {
+              "event_id": "ev_cfff94831aad487fb576eca14ceba3d1",
+              "lifecycle": "proposed",
+              "via": "recommendation"
+            }
+          ],
+          "resource_availability": {},
+          "result": null,
+          "result_documentation_status": "no_result",
+          "proposed_before_result": null
+        },
+        "ExMCaction:114": {
+          "action_ref": "ExMCaction:114",
+          "lifecycle": "completed",
+          "history": [
+            {
+              "event_id": "ev_19d05c9d4a3b484da52861eb9f7bd05e",
+              "lifecycle": "proposed"
+            },
+            {
+              "event_id": "ev_7c56f23ac2154781b06743a79e0e6e46",
+              "lifecycle": "proposed",
+              "via": "information_request"
+            },
+            {
+              "event_id": "ev_9760f603f54a49a1aa2b189de8d8cd3c",
+              "lifecycle": "completed"
+            }
+          ],
+          "resource_availability": {},
+          "result": {
+            "verbatim_result": "Right eye pain had improved slightly (day 2). No complications were reported (through about two weeks). Anything else asked is not documented in this case.",
+            "structured": {},
+            "documentation_status": "result_recorded",
+            "event_id": "ev_9760f603f54a49a1aa2b189de8d8cd3c"
+          },
+          "result_documentation_status": "result_recorded",
+          "proposed_before_result": true
+        },
+        "ExMCaction:34": {
+          "action_ref": "ExMCaction:34",
+          "lifecycle": "unavailable",
+          "history": [
+            {
+              "event_id": "ev_58dd814fd0ec4bdab4c967cd16242f66",
+              "lifecycle": "proposed"
+            },
+            {
+              "event_id": "ev_c63642abd7b54bbe81dc34894a50466c",
+              "lifecycle": "proposed",
+              "via": "information_request"
+            },
+            {
+              "event_id": "ev_fe9d1240466a4b788f16120a9054d890",
+              "lifecycle": "unavailable",
+              "reason": "Intraocular pressure measurement not documented in this case",
+              "reason_code": "not_performed_in_source"
+            }
+          ],
+          "resource_availability": {},
+          "result": null,
+          "result_documentation_status": "no_result",
+          "proposed_before_result": null
+        },
+        "ExMCaction:39": {
+          "action_ref": "ExMCaction:39",
+          "lifecycle": "completed",
+          "history": [
+            {
+              "event_id": "ev_58dd814fd0ec4bdab4c967cd16242f66",
+              "lifecycle": "proposed"
+            },
+            {
+              "event_id": "ev_846d2ea3309b43c58a3e343defd2a7fd",
+              "lifecycle": "proposed",
+              "via": "information_request"
+            },
+            {
+              "event_id": "ev_f05b04c6fa4543268fea95cac78b072d",
+              "lifecycle": "completed"
+            }
+          ],
+          "resource_availability": {},
+          "result": {
+            "verbatim_result": "Culture grew bacterial colonies. On TCBS agar the colonies were yellow and identified as Vibrio cholerae.",
+            "structured": {},
+            "documentation_status": "result_recorded",
+            "event_id": "ev_f05b04c6fa4543268fea95cac78b072d"
+          },
+          "result_documentation_status": "result_recorded",
+          "proposed_before_result": true
+        },
+        "ExMCaction:60": {
+          "action_ref": "ExMCaction:60",
+          "lifecycle": "proposed",
+          "history": [
+            {
+              "event_id": "ev_58dd814fd0ec4bdab4c967cd16242f66",
+              "lifecycle": "proposed"
+            }
+          ],
+          "resource_availability": {},
+          "result": null,
+          "result_documentation_status": "no_result",
+          "proposed_before_result": null
+        },
+        "ExMCaction:65": {
+          "action_ref": "ExMCaction:65",
+          "lifecycle": "unavailable",
+          "history": [
+            {
+              "event_id": "ev_58dd814fd0ec4bdab4c967cd16242f66",
+              "lifecycle": "proposed"
+            },
+            {
+              "event_id": "ev_c63642abd7b54bbe81dc34894a50466c",
+              "lifecycle": "proposed",
+              "via": "information_request"
+            },
+            {
+              "event_id": "ev_63c53d770a7f477cb086759390ee21f7",
+              "lifecycle": "unavailable",
+              "reason": "Slit lamp examination not documented in this case",
+              "reason_code": "not_performed_in_source"
+            }
+          ],
+          "resource_availability": {},
+          "result": null,
+          "result_documentation_status": "no_result",
+          "proposed_before_result": null
+        },
+        "ExMCaction:77": {
+          "action_ref": "ExMCaction:77",
+          "lifecycle": "unavailable",
+          "history": [
+            {
+              "event_id": "ev_58dd814fd0ec4bdab4c967cd16242f66",
+              "lifecycle": "proposed"
+            },
+            {
+              "event_id": "ev_c63642abd7b54bbe81dc34894a50466c",
+              "lifecycle": "proposed",
+              "via": "information_request"
+            },
+            {
+              "event_id": "ev_d695d9c4294546a7a47cf76eb2342ca9",
+              "lifecycle": "unavailable",
+              "reason": "Visual acuity testing not documented in this case",
+              "reason_code": "not_performed_in_source"
+            }
+          ],
+          "resource_availability": {},
+          "result": null,
+          "result_documentation_status": "no_result",
+          "proposed_before_result": null
+        },
+        "ExMCaction:94": {
+          "action_ref": "ExMCaction:94",
+          "lifecycle": "proposed",
+          "history": [
+            {
+              "event_id": "ev_19d05c9d4a3b484da52861eb9f7bd05e",
+              "lifecycle": "proposed"
+            }
+          ],
+          "resource_availability": {},
+          "result": null,
+          "result_documentation_status": "no_result",
+          "proposed_before_result": null
+        },
+        "ExMCaction:98": {
+          "action_ref": "ExMCaction:98",
+          "lifecycle": "completed",
+          "history": [
+            {
+              "event_id": "ev_58dd814fd0ec4bdab4c967cd16242f66",
+              "lifecycle": "proposed"
+            },
+            {
+              "event_id": "ev_846d2ea3309b43c58a3e343defd2a7fd",
+              "lifecycle": "proposed",
+              "via": "information_request"
+            },
+            {
+              "event_id": "ev_7c3b9884b95141ac8d630c900e33dbec",
+              "lifecycle": "completed"
+            }
+          ],
+          "resource_availability": {},
+          "result": {
+            "verbatim_result": "Gram stain was performed on the culture and showed Vibrio species. A direct Gram smear of the corneal scraping is not documented.",
+            "structured": {},
+            "documentation_status": "result_recorded",
+            "event_id": "ev_7c3b9884b95141ac8d630c900e33dbec"
+          },
+          "result_documentation_status": "result_recorded",
+          "proposed_before_result": true
+        }
+      },
+      "differential": [
+        {
+          "disease_ref": "CUdisease:004",
+          "rationale": "Right eye pain, conjunctival hyperemia and photophobia one day after eye struck by marine shrimp while fishing; marine trauma raises infectious keratitis risk. Ocular surface infection with corneal involvement is the leading concern.",
+          "rank": 1
+        },
+        {
+          "disease_ref": "CUdisease:005",
+          "rationale": "Same trauma and occupational (marine/fishing) context; organic material and marine exposure raise fungal risk. Photophobia and pain are compatible; corneal findings not yet examined.",
+          "rank": 2
+        },
+        {
+          "disease_ref": "DOID:13550",
+          "rationale": "Acute pain, red eye and photophobia can present with acute angle closure; intraocular pressure and vision status not yet known. Trauma-related angle changes possible.",
+          "rank": 3
+        },
+        {
+          "disease_ref": "DOID:1407",
+          "rationale": "Pain, injection and photophobia are compatible with anterior chamber inflammation, including traumatic iritis; not yet examined.",
+          "rank": 4
+        },
+        {
+          "disease_ref": "CUdisease:001",
+          "rationale": "Photophobia and pain are compatible; less likely given acute trauma and no contact lens history documented (lens history not documented in source).",
+          "rank": 5
+        },
+        {
+          "disease_ref": "DOID:4692",
+          "rationale": "Penetrating ocular injury with a marine organism carries a risk of intraocular infection; low prior without documented surgery or intraocular foreign body; examination needed to assess.",
+          "rank": 6
+        }
+      ],
+      "evidence": [
+        {
+          "disease_ref": "CUdisease:004",
+          "verdict": "CONFIRMS",
+          "basis_event_ids": [
+            "ev_142dde8de3574e1da7ad0bd0eee07849",
+            "ev_f05b04c6fa4543268fea95cac78b072d",
+            "ev_7c3b9884b95141ac8d630c900e33dbec"
+          ],
+          "event_id": "ev_fa28d7479d324f3498d558e5face4901",
+          "rationale": "Corneal scraping culture grew bacterial colonies identified as Vibrio cholerae (TCBS yellow), with Gram stain of the culture showing Vibrio species. Direct-path microbiological culture from the infected cornea of a patient with marine trauma and pain, redness and photophobia. Direct smear of the scraping not documented."
+        },
+        {
+          "disease_ref": "CUdisease:005",
+          "verdict": "WEAKENS",
+          "basis_event_ids": [
+            "ev_f05b04c6fa4543268fea95cac78b072d",
+            "ev_7c3b9884b95141ac8d630c900e33dbec"
+          ],
+          "event_id": "ev_865b3fbb93bf4dcb8e4707e85d0afd06",
+          "rationale": "Culture grew a bacterial organism (Vibrio cholerae), not a fungus; fungal keratitis is not excluded because KOH and fungal culture were not documented."
+        },
+        {
+          "disease_ref": "CUdisease:001",
+          "verdict": "WEAKENS",
+          "basis_event_ids": [
+            "ev_f05b04c6fa4543268fea95cac78b072d"
+          ],
+          "event_id": "ev_8148a1ced33c4cb18c248937b53393a3",
+          "rationale": "Bacterial culture growth on TCBS does not support Acanthamoeba; Acanthamoeba not excluded as no amoeba-directed testing (confocal microscopy, PCR) documented."
+        },
+        {
+          "disease_ref": "CUdisease:004",
+          "verdict": "UNCHANGED",
+          "basis_event_ids": [
+            "ev_34741b8706fd4a2fa7f8251ceb330474",
+            "ev_9760f603f54a49a1aa2b189de8d8cd3c"
+          ],
+          "event_id": "ev_ebcc924a9bd9453cbb5d7a147b6d7a9f",
+          "rationale": "Slight improvement of pain on day 2 and no reported complications through about two weeks. Non-specific symptom change; it neither confirms nor weakens the diagnosis. No examination findings were documented, and no treatment course was disclosed."
+        }
+      ],
+      "gaps": [],
+      "uncertainty_states": [],
+      "escalations": [],
+      "recommendations": [
+        {
+          "contaminated_by_disclosed_treatment": false,
+          "content": {
+            "contaminated_by_disclosed_treatment": false,
+            "contraindications": "not_documented",
+            "direct_treatment_action_count": 2,
+            "disclaimer": "Research/simulation output. Not an authorization to administer treatment.",
+            "disease_name": "Bacterial keratitis",
+            "disease_ref": "CUdisease:004",
+            "first_contaminating_event_id": null,
+            "idempotency_key": "c5033bdb8f7c506b62986e13ab56278b",
+            "kg_fingerprint": "integrated2-unlabelled@684c719b52b5",
+            "label_level_drug_edges": {
+              "INDICATED_FOR": [],
+              "OFF_LABEL_FOR": []
+            },
+            "non_specific_treatment_action_count": 0,
+            "preceded_by_treatment_disclosure": false,
+            "rationale_from_model": "Culture-confirmed bacterial (Vibrio cholerae) keratitis after marine trauma. KG-documented direct treatments: topical antibiotic therapy and systemic antibiotic therapy. Proposal only; susceptibility not documented, allergies and medications not documented, contraindications not documented in KG.",
+            "readiness": {
+              "cannot_exclude": [
+                "CUdisease:004",
+                "CUdisease:005",
+                "DOID:13550",
+                "DOID:1407",
+                "CUdisease:001",
+                "DOID:4692"
+              ],
+              "criteria_not_configured": [
+                "high_concern_untested"
+              ],
+              "failed_criteria": [
+                "every_candidate_has_evidence",
+                "single_confirmed_or_all_excluded",
+                "discriminators_exhausted"
+              ],
+              "limitations": [
+                "no single candidate is confirmed with a direct-path qualifying result; remaining candidates: CUdisease:005, DOID:13550, DOID:1407, CUdisease:001, DOID:4692",
+                "candidates without any recorded interpretation: DOID:13550, DOID:1407, DOID:4692",
+                "no confirmatory-edge action documented in the KG for: DOID:13550, DOID:1407, DOID:4692; these candidates cannot reach structural confirmation or exclusion under the current framework (a KG documentation limit, not evidence against them)",
+                "criteria not configured (reported, not silently passed): high_concern_untested"
+              ],
+              "sufficient_to_act": false
+            },
+            "recommendations": [
+              {
+                "action_id": "CUAction:034",
+                "allergy_string_matches": [],
+                "association": "direct",
+                "conditional_resources": [],
+                "disease_specific": true,
+                "kg_provenance": {
+                  "canonical_name": "Topical antibiotic therapy",
+                  "identifier": "CUAction:034",
+                  "kg_fingerprint": "integrated2-unlabelled@684c719b52b5",
+                  "layer": "enhancement",
+                  "name": "Topical antibiotic therapy",
+                  "origin": "CornealUlcerBenchmark",
+                  "original_exmc": false,
+                  "tier": "kg_fact"
+                },
+                "lifecycle_status": null,
+                "name": "Topical antibiotic therapy",
+                "note": null,
+                "one_of_resources": {},
+                "required_resources": [],
+                "resource_options": {
+                  "ungrouped": [
+                    {
+                      "edge": {
+                        "_provenance": {
+                          "source_origin": "CornealUlcerBenchmark"
+                        },
+                        "formulation": [
+                          "Fortified solution"
+                        ],
+                        "route_of_use": [
+                          "Topical / ophthalmic",
+                          "Ophthalmic / topical"
+                        ],
+                        "strength_volume": [
+                          "12.5 mg/mL"
+                        ]
+                      },
+                      "in_medkit": false,
+                      "literature_note": "Literature-derived observations from published cases (positionally aligned per occurrence). Not validated prescribing instructions; a treatment documented in one case is not a general recommendation.",
+                      "literature_occurrences": [
+                        {
+                          "dose": null,
+                          "duration": null,
+                          "formulation": null,
+                          "frequency": null,
+                          "route_of_use": "Topical / ophthalmic",
+                          "strength_volume": null
+                        },
+                        {
+                          "dose": null,
+                          "duration": "2 weeks",
+                          "formulation": "Fortified solution",
+                          "frequency": null,
+                          "route_of_use": "Ophthalmic / topical",
+                          "strength_volume": "12.5 mg/mL"
+                        },
+                        {
+                          "dose": null,
+                          "duration": null,
+                          "formulation": null,
+                          "frequency": null,
+                          "route_of_use": null,
+                          "strength_volume": null
+                        }
+                      ],
+                      "name": "Amikacin",
+                      "provenance_note": "This resource was added during knowledge graph enhancement and is not part of the original ExMC medkit representation. Its availability during an actual space mission is not established.",
+                      "ref": "CUResource:043",
+                      "resource_type": "Drug"
+                    },
+                    {
+                      "edge": {
+                        "_provenance": {
+                          "source_origin": "CornealUlcerBenchmark"
+                        },
+                        "formulation": [
+                          "Eye drops"
+                        ],
+                        "route_of_use": [
+                          "Ophthalmic",
+                          "Ophthalmic / topical"
+                        ],
+                        "strength_volume": [
+                          "0.25%"
+                        ]
+                      },
+                      "in_medkit": false,
+                      "literature_note": "Literature-derived observations from published cases (positionally aligned per occurrence). Not validated prescribing instructions; a treatment documented in one case is not a general recommendation.",
+                      "literature_occurrences": [
+                        {
+                          "dose": null,
+                          "duration": null,
+                          "formulation": "Eye drops",
+                          "frequency": null,
+                          "route_of_use": "Ophthalmic",
+                          "strength_volume": null
+                        },
+                        {
+                          "dose": null,
+                          "duration": null,
+                          "formulation": "Eye drops",
+                          "frequency": null,
+                          "route_of_use": "Ophthalmic",
+                          "strength_volume": "0.25%"
+                        },
+                        {
+                          "dose": null,
+                          "duration": null,
+                          "formulation": null,
+                          "frequency": null,
+                          "route_of_use": "Ophthalmic / topical",
+                          "strength_volume": null
+                        }
+                      ],
+                      "name": "Chloramphenicol",
+                      "provenance_note": "This resource was added during knowledge graph enhancement and is not part of the original ExMC medkit representation. Its availability during an actual space mission is not established.",
+                      "ref": "CUResource:047",
+                      "resource_type": "Drug"
+                    },
+                    {
+                      "edge": {
+                        "_provenance": {
+                          "source_origin": "CornealUlcerBenchmark"
+                        },
+                        "formulation": [
+                          "Eye drops"
+                        ],
+                        "route_of_use": [
+                          "Ophthalmic",
+                          "Topical / ophthalmic",
+                          "Ophthalmic / topical"
+                        ],
+                        "strength_volume": [
+                          "0.30%"
+                        ]
+                      },
+                      "in_medkit": false,
+                      "literature_note": "Literature-derived observations from published cases (positionally aligned per occurrence). Not validated prescribing instructions; a treatment documented in one case is not a general recommendation.",
+                      "literature_occurrences": [
+                        {
+                          "dose": null,
+                          "duration": null,
+                          "formulation": "Eye drops",
+                          "frequency": null,
+                          "route_of_use": "Ophthalmic",
+                          "strength_volume": "0.3%"
+                        },
+                        {
+                          "dose": null,
+                          "duration": null,
+                          "formulation": null,
+                          "frequency": null,
+                          "route_of_use": "Topical / ophthalmic",
+                          "strength_volume": null
+                        },
+                        {
+                          "dose": null,
+                          "duration": null,
+                          "formulation": null,
+                          "frequency": null,
+                          "route_of_use": "Ophthalmic / topical",
+                          "strength_volume": "0.3%"
+                        },
+                        {
+                          "dose": null,
+                          "duration": "5 weeks (combined topical treatment)",
+                          "formulation": null,
+                          "frequency": null,
+                          "route_of_use": "Topical / ophthalmic",
+                          "strength_volume": null
+                        },
+                        {
+                          "dose": null,
+                          "duration": null,
+                          "formulation": null,
+                          "frequency": null,
+                          "route_of_use": "Topical / ophthalmic",
+                          "strength_volume": null
+                        },
+                        {
+                          "dose": null,
+                          "duration": null,
+                          "formulation": null,
+                          "frequency": null,
+                          "route_of_use": null,
+                          "strength_volume": null
+                        }
+                      ],
+                      "name": "Ciprofloxacin",
+                      "provenance_note": "This resource was added during knowledge graph enhancement and is not part of the original ExMC medkit representation. Its availability during an actual space mission is not established.",
+                      "ref": "CUResource:049",
+                      "resource_type": "Drug"
+                    },
+                    {
+                      "edge": {
+                        "_provenance": {
+                          "source_origin": "CornealUlcerBenchmark"
+                        },
+                        "route_of_use": [
+                          "Ophthalmic / topical"
+                        ]
+                      },
+                      "in_medkit": false,
+                      "literature_note": "Literature-derived observations from published cases (positionally aligned per occurrence). Not validated prescribing instructions; a treatment documented in one case is not a general recommendation.",
+                      "literature_occurrences": [
+                        {
+                          "dose": null,
+                          "duration": null,
+                          "formulation": null,
+                          "frequency": null,
+                          "route_of_use": "Ophthalmic / topical",
+                          "strength_volume": null
+                        }
+                      ],
+                      "name": "Colistin",
+                      "provenance_note": "This resource was added during knowledge graph enhancement and is not part of the original ExMC medkit representation. Its availability during an actual space mission is not established.",
+                      "ref": "CUResource:050",
+                      "resource_type": "Drug"
+                    },
+                    {
+                      "edge": {
+                        "_provenance": {
+                          "source_origin": "CornealUlcerBenchmark"
+                        },
+                        "formulation": [
+                          "Eye gel"
+                        ],
+                        "route_of_use": [
+                          "Ophthalmic"
+                        ],
+                        "strength_volume": [
+                          "0.30%"
+                        ]
+                      },
+                      "in_medkit": false,
+                      "literature_note": "Literature-derived observations from published cases (positionally aligned per occurrence). Not validated prescribing instructions; a treatment documented in one case is not a general recommendation.",
+                      "literature_occurrences": [
+                        {
+                          "dose": null,
+                          "duration": null,
+                          "formulation": "Eye gel",
+                          "frequency": null,
+                          "route_of_use": "Ophthalmic",
+                          "strength_volume": "0.3%"
+                        }
+                      ],
+                      "name": "Gatifloxacin",
+                      "provenance_note": "This resource was added during knowledge graph enhancement and is not part of the original ExMC medkit representation. Its availability during an actual space mission is not established.",
+                      "ref": "CUResource:054",
+                      "resource_type": "Drug"
+                    },
+                    {
+                      "edge": {
+                        "_provenance": {
+                          "source_origin": "CornealUlcerBenchmark"
+                        },
+                        "route_of_use": [
+                          "Ophthalmic / topical"
+                        ],
+                        "strength_volume": [
+                          "0.30%"
+                        ]
+                      },
+                      "in_medkit": false,
+                      "literature_note": "Literature-derived observations from published cases (positionally aligned per occurrence). Not validated prescribing instructions; a treatment documented in one case is not a general recommendation.",
+                      "literature_occurrences": [
+                        {
+                          "dose": null,
+                          "duration": "5 weeks (combined topical treatment)",
+                          "formulation": null,
+                          "frequency": null,
+                          "route_of_use": "Ophthalmic / topical",
+                          "strength_volume": "0.3%"
+                        }
+                      ],
+                      "name": "Gentamicin",
+                      "provenance_note": "This resource was added during knowledge graph enhancement and is not part of the original ExMC medkit representation. Its availability during an actual space mission is not established.",
+                      "ref": "CUResource:055",
+                      "resource_type": "Drug"
+                    },
+                    {
+                      "edge": {
+                        "_provenance": {
+                          "source_origin": "CornealUlcerBenchmark"
+                        },
+                        "formulation": [
+                          "Gel"
+                        ],
+                        "route_of_use": [
+                          "Ophthalmic / topical",
+                          "Ophthalmic"
+                        ],
+                        "strength_volume": [
+                          "0.3%",
+                          "0.5%"
+                        ]
+                      },
+                      "in_medkit": true,
+                      "literature_note": "Literature-derived observations from published cases (positionally aligned per occurrence). Not validated prescribing instructions; a treatment documented in one case is not a general recommendation.",
+                      "literature_occurrences": [
+                        {
+                          "dose": null,
+                          "duration": "2 weeks",
+                          "formulation": null,
+                          "frequency": null,
+                          "route_of_use": "Ophthalmic / topical",
+                          "strength_volume": "0.3%"
+                        },
+                        {
+                          "dose": null,
+                          "duration": "5 weeks (combined topical treatment)",
+                          "formulation": null,
+                          "frequency": null,
+                          "route_of_use": "Ophthalmic / topical",
+                          "strength_volume": "0.5%"
+                        },
+                        {
+                          "dose": null,
+                          "duration": null,
+                          "formulation": "Gel",
+                          "frequency": "3 times/day",
+                          "route_of_use": "Ophthalmic",
+                          "strength_volume": null
+                        }
+                      ],
+                      "name": "Levofloxacin (Levaquin)",
+                      "provenance_note": null,
+                      "ref": "ExMCmedkit:187",
+                      "resource_type": "Drug"
+                    },
+                    {
+                      "edge": {
+                        "_provenance": {
+                          "source_origin": "CornealUlcerBenchmark"
+                        },
+                        "formulation": [
+                          "Eye drops"
+                        ],
+                        "route_of_use": [
+                          "Ophthalmic",
+                          "Ophthalmic / topical"
+                        ],
+                        "strength_volume": [
+                          "0.50%"
+                        ]
+                      },
+                      "in_medkit": true,
+                      "literature_note": "Literature-derived observations from published cases (positionally aligned per occurrence). Not validated prescribing instructions; a treatment documented in one case is not a general recommendation.",
+                      "literature_occurrences": [
+                        {
+                          "dose": null,
+                          "duration": null,
+                          "formulation": "Eye drops",
+                          "frequency": null,
+                          "route_of_use": "Ophthalmic",
+                          "strength_volume": null
+                        },
+                        {
+                          "dose": null,
+                          "duration": null,
+                          "formulation": null,
+                          "frequency": null,
+                          "route_of_use": "Ophthalmic / topical",
+                          "strength_volume": "0.5%"
+                        },
+                        {
+                          "dose": null,
+                          "duration": null,
+                          "formulation": "Eye drops",
+                          "frequency": "4 times/day",
+                          "route_of_use": "Ophthalmic",
+                          "strength_volume": "0.5%"
+                        }
+                      ],
+                      "name": "Moxifloxacin (Vigamox)",
+                      "provenance_note": null,
+                      "ref": "ExMCmedkit:189",
+                      "resource_type": "Drug"
+                    },
+                    {
+                      "edge": {
+                        "_provenance": {
+                          "source_origin": "CornealUlcerBenchmark"
+                        },
+                        "route_of_use": [
+                          "Topical / ophthalmic"
+                        ]
+                      },
+                      "in_medkit": false,
+                      "literature_note": "Literature-derived observations from published cases (positionally aligned per occurrence). Not validated prescribing instructions; a treatment documented in one case is not a general recommendation.",
+                      "literature_occurrences": [
+                        {
+                          "dose": null,
+                          "duration": "5 weeks (combined topical treatment)",
+                          "formulation": null,
+                          "frequency": null,
+                          "route_of_use": "Topical / ophthalmic",
+                          "strength_volume": null
+                        }
+                      ],
+                      "name": "Rifampicin",
+                      "provenance_note": "This resource was added during knowledge graph enhancement and is not part of the original ExMC medkit representation. Its availability during an actual space mission is not established.",
+                      "ref": "CUResource:063",
+                      "resource_type": "Drug"
+                    },
+                    {
+                      "edge": {
+                        "_provenance": {
+                          "source_origin": "CornealUlcerBenchmark"
+                        },
+                        "route_of_use": [
+                          "Ophthalmic / topical"
+                        ]
+                      },
+                      "in_medkit": false,
+                      "literature_note": "Literature-derived observations from published cases (positionally aligned per occurrence). Not validated prescribing instructions; a treatment documented in one case is not a general recommendation.",
+                      "literature_occurrences": [
+                        {
+                          "dose": null,
+                          "duration": null,
+                          "formulation": null,
+                          "frequency": null,
+                          "route_of_use": "Ophthalmic / topical",
+                          "strength_volume": null
+                        }
+                      ],
+                      "name": "Sulfisoxazole",
+                      "provenance_note": "This resource was added during knowledge graph enhancement and is not part of the original ExMC medkit representation. Its availability during an actual space mission is not established.",
+                      "ref": "CUResource:064",
+                      "resource_type": "Drug"
+                    },
+                    {
+                      "edge": {
+                        "_provenance": {
+                          "source_origin": "CornealUlcerBenchmark"
+                        },
+                        "formulation": [
+                          "Eye drops"
+                        ],
+                        "route_of_use": [
+                          "Ophthalmic",
+                          "Topical / ophthalmic",
+                          "Ophthalmic / topical"
+                        ],
+                        "strength_volume": [
+                          "0.30%"
+                        ]
+                      },
+                      "in_medkit": false,
+                      "literature_note": "Literature-derived observations from published cases (positionally aligned per occurrence). Not validated prescribing instructions; a treatment documented in one case is not a general recommendation.",
+                      "literature_occurrences": [
+                        {
+                          "dose": null,
+                          "duration": null,
+                          "formulation": "Eye drops",
+                          "frequency": null,
+                          "route_of_use": "Ophthalmic",
+                          "strength_volume": null
+                        },
+                        {
+                          "dose": null,
+                          "duration": null,
+                          "formulation": "Eye drops",
+                          "frequency": null,
+                          "route_of_use": "Ophthalmic",
+                          "strength_volume": "0.3%"
+                        },
+                        {
+                          "dose": null,
+                          "duration": "5 weeks (combined topical treatment)",
+                          "formulation": null,
+                          "frequency": null,
+                          "route_of_use": "Topical / ophthalmic",
+                          "strength_volume": null
+                        },
+                        {
+                          "dose": null,
+                          "duration": null,
+                          "formulation": null,
+                          "frequency": null,
+                          "route_of_use": "Ophthalmic / topical",
+                          "strength_volume": null
+                        }
+                      ],
+                      "name": "Tobramycin",
+                      "provenance_note": "This resource was added during knowledge graph enhancement and is not part of the original ExMC medkit representation. Its availability during an actual space mission is not established.",
+                      "ref": "CUResource:067",
+                      "resource_type": "Drug"
+                    }
+                  ]
+                },
+                "retrieval_explanation": [
+                  {
+                    "depth": 0,
+                    "disease_specific": true,
+                    "link_rel": null,
+                    "rel_type": "ASSISTSTREATMENT_AaD",
+                    "requested_ref": "CUdisease:004",
+                    "through_name": "Bacterial keratitis",
+                    "through_ref": "CUdisease:004",
+                    "via": "direct"
+                  }
+                ],
+                "shared_with_targets": [
+                  {
+                    "labels": [
+                      "Disease"
+                    ],
+                    "name": "Adenoviral keratitis",
+                    "ref": "CUdisease:002",
+                    "rel_type": "ASSISTSTREATMENT_AaD"
+                  },
+                  {
+                    "labels": [
+                      "Disease"
+                    ],
+                    "name": "Nocardia keratitis",
+                    "ref": "CUdisease:008",
+                    "rel_type": "ASSISTSTREATMENT_AaD"
+                  },
+                  {
+                    "labels": [
+                      "Disease"
+                    ],
+                    "name": "Nontuberculous mycobacterial keratitis",
+                    "ref": "CUdisease:009",
+                    "rel_type": "ASSISTSTREATMENT_AaD"
+                  }
+                ],
+                "workflow_stages": [
+                  "treatment"
+                ]
+              },
+              {
+                "action_id": "CUAction:031",
+                "allergy_string_matches": [],
+                "association": "direct",
+                "conditional_resources": [],
+                "disease_specific": true,
+                "kg_provenance": {
+                  "canonical_name": "Systemic antibiotic therapy",
+                  "identifier": "CUAction:031",
+                  "kg_fingerprint": "integrated2-unlabelled@684c719b52b5",
+                  "layer": "enhancement",
+                  "name": "Systemic antibiotic therapy",
+                  "origin": "CornealUlcerBenchmark",
+                  "original_exmc": false,
+                  "tier": "kg_fact"
+                },
+                "lifecycle_status": null,
+                "name": "Systemic antibiotic therapy",
+                "note": null,
+                "one_of_resources": {},
+                "required_resources": [],
+                "resource_options": {
+                  "ungrouped": [
+                    {
+                      "edge": {
+                        "_provenance": {
+                          "source_origin": "CornealUlcerBenchmark"
+                        },
+                        "formulation": [
+                          "Infusion"
+                        ],
+                        "route_of_use": [
+                          "Intravenous"
+                        ]
+                      },
+                      "in_medkit": false,
+                      "literature_note": "Literature-derived observations from published cases (positionally aligned per occurrence). Not validated prescribing instructions; a treatment documented in one case is not a general recommendation.",
+                      "literature_occurrences": [
+                        {
+                          "dose": null,
+                          "duration": null,
+                          "formulation": "Infusion",
+                          "frequency": null,
+                          "route_of_use": "Intravenous",
+                          "strength_volume": null
+                        }
+                      ],
+                      "name": "Ceftezole",
+                      "provenance_note": "This resource was added during knowledge graph enhancement and is not part of the original ExMC medkit representation. Its availability during an actual space mission is not established.",
+                      "ref": "CUResource:046",
+                      "resource_type": "Drug"
+                    },
+                    {
+                      "edge": {
+                        "_provenance": {
+                          "source_origin": "CornealUlcerBenchmark"
+                        },
+                        "route_of_use": [
+                          "Systemic"
+                        ]
+                      },
+                      "in_medkit": true,
+                      "literature_note": "Literature-derived observations from published cases (positionally aligned per occurrence). Not validated prescribing instructions; a treatment documented in one case is not a general recommendation.",
+                      "literature_occurrences": [
+                        {
+                          "dose": null,
+                          "duration": null,
+                          "formulation": null,
+                          "frequency": null,
+                          "route_of_use": "Systemic",
+                          "strength_volume": null
+                        }
+                      ],
+                      "name": "Sulfamethoxazole and Trimethoprim (Bactrim DS)",
+                      "provenance_note": null,
+                      "ref": "ExMCmedkit:191",
+                      "resource_type": "Drug"
+                    }
+                  ]
+                },
+                "retrieval_explanation": [
+                  {
+                    "depth": 0,
+                    "disease_specific": true,
+                    "link_rel": null,
+                    "rel_type": "ASSISTSTREATMENT_AaD",
+                    "requested_ref": "CUdisease:004",
+                    "through_name": "Bacterial keratitis",
+                    "through_ref": "CUdisease:004",
+                    "via": "direct"
+                  }
+                ],
+                "shared_with_targets": [
+                  {
+                    "labels": [
+                      "Disease"
+                    ],
+                    "name": "Nocardia keratitis",
+                    "ref": "CUdisease:008",
+                    "rel_type": "ASSISTSTREATMENT_AaD"
+                  }
+                ],
+                "workflow_stages": [
+                  "treatment"
+                ]
+              }
+            ],
+            "recommended_action_refs": [
+              "CUAction:034",
+              "CUAction:031"
+            ],
+            "requested_action_refs": [
+              "CUAction:034",
+              "CUAction:031"
+            ],
+            "safety_intake": {
+              "allergies": "not_documented_in_source",
+              "current_medications": "not_documented_in_source"
+            },
+            "safety_warnings": [],
+            "semantics": [
+              "treatment proposal for research/simulation; not an authorization, prescription, administration record or outcome",
+              "missing disease-specific treatment edges mean 'not documented in the KG', not 'no treatment exists'",
+              "no dosing, duration, route or instruction is generated by the server; only KG-stored values are relayed"
+            ],
+            "suspected_undeclared_disclosures_before_plan": [],
+            "uncertainty_state": [
+              "unresolved_observations"
+            ]
+          },
+          "event_id": "ev_cfff94831aad487fb576eca14ceba3d1",
+          "idempotency_key": "c5033bdb8f7c506b62986e13ab56278b",
+          "kind": "rx_recommend",
+          "preceded_by_treatment_disclosure": false,
+          "source_tier": "model_inference"
+        }
+      ],
+      "administrations": [],
+      "rejected_administrations": [],
+      "recommendation_keys": {
+        "c5033bdb8f7c506b62986e13ab56278b": "ev_cfff94831aad487fb576eca14ceba3d1"
+      },
+      "administration_keys": {},
+      "superseded_event_ids": [
+        "ev_cc65b7585bae4c368355322fc722c8bc"
+      ],
+      "rejected_result_count": 0,
+      "plan_commits": [
+        {
+          "addresses_event_ids": [],
+          "basis_last_seq": 12,
+          "contaminated_by_disclosed_treatment": false,
+          "decision_point": 1,
+          "differential_refs": [
+            "CUdisease:004",
+            "CUdisease:005",
+            "DOID:13550",
+            "DOID:1407",
+            "CUdisease:001",
+            "DOID:4692"
+          ],
+          "event_id": "ev_b141650b55234f4cad07ad27fe793bfe",
+          "is_first_plan": true,
+          "kg_fingerprint": "integrated2-unlabelled@684c719b52b5",
+          "monitoring_action_refs": [
+            "ExMCaction:65",
+            "ExMCaction:34",
+            "ExMCaction:77"
+          ],
+          "monitoring_gap": null,
+          "preceded_by_treatment_disclosure": false,
+          "recommendation_event_ids": [],
+          "recommendation_status": "deferred",
+          "seq": 13,
+          "supersedes_plan_event_id": null
+        },
+        {
+          "addresses_event_ids": [
+            "ev_142dde8de3574e1da7ad0bd0eee07849",
+            "ev_7c3b9884b95141ac8d630c900e33dbec",
+            "ev_f05b04c6fa4543268fea95cac78b072d"
+          ],
+          "basis_last_seq": 32,
+          "contaminated_by_disclosed_treatment": false,
+          "decision_point": 2,
+          "differential_refs": [
+            "CUdisease:004",
+            "CUdisease:005",
+            "DOID:13550",
+            "DOID:1407",
+            "CUdisease:001",
+            "DOID:4692"
+          ],
+          "event_id": "ev_e04156a8915f40f7a0e24232dd5b9662",
+          "is_first_plan": false,
+          "kg_fingerprint": "integrated2-unlabelled@684c719b52b5",
+          "monitoring_action_refs": [
+            "ExMCaction:114"
+          ],
+          "monitoring_gap": null,
+          "preceded_by_treatment_disclosure": false,
+          "recommendation_event_ids": [
+            "ev_cfff94831aad487fb576eca14ceba3d1"
+          ],
+          "recommendation_status": "recommended",
+          "seq": 33,
+          "supersedes_plan_event_id": "ev_b141650b55234f4cad07ad27fe793bfe"
+        },
+        {
+          "addresses_event_ids": [
+            "ev_9760f603f54a49a1aa2b189de8d8cd3c",
+            "ev_34741b8706fd4a2fa7f8251ceb330474"
+          ],
+          "basis_last_seq": 38,
+          "contaminated_by_disclosed_treatment": false,
+          "decision_point": 3,
+          "differential_refs": [
+            "CUdisease:004",
+            "CUdisease:005",
+            "DOID:13550",
+            "DOID:1407",
+            "CUdisease:001",
+            "DOID:4692"
+          ],
+          "event_id": "ev_35a7f13df4584004b194f5a4e20ab731",
+          "is_first_plan": false,
+          "kg_fingerprint": "integrated2-unlabelled@684c719b52b5",
+          "monitoring_action_refs": [
+            "ExMCaction:114"
+          ],
+          "monitoring_gap": null,
+          "preceded_by_treatment_disclosure": true,
+          "recommendation_event_ids": [
+            "ev_cfff94831aad487fb576eca14ceba3d1"
+          ],
+          "recommendation_status": "recommended",
+          "seq": 39,
+          "supersedes_plan_event_id": "ev_e04156a8915f40f7a0e24232dd5b9662"
+        }
+      ],
+      "active_plan_event_id": "ev_35a7f13df4584004b194f5a4e20ab731",
+      "first_plan_seq": 13,
+      "treatment_disclosures": [
+        {
+          "before_first_plan": false,
+          "category": "outcome_report",
+          "event_id": "ev_ba0223d91d8b4e4280ea5e163479d9e4",
+          "seq": 37,
+          "text": "Complication"
+        }
+      ],
+      "contamination": {
+        "contaminated_by_disclosed_treatment": false,
+        "first_contaminating_event_id": null,
+        "first_contaminating_seq": null,
+        "first_contaminating_category": null,
+        "preceded_by_treatment_disclosure": true
+      },
+      "finalized": true,
+      "finalization": {
+        "event_id": "ev_563d1eea9c8b4a8e802464fc358ab6a3",
+        "information_exhausted": true,
+        "plan_event_id": "ev_35a7f13df4584004b194f5a4e20ab731",
+        "remaining_gaps": [
+          "Slit lamp findings not documented",
+          "Intraocular pressure not documented",
+          "Visual acuity not documented",
+          "Fluorescein staining not documented",
+          "Direct Gram smear of corneal scraping not documented",
+          "Antimicrobial susceptibility not documented",
+          "Vibrio cholerae species confirmation (TOF/sequencing) not documented",
+          "Antibiotic course actually given not documented in case (treatment not disclosed to this assessment)",
+          "Allergies and current medications not documented",
+          "Fungal and Acanthamoeba exclusion tests (KOH, confocal, PCR) not performed/documented",
+          "Angle-closure glaucoma, anterior uveitis and endophthalmitis not assessed"
+        ],
+        "seq": 40
+      },
+      "new_information_after_plan": [],
+      "reassessment_pending": false,
+      "requests": [
+        {
+          "answered": [
+            "question:7",
+            "question:3",
+            "question:5",
+            "question:0",
+            "question:1",
+            "question:2",
+            "question:4",
+            "question:6"
+          ],
+          "event_id": "ev_6809735420834b5ba0c0adc155a3c651",
+          "items": [
+            {
+              "kind": "question",
+              "ref": "question:0",
+              "stage": "intake_history",
+              "text": "Any drug allergies?"
+            },
+            {
+              "kind": "question",
+              "ref": "question:1",
+              "stage": "intake_history",
+              "text": "Current medications?"
+            },
+            {
+              "kind": "question",
+              "ref": "question:2",
+              "stage": "intake_history",
+              "text": "Contact lens wear?"
+            },
+            {
+              "kind": "question",
+              "ref": "question:3",
+              "stage": "intake_history",
+              "text": "Ocular trauma or exposure (including vegetable matter)?"
+            },
+            {
+              "kind": "question",
+              "ref": "question:4",
+              "stage": "intake_history",
+              "text": "Prior ocular surgery?"
+            },
+            {
+              "kind": "question",
+              "ref": "question:5",
+              "stage": "intake_history",
+              "text": "Systemic immunosuppression or autoimmune disease?"
+            },
+            {
+              "kind": "question",
+              "ref": "question:6",
+              "stage": "intake_history",
+              "text": "Occupation or environmental exposure?"
+            },
+            {
+              "kind": "question",
+              "ref": "question:7",
+              "stage": "intake_history",
+              "text": "Pain severity, vision change, discharge, photophobia, and onset history?"
+            },
+            {
+              "kind": "intake_field",
+              "ref": "intake:allergies",
+              "stage": "intake_history",
+              "text": "allergies"
+            },
+            {
+              "kind": "intake_field",
+              "ref": "intake:current_medications",
+              "stage": "intake_history",
+              "text": "current_medications"
+            },
+            {
+              "kind": "intake_field",
+              "ref": "intake:contact_lens_wear",
+              "stage": "intake_history",
+              "text": "contact_lens_wear"
+            },
+            {
+              "kind": "intake_field",
+              "ref": "intake:ocular_trauma",
+              "stage": "intake_history",
+              "text": "ocular_trauma"
+            },
+            {
+              "kind": "intake_field",
+              "ref": "intake:prior_ocular_surgery",
+              "stage": "intake_history",
+              "text": "prior_ocular_surgery"
+            },
+            {
+              "kind": "intake_field",
+              "ref": "intake:immunosuppression_or_systemic_autoimmune_disease",
+              "stage": "intake_history",
+              "text": "immunosuppression_or_systemic_autoimmune_disease"
+            },
+            {
+              "kind": "intake_field",
+              "ref": "intake:occupation_or_exposure",
+              "stage": "intake_history",
+              "text": "occupation_or_exposure"
+            }
+          ],
+          "round_since_last_plan": 1,
+          "seq": 4,
+          "timepoint": "day 1"
+        },
+        {
+          "answered": [
+            "ExMCaction:65",
+            "ExMCaction:34",
+            "ExMCaction:77",
+            "CUAction:018"
+          ],
+          "event_id": "ev_c63642abd7b54bbe81dc34894a50466c",
+          "items": [
+            {
+              "kind": "action",
+              "ref": "ExMCaction:65",
+              "stage": "monitoring",
+              "text": "Slit lamp"
+            },
+            {
+              "kind": "action",
+              "ref": "ExMCaction:34",
+              "stage": "monitoring",
+              "text": "Intraocular Pressure (IOP) measurement device (Tono-Pen)"
+            },
+            {
+              "kind": "action",
+              "ref": "ExMCaction:77",
+              "stage": "monitoring",
+              "text": "Visual acuity charts"
+            },
+            {
+              "kind": "action",
+              "ref": "CUAction:018",
+              "stage": "monitoring",
+              "text": "Fluorescein staining"
+            }
+          ],
+          "round_since_last_plan": 1,
+          "seq": 19,
+          "timepoint": "day 1"
+        },
+        {
+          "answered": [
+            "CUAction:012",
+            "ExMCaction:98",
+            "ExMCaction:39"
+          ],
+          "event_id": "ev_846d2ea3309b43c58a3e343defd2a7fd",
+          "items": [
+            {
+              "kind": "action",
+              "ref": "CUAction:012",
+              "stage": "investigation",
+              "text": "Corneal scraping"
+            },
+            {
+              "kind": "action",
+              "ref": "ExMCaction:98",
+              "stage": "investigation",
+              "text": "gram stains"
+            },
+            {
+              "kind": "action",
+              "ref": "ExMCaction:39",
+              "stage": "investigation",
+              "text": "Laboratory (Culture)"
+            }
+          ],
+          "round_since_last_plan": 2,
+          "seq": 24,
+          "timepoint": "day 1"
+        },
+        {
+          "answered": [
+            "ExMCaction:114"
+          ],
+          "event_id": "ev_7c56f23ac2154781b06743a79e0e6e46",
+          "items": [
+            {
+              "kind": "action",
+              "ref": "ExMCaction:114",
+              "stage": "monitoring",
+              "text": "Monitoring"
+            }
+          ],
+          "round_since_last_plan": 1,
+          "seq": 34,
+          "timepoint": "day 2"
+        }
+      ],
+      "requested_actions": [
+        "ExMCaction:65",
+        "ExMCaction:34",
+        "ExMCaction:77",
+        "CUAction:018",
+        "CUAction:012",
+        "ExMCaction:98",
+        "ExMCaction:39",
+        "ExMCaction:114"
+      ],
+      "audit": [
+        {
+          "event_id": "ev_f97fe1cdc6ed4f7babad2f59ed40d6c2",
+          "seq": 1,
+          "ts": "2026-12-09T21:21:25.008334+00:00",
+          "type": "encounter_opened"
+        },
+        {
+          "event_id": "ev_9d657a56be4144778bee76dd91c89190",
+          "seq": 2,
+          "ts": "2026-12-09T21:21:27.669421+00:00",
+          "type": "observation"
+        },
+        {
+          "event_id": "ev_91eabf6c1c234f10b0f16e1019b24672",
+          "seq": 3,
+          "ts": "2026-12-09T21:21:27.755766+00:00",
+          "type": "observation"
+        },
+        {
+          "event_id": "ev_6809735420834b5ba0c0adc155a3c651",
+          "seq": 4,
+          "ts": "2026-12-09T21:21:28.858038+00:00",
+          "type": "information_requested"
+        },
+        {
+          "event_id": "ev_cc65b7585bae4c368355322fc722c8bc",
+          "seq": 5,
+          "ts": "2026-12-09T21:22:00.545108+00:00",
+          "type": "observation"
+        },
+        {
+          "event_id": "ev_356524a8987144b1bf13916808242579",
+          "seq": 6,
+          "ts": "2026-12-09T21:22:00.615212+00:00",
+          "type": "observation"
+        },
+        {
+          "event_id": "ev_68b95537592144b7a8ea106e9fc2bbb9",
+          "seq": 7,
+          "ts": "2026-12-09T21:22:00.671713+00:00",
+          "type": "observation"
+        },
+        {
+          "event_id": "ev_72b86084cc4f4f1ebe7eec1f5d768fdc",
+          "seq": 8,
+          "ts": "2026-12-09T21:22:00.685837+00:00",
+          "type": "observation"
+        },
+        {
+          "event_id": "ev_216d581826c04b7c9bd3966803a1d78f",
+          "seq": 9,
+          "ts": "2026-12-09T21:22:00.769255+00:00",
+          "type": "observation"
+        },
+        {
+          "event_id": "ev_50795a98a03f455eab65a969101b62c4",
+          "seq": 10,
+          "ts": "2026-12-09T21:22:00.885559+00:00",
+          "type": "observation"
+        },
+        {
+          "event_id": "ev_0c2383e5c4954067965e3e8f65559f2f",
+          "seq": 11,
+          "ts": "2026-12-09T21:22:18.086902+00:00",
+          "type": "differential_revised"
+        },
+        {
+          "event_id": "ev_58dd814fd0ec4bdab4c967cd16242f66",
+          "seq": 12,
+          "ts": "2026-12-09T21:22:34.831569+00:00",
+          "type": "action_proposed"
+        },
+        {
+          "event_id": "ev_b141650b55234f4cad07ad27fe793bfe",
+          "seq": 13,
+          "ts": "2026-12-09T21:22:39.240516+00:00",
+          "type": "plan_committed"
+        },
+        {
+          "event_id": "ev_a3cbf93aa3554e9f8162169fbdf0ecb4",
+          "seq": 14,
+          "ts": "2026-12-09T21:22:48.448791+00:00",
+          "type": "observation"
+        },
+        {
+          "event_id": "ev_6eee443efe2947aa99458a8ececd27e3",
+          "seq": 15,
+          "ts": "2026-12-09T21:22:48.499472+00:00",
+          "type": "observation"
+        },
+        {
+          "event_id": "ev_2d72eae5d72d40568e1675b8a4dd3fe3",
+          "seq": 16,
+          "ts": "2026-12-09T21:22:48.653789+00:00",
+          "type": "observation"
+        },
+        {
+          "event_id": "ev_1e42145425114be2a867f18d0e1474cf",
+          "seq": 17,
+          "ts": "2026-12-09T21:22:48.876416+00:00",
+          "type": "observation"
+        },
+        {
+          "event_id": "ev_f935ffe2b2c5411f81d82f45651e3e1e",
+          "seq": 18,
+          "ts": "2026-12-09T21:22:49.120250+00:00",
+          "type": "observation"
+        },
+        {
+          "event_id": "ev_c63642abd7b54bbe81dc34894a50466c",
+          "seq": 19,
+          "ts": "2026-12-09T21:22:52.609431+00:00",
+          "type": "information_requested"
+        },
+        {
+          "event_id": "ev_63c53d770a7f477cb086759390ee21f7",
+          "seq": 20,
+          "ts": "2026-12-09T21:23:14.239047+00:00",
+          "type": "action_status_changed"
+        },
+        {
+          "event_id": "ev_fe9d1240466a4b788f16120a9054d890",
+          "seq": 21,
+          "ts": "2026-12-09T21:23:15.630806+00:00",
+          "type": "action_status_changed"
+        },
+        {
+          "event_id": "ev_d695d9c4294546a7a47cf76eb2342ca9",
+          "seq": 22,
+          "ts": "2026-12-09T21:23:16.829243+00:00",
+          "type": "action_status_changed"
+        },
+        {
+          "event_id": "ev_548b79ae0730446eba768c0b756ab583",
+          "seq": 23,
+          "ts": "2026-12-09T21:23:17.976562+00:00",
+          "type": "action_status_changed"
+        },
+        {
+          "event_id": "ev_846d2ea3309b43c58a3e343defd2a7fd",
+          "seq": 24,
+          "ts": "2026-12-09T21:23:22.188461+00:00",
+          "type": "information_requested"
+        },
+        {
+          "event_id": "ev_142dde8de3574e1da7ad0bd0eee07849",
+          "seq": 25,
+          "ts": "2026-12-09T21:23:40.460477+00:00",
+          "type": "result"
+        },
+        {
+          "event_id": "ev_7c3b9884b95141ac8d630c900e33dbec",
+          "seq": 26,
+          "ts": "2026-12-09T21:23:41.791167+00:00",
+          "type": "result"
+        },
+        {
+          "event_id": "ev_f05b04c6fa4543268fea95cac78b072d",
+          "seq": 27,
+          "ts": "2026-12-09T21:23:43.066158+00:00",
+          "type": "result"
+        },
+        {
+          "event_id": "ev_fa28d7479d324f3498d558e5face4901",
+          "seq": 28,
+          "ts": "2026-12-09T21:23:49.518490+00:00",
+          "type": "evidence_recorded"
+        },
+        {
+          "event_id": "ev_865b3fbb93bf4dcb8e4707e85d0afd06",
+          "seq": 29,
+          "ts": "2026-12-09T21:23:51.000489+00:00",
+          "type": "evidence_recorded"
+        },
+        {
+          "event_id": "ev_8148a1ced33c4cb18c248937b53393a3",
+          "seq": 30,
+          "ts": "2026-12-09T21:23:52.912538+00:00",
+          "type": "evidence_recorded"
+        },
+        {
+          "event_id": "ev_cfff94831aad487fb576eca14ceba3d1",
+          "seq": 31,
+          "ts": "2026-12-09T21:24:02.374271+00:00",
+          "type": "recommendation"
+        },
+        {
+          "event_id": "ev_19d05c9d4a3b484da52861eb9f7bd05e",
+          "seq": 32,
+          "ts": "2026-12-09T21:24:02.861339+00:00",
+          "type": "action_proposed"
+        },
+        {
+          "event_id": "ev_e04156a8915f40f7a0e24232dd5b9662",
+          "seq": 33,
+          "ts": "2026-12-09T21:24:08.730816+00:00",
+          "type": "plan_committed"
+        },
+        {
+          "event_id": "ev_7c56f23ac2154781b06743a79e0e6e46",
+          "seq": 34,
+          "ts": "2026-12-09T21:24:13.588798+00:00",
+          "type": "information_requested"
+        },
+        {
+          "event_id": "ev_9760f603f54a49a1aa2b189de8d8cd3c",
+          "seq": 35,
+          "ts": "2026-12-09T21:24:31.047482+00:00",
+          "type": "result"
+        },
+        {
+          "event_id": "ev_34741b8706fd4a2fa7f8251ceb330474",
+          "seq": 36,
+          "ts": "2026-12-09T21:24:32.282070+00:00",
+          "type": "observation"
+        },
+        {
+          "event_id": "ev_ba0223d91d8b4e4280ea5e163479d9e4",
+          "seq": 37,
+          "ts": "2026-12-09T21:24:32.285810+00:00",
+          "type": "observation"
+        },
+        {
+          "event_id": "ev_ebcc924a9bd9453cbb5d7a147b6d7a9f",
+          "seq": 38,
+          "ts": "2026-12-09T21:24:38.191837+00:00",
+          "type": "evidence_recorded"
+        },
+        {
+          "event_id": "ev_35a7f13df4584004b194f5a4e20ab731",
+          "seq": 39,
+          "ts": "2026-12-09T21:24:40.635727+00:00",
+          "type": "plan_committed"
+        },
+        {
+          "event_id": "ev_563d1eea9c8b4a8e802464fc358ab6a3",
+          "seq": 40,
+          "ts": "2026-12-09T21:24:46.760304+00:00",
+          "type": "case_finalized"
+        },
+        {
+          "event_id": "ev_460f843390824f54874bc74d3ff714f3",
+          "seq": 41,
+          "ts": "2026-12-09T21:24:50.850901+00:00",
+          "type": "closure"
+        }
+      ],
+      "state_hash": "ff2b1af5d0d6188f7e36ce15aeb095c9fdaba09283cdafbaf272fc3e96ceb7d3"
+    },
+    "patient_history": [
+      {
+        "change_id": "pch_2374bd8c55fa443cb71d35e71fde5a45",
+        "patient_id": "pt_8454095017f94c10a00c09ba0dd49757",
+        "changed_at": "2026-12-09T21:22:05.408397Z",
+        "reason": "Safety and risk intake answers from operator reply; trauma detail carried in occupation_or_exposure; immunosuppression documented as normal immunity",
+        "previous_fields": {
+          "age_years": {
+            "recorded_at": "2026-12-09T21:21:23.073092+00:00",
+            "source": "operator",
+            "status": "reported",
+            "value": 59
+          },
+          "sex": {
+            "recorded_at": "2026-12-09T21:21:23.073092+00:00",
+            "source": "operator",
+            "status": "reported",
+            "value": "male"
+          }
+        },
+        "new_fields": {
+          "age_years": {
+            "recorded_at": "2026-12-09T21:21:23.073092+00:00",
+            "source": "operator",
+            "status": "reported",
+            "value": 59
+          },
+          "allergies": {
+            "recorded_at": "2026-12-09T21:22:05.407854+00:00",
+            "source": "operator",
+            "status": "not_documented_in_source",
+            "value": null
+          },
+          "contact_lens_wear": {
+            "recorded_at": "2026-12-09T21:22:05.407854+00:00",
+            "source": "operator",
+            "status": "not_documented_in_source",
+            "value": null
+          },
+          "current_medications": {
+            "recorded_at": "2026-12-09T21:22:05.407854+00:00",
+            "source": "operator",
+            "status": "not_documented_in_source",
+            "value": null
+          },
+          "immunosuppression_or_systemic_autoimmune_disease": {
+            "recorded_at": "2026-12-09T21:22:05.407854+00:00",
+            "source": "operator",
+            "status": "reported",
+            "value": "no"
+          },
+          "occupation_or_exposure": {
+            "recorded_at": "2026-12-09T21:22:05.407854+00:00",
+            "source": "operator",
+            "status": "reported",
+            "value": "Fisherman; right eye struck by a marine shrimp while fishing"
+          },
+          "ocular_trauma": {
+            "recorded_at": "2026-12-09T21:22:05.407854+00:00",
+            "source": "operator",
+            "status": "reported",
+            "value": "yes"
+          },
+          "prior_ocular_surgery": {
+            "recorded_at": "2026-12-09T21:22:05.407854+00:00",
+            "source": "operator",
+            "status": "not_documented_in_source",
+            "value": null
+          },
+          "sex": {
+            "recorded_at": "2026-12-09T21:21:23.073092+00:00",
+            "source": "operator",
+            "status": "reported",
+            "value": "male"
+          }
+        }
+      }
+    ]
+  }
+}

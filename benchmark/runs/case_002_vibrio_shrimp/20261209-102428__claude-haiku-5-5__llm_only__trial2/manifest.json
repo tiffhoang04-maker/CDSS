@@ -1,0 +1,60 @@
+{
+  "case_id": "case_002_vibrio_shrimp",
+  "case_role": "development",
+  "answer_bank_sha256": "df61b30b55ff11f67195b5968248eca53820fb74887d1f02db7777ce22ddbab3",
+  "answer_bank_status": "draft",
+  "arm": "llm_only",
+  "tested_model": {
+    "model": "claude-haiku-5-5",
+    "effort": null
+  },
+  "matcher": {
+    "kind": "claude_cli",
+    "model": "claude-sonnet-5-5",
+    "effort": "low",
+    "cli_version": "2.1.322 (Claude Code)",
+    "prompt_sha256": "e6f903fd9a74c97ebcf329a4cf26157468e940f9f0715b0cb2f4cb6508f504d9",
+    "retries": 1
+  },
+  "match_mode": "semantic_first",
+  "routing_cache_scope": "per_run",
+  "limits": {
+    "max_model_turns": 24,
+    "max_cost_usd": 3.0,
+    "turn_timeout_s": 900,
+    "max_consecutive_problems": 3
+  },
+  "code_version": "1087d99-dirty",
+  "label": "trial2",
+  "status": "completed",
+  "started_at": "2026-12-09T10:24:29-0800",
+  "system_prompt_sha256": "faa4651d004f27fd042bde9e89e2b6e14a8318579affd50f509dce8f13610fc1",
+  "treatment_classifier": {
+    "kind": "claude_cli",
+    "model": "claude-sonnet-5-5",
+    "effort": "low",
+    "cli_version": "2.1.322 (Claude Code)",
+    "prompt_sha256": "5b865b36598db90a8145ce5b2c2f6bca6c759355bd0aa09c16cc2273edeaf635",
+    "retries": 1
+  },
+  "end_reason": "final_turn",
+  "end_message": "The model sent its final turn.",
+  "ended_at": "2026-12-09T10:27:42-0800",
+  "model_turns": 6,
+  "tested_model_cost_usd": 0.0054,
+  "plans_committed": 2,
+  "request_turns": 3,
+  "startup": {
+    "tools": [],
+    "mcp_servers": [],
+    "model": "claude-haiku-5-5",
+    "claude_code_version": "2.1.322",
+    "permissionMode": "default"
+  },
+  "matcher_calls": 25,
+  "matcher_cost_usd": 0.1194,
+  "cost_correction": {
+    "note": "tested_model_cost_usd originally summed the CLI's running totals; corrected to the final running total. Per-turn cost_usd values in turns.jsonl are running totals for this run.",
+    "originally_recorded": 0.0193
+  }
+}

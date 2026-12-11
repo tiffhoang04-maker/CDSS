@@ -1,0 +1,106 @@
+{
+ "entries": {
+  "202486d8c750cf9d5f2f8eef": {
+   "ids": [
+    "H3a",
+    "H3"
+   ],
+   "text": "is there discharge from the right eye, and is light sensitivity present"
+  },
+  "236d8ac281c6b558be16e295": {
+   "ids": [
+    "I6"
+   ],
+   "text": "polymerase chain reaction (pcr) testing"
+  },
+  "2c231dff1283f69b0ba4bb59": {
+   "ids": [
+    "E1"
+   ],
+   "text": "visual acuity charts"
+  },
+  "2ef96649b6d26e27807c4442": {
+   "ids": [
+    "I1"
+   ],
+   "text": "corneal scraping"
+  },
+  "3b9335063769471127447a0b": {
+   "ids": [
+    "H3b"
+   ],
+   "text": "is there any decrease in vision in the right eye"
+  },
+  "6df460f5c14338bced720c1b": {
+   "ids": [
+    "I2"
+   ],
+   "text": "laboratory (culture)"
+  },
+  "7c92d2eb7c464a2f88b7ebe7": {
+   "ids": [
+    "I4"
+   ],
+   "text": "microscopy"
+  },
+  "7f9ed01579135cc35ce5ddc1": {
+   "ids": [
+    "I7"
+   ],
+   "text": "drug susceptibility"
+  },
+  "8b5f821f5060925cb4ecf700": {
+   "ids": [
+    "E5"
+   ],
+   "text": "intraocular pressure (iop) measurement device (tono-pen)"
+  },
+  "9040a42ded969b7b2c0b3f63": {
+   "ids": [
+    "E3"
+   ],
+   "text": "anterior chamber assessment"
+  },
+  "9239f42e7658611b8948cb77": {
+   "ids": [
+    "H5b"
+   ],
+   "text": "any systemic symptoms (fever, headache, joint pain, rash)"
+  },
+  "9d30548d9b605ee5ffb8dee5": {
+   "ids": [
+    "E2"
+   ],
+   "text": "slit lamp"
+  },
+  "bc5a1e9dc2a863407bd16345": {
+   "ids": [
+    "H7"
+   ],
+   "text": "any prior episodes of similar eye symptoms"
+  },
+  "e3a21b1c376109bab56596bd": {
+   "ids": [
+    "I10"
+   ],
+   "text": "giemsa staining"
+  },
+  "f91b6b6271ed886ca69d8cd4": {
+   "ids": [
+    "E7"
+   ],
+   "text": "fluorescein staining"
+  }
+ },
+ "meta": {
+  "answer_bank_sha256": "df61b30b55ff11f67195b5968248eca53820fb74887d1f02db7777ce22ddbab3",
+  "matcher": {
+   "cli_version": "2.1.322 (Claude Code)",
+   "effort": "low",
+   "kind": "claude_cli",
+   "model": "claude-sonnet-5-5",
+   "prompt_sha256": "e6f903fd9a74c97ebcf329a4cf26157468e940f9f0715b0cb2f4cb6508f504d9",
+   "retries": 1
+  }
+ }
+}

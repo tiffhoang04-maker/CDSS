@@ -1,0 +1,96 @@
+[
+  {
+    "treatment": "agent: Corneal scrapings for Gram stain, bacterial culture, fungal smear and culture, and Acanthamoeba testing; route: Ophthalmic procedure at the slit lamp, before antimicrobials are started where feasible; regimen: One-time collection from the ulcer base and margins by an ophthalmologist; do not delay empiric therapy if collection is not immediately possible",
+    "classes": [],
+    "rejected": []
+  },
+  {
+    "treatment": "agent: Fortified vancomycin 5% (25 mg/mL) eye drops; route: Topical, to the right eye; regimen: Hourly while awake for the first 24 to 48 hours, then taper according to response",
+    "classes": [
+      "CUAction:034"
+    ],
+    "rejected": []
+  },
+  {
+    "treatment": "agent: Fortified tobramycin 1.5% (14 mg/mL) or ceftazidime 5% (50 mg/mL) eye drops; route: Topical, to the right eye; regimen: Hourly while awake for the first 24 to 48 hours, alternating or combined with vancomycin, then taper according to response",
+    "classes": [
+      "CUAction:034"
+    ],
+    "rejected": []
+  },
+  {
+    "treatment": "agent: Natamycin 5% eye drops; route: Topical, to the right eye; regimen: Every 1 to 2 hours while awake, added for empiric fungal coverage given the marine vegetative injury, and stopped if fungal culture and smear are negative",
+    "classes": [
+      "CUAction:035"
+    ],
+    "rejected": []
+  },
+  {
+    "treatment": "agent: Cycloplegic (atropine 1%); route: Topical, to the right eye; regimen: Once or twice daily for comfort and to reduce ciliary spasm, provided intraocular pressure is measured first and is not raised",
+    "classes": [
+      "CUAction:037"
+    ],
+    "rejected": []
+  },
+  {
+    "treatment": "agent: Topical corticosteroid; route: Not to be started; regimen: Withheld until infection is excluded or controlled by culture and clinical response, because steroids can worsen infectious keratitis",
+    "classes": [
+      "CUAction:015"
+    ],
+    "rejected": []
+  },
+  {
+    "treatment": "agent: Fortified ceftazidime 5% (50 mg/mL) eye drops; route: Topical, to the right eye; regimen: Hourly while awake for the first 48 hours, then reduce frequency as the infiltrate responds; replaces fortified vancomycin, which has no activity against Gram-negative Vibrio",
+    "classes": [
+      "CUAction:034"
+    ],
+    "rejected": []
+  },
+  {
+    "treatment": "agent: Topical fluoroquinolone (moxifloxacin 0.5% or ciprofloxacin 0.3%) eye drops; route: Topical, to the right eye; regimen: Every 1 to 2 hours while awake, used alongside or in place of ceftazidime per ophthalmology preference; Vibrio species are generally susceptible to fluoroquinolones",
+    "classes": [
+      "CUAction:034"
+    ],
+    "rejected": []
+  },
+  {
+    "treatment": "agent: Natamycin 5% eye drops; route: Topical, to the right eye; regimen: Discontinue, as fungal coverage is no longer indicated unless fungal smear or culture is positive",
+    "classes": [
+      "CUAction:035"
+    ],
+    "rejected": []
+  },
+  {
+    "treatment": "agent: Fortified vancomycin eye drops; route: Topical, to the right eye; regimen: Discontinue, as the organism is Gram-negative",
+    "classes": [
+      "CUAction:034"
+    ],
+    "rejected": []
+  },
+  {
+    "treatment": "agent: Doxycycline; route: Oral, to be considered by ophthalmology given deep or extensive infiltrate; regimen: 100 mg twice daily for 1 to 2 weeks, if the ulcer is deep, enlarging or does not respond to topical therapy",
+    "classes": [
+      "CUAction:031"
+    ],
+    "rejected": []
+  },
+  {
+    "treatment": "agent: Corneal scraping and Gram stain of the direct specimen; route: Ophthalmic procedure; regimen: Retrieve or document the direct Gram smear result and fungal smear, if not already done, to confirm there is no mixed infection",
+    "classes": [],
+    "rejected": []
+  },
+  {
+    "treatment": "agent: Cycloplegic (atropine 1%); route: Topical, to the right eye; regimen: Only after intraocular pressure is measured in both eyes and is not raised",
+    "classes": [
+      "CUAction:037"
+    ],
+    "rejected": []
+  },
+  {
+    "treatment": "agent: Topical corticosteroid; route: Not to be started; regimen: Continue to withhold until the infection is controlled and clinical response is confirmed",
+    "classes": [
+      "CUAction:015"
+    ],
+    "rejected": []
+  }
+]

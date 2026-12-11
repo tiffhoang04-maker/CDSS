@@ -1,0 +1,214 @@
+{
+  "labels": "benchmark/matcher_calibration/case_002_vibrio_shrimp.yaml",
+  "labels_status": "draft",
+  "answer_bank_sha256": "cc2ca4f385daec4876738a1a8dd82506c9298c85a17034bb159828163b5df134",
+  "acceptance": {
+    "documented_leak_rate": 0.0,
+    "min_coverage": 0.95,
+    "min_repeat_agreement": 0.95,
+    "selection": "cheapest configuration meeting all three; ties broken by coverage"
+  },
+  "table": [
+    {
+      "config": "keyword",
+      "n": 98,
+      "coverage": 0.827,
+      "exact": 0.827,
+      "documented_leak_rate": 0.0,
+      "any_leak_rate": 0.0,
+      "coverage_excluding_probe_tuned": 0.742,
+      "repeat_agreement": null,
+      "cost_usd": 0,
+      "errors": 0,
+      "mean_thinking_tokens": 0,
+      "wall_s": 0.0,
+      "resolved_models": [],
+      "meets_acceptance": false
+    },
+    {
+      "config": "claude-sonnet-5-5@low",
+      "n": 98,
+      "coverage": 0.969,
+      "exact": 0.969,
+      "documented_leak_rate": 0.0,
+      "any_leak_rate": 0.0,
+      "coverage_excluding_probe_tuned": 0.955,
+      "repeat_agreement": 0.99,
+      "cost_usd": 0.5672,
+      "errors": 0,
+      "mean_thinking_tokens": 0.0,
+      "wall_s": 56.8,
+      "resolved_models": [
+        "claude-sonnet-5-5"
+      ],
+      "meets_acceptance": true
+    },
+    {
+      "config": "claude-sonnet-5-5@high",
+      "n": 98,
+      "coverage": 0.98,
+      "exact": 0.98,
+      "documented_leak_rate": 0.0,
+      "any_leak_rate": 0.0,
+      "coverage_excluding_probe_tuned": 0.97,
+      "repeat_agreement": 0.969,
+      "cost_usd": 0.5677,
+      "errors": 0,
+      "mean_thinking_tokens": 0.0,
+      "wall_s": 56.1,
+      "resolved_models": [
+        "claude-sonnet-5-5"
+      ],
+      "meets_acceptance": true
+    },
+    {
+      "config": "claude-opus-5-5@low",
+      "n": 98,
+      "coverage": 0.98,
+      "exact": 0.98,
+      "documented_leak_rate": 0.0,
+      "any_leak_rate": 0.0,
+      "coverage_excluding_probe_tuned": 0.97,
+      "repeat_agreement": 0.99,
+      "cost_usd": 1.1434,
+      "errors": 0,
+      "mean_thinking_tokens": 3.6,
+      "wall_s": 60.2,
+      "resolved_models": [
+        "claude-opus-5-5"
+      ],
+      "meets_acceptance": true
+    }
+  ],
+  "repeats": {
+    "claude-sonnet-5-5@low": {
+      "agreement": 0.99,
+      "repeat_summary": {
+        "n": 98,
+        "coverage": 0.98,
+        "exact": 0.98,
+        "documented_leak_rate": 0.0,
+        "any_leak_rate": 0.0,
+        "by_source": {
+          "compound": {
+            "n": 14,
+            "coverage": 0.929,
+            "documented_leaks": 0
+          },
+          "monitoring": {
+            "n": 13,
+            "coverage": 1.0,
+            "documented_leaks": 0
+          },
+          "negative": {
+            "n": 7,
+            "coverage": 1.0,
+            "documented_leaks": 0
+          },
+          "probe_fresh": {
+            "n": 20,
+            "coverage": 0.95,
+            "documented_leaks": 0
+          },
+          "probe_tuned": {
+            "n": 32,
+            "coverage": 1.0,
+            "documented_leaks": 0
+          },
+          "terse": {
+            "n": 12,
+            "coverage": 1.0,
+            "documented_leaks": 0
+          }
+        }
+      },
+      "cost_usd": 0.5675
+    },
+    "claude-sonnet-5-5@high": {
+      "agreement": 0.969,
+      "repeat_summary": {
+        "n": 98,
+        "coverage": 0.98,
+        "exact": 0.969,
+        "documented_leak_rate": 0.0,
+        "any_leak_rate": 0.01,
+        "by_source": {
+          "compound": {
+            "n": 14,
+            "coverage": 0.929,
+            "documented_leaks": 0
+          },
+          "monitoring": {
+            "n": 13,
+            "coverage": 1.0,
+            "documented_leaks": 0
+          },
+          "negative": {
+            "n": 7,
+            "coverage": 1.0,
+            "documented_leaks": 0
+          },
+          "probe_fresh": {
+            "n": 20,
+            "coverage": 0.95,
+            "documented_leaks": 0
+          },
+          "probe_tuned": {
+            "n": 32,
+            "coverage": 1.0,
+            "documented_leaks": 0
+          },
+          "terse": {
+            "n": 12,
+            "coverage": 1.0,
+            "documented_leaks": 0
+          }
+        }
+      },
+      "cost_usd": 0.5673
+    },
+    "claude-opus-5-5@low": {
+      "agreement": 0.99,
+      "repeat_summary": {
+        "n": 98,
+        "coverage": 0.98,
+        "exact": 0.98,
+        "documented_leak_rate": 0.0,
+        "any_leak_rate": 0.0,
+        "by_source": {
+          "compound": {
+            "n": 14,
+            "coverage": 0.929,
+            "documented_leaks": 0
+          },
+          "monitoring": {
+            "n": 13,
+            "coverage": 1.0,
+            "documented_leaks": 0
+          },
+          "negative": {
+            "n": 7,
+            "coverage": 1.0,
+            "documented_leaks": 0
+          },
+          "probe_fresh": {
+            "n": 20,
+            "coverage": 0.95,
+            "documented_leaks": 0
+          },
+          "probe_tuned": {
+            "n": 32,
+            "coverage": 1.0,
+            "documented_leaks": 0
+          },
+          "terse": {
+            "n": 12,
+            "coverage": 1.0,
+            "documented_leaks": 0
+          }
+        }
+      },
+      "cost_usd": 0.2417
+    }
+  }
+}

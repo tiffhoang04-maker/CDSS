@@ -20,8 +20,8 @@ from ..store.models import (ActionLifecycle, EventSource, ObservationCategory, O
                             ResourceAvailability, ResultDocumentationStatus, UncertaintyState, WorkflowStage, LEGAL_TRANSITIONS)
 from .context import AppContext
 
-HOST_INSTRUCTIONS = """You are the clinical reasoning component of a research clinical decision support system for
-corneal ulcer etiologies. The server owns state, grounding and validation; you own reasoning.
+HOST_INSTRUCTIONS = """You are the clinical reasoning component of a research clinical decision support system.
+The server owns state, grounding and validation; you own reasoning.
 Rules:
 1. Ask, don't assume. Record every patient fact through obs_submit / obs_submit_result with a factual source
    (operator, patient_report, harness). Never record something you were not told.
@@ -127,7 +127,9 @@ HOST_INSTRUCTIONS += """
       plan_commit; a provisional, deferred or escalated plan with stated limitations is acceptable. Commit as soon as you
       have nothing further that would change the decision; do not ask for information to confirm what you already think.
    d. The published treatment and outcome are never disclosed. Follow-up findings appear only if you request monitoring
-      after committing a plan. Finish with case_finalize and encounter_close as in rule 16."""
+      after committing a plan and state when in timepoint (for example "day 2" or "1 week"); a request that names no later
+      time is answered from the initial visit. Count time from the initial visit: the initial visit is day 0, so "day 2"
+      means two days after it. Finish with case_finalize and encounter_close as in rule 16."""
 
 
 def envelope(data: Any = None, warnings: Optional[list[str]] = None, provenance: Optional[list[dict]] = None,
@@ -489,7 +491,9 @@ def build_app(ctx: AppContext, tiers: tuple[str, ...] = ("clinical_llm",)) -> Fa
              "examinations / tests / follow-up examinations by KG action id. The user discloses only what you request. Each item is tagged "
              "with its workflow stage (intake_history | initial_assessment | investigation | monitoring). Investigations need a differential; "
              "treatments cannot be requested. One open request at a time; after the configured number of rounds since the last plan, "
-             "plan_commit is required.", "clinical_llm")
+             "plan_commit is required. For follow-up findings, state when in timepoint (for example \"day 2\" or \"1 week\"); a request "
+             "that names no later time is answered from the initial visit. Count time from the initial visit: the initial visit is "
+             "day 0, so \"day 2\" means two days after it.", "clinical_llm")
 
     def dx_propose_differential(patient_id: str, encounter_id: str, candidates: list[dict]) -> dict:
         d = cl.propose_differential(patient_id, encounter_id, candidates)

@@ -1,0 +1,23 @@
+# Treatment classes used to score both arms at the same level. Ids and names are the knowledge graph's treatment actions
+# (therapy family and treatment-stage procedures in config/result_schemas.yaml), read from the graph on 2026-12-08.
+# The KG arm proposes these ids directly; the LLM-only arm's free-text treatments are classified into them after its turn.
+source: {kg_fingerprint: "integrated2-unlabelled@684c719b52b5", kg_version_label: "integrated2-2026-10-26"}
+classes:
+  - {id: "CUAction:002", name: "Amniotic membrane transplantation"}
+  - {id: "CUAction:005", name: "Antiviral therapy"}
+  - {id: "CUAction:007", name: "Therapeutic contact lens placement"}
+  - {id: "CUAction:010", name: "Corneal cross-linking"}
+  - {id: "CUAction:014", name: "Corneal tissue adhesive application"}
+  - {id: "CUAction:015", name: "Corticosteroid therapy"}
+  - {id: "CUAction:016", name: "Enucleation"}
+  - {id: "CUAction:020", name: "Immunomodulatory / immunosuppressive therapy"}
+  - {id: "CUAction:021", name: "Intracameral / intrastromal therapy"}
+  - {id: "CUAction:031", name: "Systemic antibiotic therapy"}
+  - {id: "CUAction:032", name: "Systemic antifungal therapy"}
+  - {id: "CUAction:033", name: "Therapeutic keratoplasty"}
+  - {id: "CUAction:034", name: "Topical antibiotic therapy"}
+  - {id: "CUAction:035", name: "Topical antifungal therapy"}
+  - {id: "CUAction:036", name: "Anti-allergic ocular therapy"}
+  - {id: "CUAction:037", name: "Cycloplegic therapy"}
+  - {id: "CUAction:038", name: "Topical antiamoebic therapy"}
+  - {id: "CUAction:039", name: "Ocular lubricating therapy"}

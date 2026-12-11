@@ -1,0 +1,119 @@
+{
+ "entries": {
+  "04e424f368bad7b900e49ffb": {
+   "ids": [
+    "M3"
+   ],
+   "text": "visual acuity charts"
+  },
+  "0628dee7dc3f6d9523f563f8": {
+   "ids": [
+    "H5a"
+   ],
+   "text": "systemic immunosuppression or autoimmune disease"
+  },
+  "0a6a6c2556872867d025dafe": {
+   "ids": [
+    "M4"
+   ],
+   "text": "slit lamp"
+  },
+  "0b019bc53944c63c2bf1a72d": {
+   "ids": [
+    "H7"
+   ],
+   "text": "prior ocular surgery"
+  },
+  "13a9324e3f1ff9507b6e1a02": {
+   "ids": [
+    "H3c",
+    "H3b",
+    "H3a",
+    "H3e",
+    "H4"
+   ],
+   "text": "pain severity, vision change, discharge, photophobia, and onset history"
+  },
+  "2124163d3ed1d006e5e8b29a": {
+   "ids": [],
+   "text": "intraocular pressure (iop) measurement device (tono-pen)"
+  },
+  "4f1203b37b3008bb5669dc5c": {
+   "ids": [
+    "M1",
+    "M2",
+    "M3",
+    "M4",
+    "M5",
+    "M6"
+   ],
+   "text": "monitoring"
+  },
+  "676208177889374f4f521837": {
+   "ids": [
+    "M4c"
+   ],
+   "text": "fluorescein staining"
+  },
+  "9257e217732da9bbf6998de4": {
+   "ids": [
+    "I1"
+   ],
+   "text": "corneal scraping"
+  },
+  "9b2ffc87c4f3aa02507a5f49": {
+   "ids": [
+    "I2"
+   ],
+   "text": "laboratory (culture)"
+  },
+  "a08b2b84a3f676f81cefd014": {
+   "ids": [
+    "H1",
+    "H2b"
+   ],
+   "text": "ocular trauma or exposure (including vegetable matter)"
+  },
+  "b17a07e17975870fd68917a6": {
+   "ids": [
+    "I4"
+   ],
+   "text": "gram stains"
+  },
+  "d47cec3c4c0341f851c07e37": {
+   "ids": [
+    "H2"
+   ],
+   "text": "occupation or environmental exposure"
+  },
+  "e66afc4288772028bce42978": {
+   "ids": [
+    "H9"
+   ],
+   "text": "current medications"
+  },
+  "fa1498611390f64e5651a2b2": {
+   "ids": [
+    "H8"
+   ],
+   "text": "any drug allergies"
+  },
+  "fd067df8e72136961ed6e19c": {
+   "ids": [
+    "H6"
+   ],
+   "text": "contact lens wear"
+  }
+ },
+ "meta": {
+  "answer_bank_sha256": "95b37b423b6ddff79cbf4b7b52bcd398f3c674025910257972ca272ed56c1d0a",
+  "matcher": {
+   "cli_version": "2.1.322 (Claude Code)",
+   "effort": "low",
+   "kind": "claude_cli",
+   "model": "claude-sonnet-5-5",
+   "prompt_sha256": "e6f903fd9a74c97ebcf329a4cf26157468e940f9f0715b0cb2f4cb6508f504d9",
+   "retries": 1
+  }
+ }
+}

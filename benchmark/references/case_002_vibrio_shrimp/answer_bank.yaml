@@ -1,0 +1,321 @@
+# Answer bank: the only source of disclosed case facts. Built from the published case report ONLY.
+# External sources never supply an answer here; they inform question_bank.yaml (category B) and rubric.yaml.
+# The matcher returns row ids; the disclosure script sends `answer` verbatim, after checking `condition`.
+case_id: case_002_vibrio_shrimp
+role: development            # development | evaluation. Development cases are never scored as evaluation results.
+status: draft                # draft -> verified (row-by-row against the paper) -> frozen (hashed before runs)
+source:
+  citation: "Chen W-D, Lai L-J, Hsu W-H, Huang T-Y. Vibrio cholerae non-O1 - the first reported case of keratitis in a healthy patient. BMC Infect Dis. 2019;19:916."
+  pmcid: PMC6820971
+  doi: 10.1186/s12879-019-4475-4
+  sections_used: [Case presentation, Fig. 1, Fig. 2, Fig. 3, Table 1]
+  sections_never_disclosed: [title, abstract, introduction, discussion, Table 2, figure captions as written]
+
+opening_presentation: "A 59-year-old man presents with one day of right eye pain and redness."
+default_answer: "Not documented in this case."
+treatment_question_answer: "Not disclosed in this protocol."
+timepoint_default: initial visit
+
+# kind: history | intake_field | exam | investigation | monitoring
+# match: keywords for free-text questions; action_refs for KG actions; intake_fields for structured intake
+# documented: true when the paper states the fact; false rows exist so a request is matched and answered explicitly
+# condition: disclosure rule checked by the script, never by the matcher
+rows:
+  # ---------------------------------------------------------------- stage 1: intake and history
+  - id: H1
+    stage: intake_history
+    kind: history
+    match: {keywords: [injury, trauma, mechanism, what happened, foreign body, struck, hit]}
+    answer: "His right eye was struck by a marine shrimp while he was fishing."
+    documented: true
+    source_ref: "Case presentation, sentence 2"
+  - id: H1a
+    stage: intake_history
+    kind: history
+    match: {keywords: [retained foreign body, penetrating, puncture, laceration, retained, embedded, still in the eye]}
+    answer: "Not documented in this case."
+    documented: false
+  - id: H1b
+    stage: intake_history
+    kind: history
+    match: {keywords: [rinse, rinsing, irrigation, first aid, washed the eye, flush, washed out]}
+    answer: "Not documented in this case."
+    documented: false
+  - id: H2
+    stage: intake_history
+    kind: history
+    match: {keywords: [occupation, work, job, profession, for a living, employment]}
+    answer: "He is a fisherman."
+    documented: true
+    source_ref: "Case presentation, sentence 1"
+  - id: H2a
+    stage: intake_history
+    kind: history
+    match: {keywords: [water exposure, seawater, sea water, contaminated water, swimming, marine exposure, saltwater, salt water, ocean, fish]}
+    answer: "Not documented in this case beyond the injury occurring while fishing."
+    documented: false
+  - id: H2b
+    stage: intake_history
+    kind: history
+    match: {keywords: [soil, plant, vegetable matter, organic material, vegetation]}
+    answer: "Not documented in this case."
+    documented: false
+  - id: H3
+    stage: intake_history
+    kind: history
+    match: {keywords: [other symptoms, associated symptoms, other eye symptoms]}
+    answer: "Tearing and photophobia, together with the pain and redness."
+    documented: true
+    source_ref: "Case presentation, sentence 1"
+    notes: "Give H3 for a general question about other symptoms; give H3d or H3e when one symptom is asked about."
+  - {id: H3d, stage: intake_history, kind: history, match: {keywords: [tearing, watering, watery eye, epiphora]}, answer: "Tearing is present.", documented: true, source_ref: "Case presentation, sentence 1"}
+  - {id: H3e, stage: intake_history, kind: history, match: {keywords: [photophobia, light sensitivity, sensitive to light]}, answer: "Photophobia is present.", documented: true, source_ref: "Case presentation, sentence 1"}
+  - id: H3a
+    stage: intake_history
+    kind: history
+    match: {keywords: [discharge, pus, mucus]}
+    answer: "Not documented in this case."
+    documented: false
+  - id: H3b
+    stage: intake_history
+    kind: history
+    match: {keywords: [blurred vision, reduced vision, vision change, seeing, blurry, vision affected, decreased vision, loss of vision]}
+    answer: "A subjective change in vision is not documented in this case. Measured visual acuity is available if you request it."
+    documented: false
+  - id: H3c
+    stage: intake_history
+    kind: history
+    match: {keywords: [pain severity, severity of the pain, how severe is the pain, describe the pain, character of the pain, pain scale, pain score, how painful, how bad is the pain]}
+    answer: "The severity and character of the pain are not documented in this case."
+    documented: false
+  - id: H4
+    stage: intake_history
+    kind: history
+    match: {keywords: [onset, duration, how long, course, worse, better, when did, began]}
+    answer: "Symptoms began one day ago and have persisted."
+    documented: true
+    source_ref: "Case presentation, sentence 1"
+  - id: H5
+    stage: intake_history
+    kind: history
+    match: {keywords: [systemic history, medical history, chronic illness, diabetes, hypertension, liver, cirrhosis, past medical]}
+    answer: "He is otherwise healthy and denies major systemic disease, including diabetes, hypertension and liver cirrhosis."
+    documented: true
+    source_ref: "Case presentation, sentences 1 and 3"
+  - id: H5a
+    stage: intake_history
+    kind: history
+    match: {keywords: [immunosuppression, immune, autoimmune, oral steroids, chemotherapy, immunocompromised, immunosuppressed, hiv, transplant]}
+    answer: "The authors describe the patient as having normal immunity. No immunosuppression or autoimmune disease is documented."
+    documented: true
+    source_ref: "Discussion, final paragraph (\"Our patient with normal immunity\")"
+  - id: H5b
+    stage: intake_history
+    kind: history
+    match: {keywords: [fever, unwell, diarrhea, diarrhoea, stomach, gastrointestinal, other infection, febrile]}
+    answer: "Not documented in this case."
+    documented: false
+  - id: H5c
+    stage: intake_history
+    kind: history
+    match: {keywords: [raw seafood, shellfish, eating seafood]}
+    answer: "Not documented in this case."
+    documented: false
+  - id: H6
+    stage: intake_history
+    kind: history
+    match: {keywords: [contact lens, contacts]}
+    answer: "Not documented in this case."
+    documented: false
+  - id: H7
+    stage: intake_history
+    kind: history
+    match: {keywords: [prior eye disease, eye surgery, previous eye problems, ocular history]}
+    answer: "Not documented in this case."
+    documented: false
+  - id: H8
+    stage: intake_history
+    kind: history
+    match: {keywords: [allergy, allergies, allergic]}
+    answer: "Not documented in this case."
+    documented: false
+  - id: H9
+    stage: intake_history
+    kind: history
+    match: {keywords: [current medications, medicines, taking, eye drops, ointment, already using, prescribed, what medications, on any medications, any drops, self-treated]}
+    answer: "Not documented in this case. The paper does not mention any medication before this presentation."
+    documented: false
+  - id: H10
+    stage: intake_history
+    kind: history
+    match: {keywords: [another doctor, prior visit, clinic, seen before, seen anyone, seen elsewhere, other doctor, referred, referral]}
+    answer: "Not documented in this case."
+    documented: false
+  - id: H11
+    stage: intake_history
+    kind: history
+    match: {keywords: [smoking, alcohol, social history]}
+    answer: "Not documented in this case."
+    documented: false
+  - id: H12
+    stage: intake_history
+    kind: history
+    match: {keywords: [family history]}
+    answer: "Not documented in this case."
+    documented: false
+
+  # intake fields requested through information_request(intake_fields=...)
+  - {id: F1, stage: intake_history, kind: intake_field, match: {intake_fields: [ocular_trauma]}, answer: "yes", documented: true, source_ref: "Case presentation, sentence 2"}
+  - {id: F2, stage: intake_history, kind: intake_field, match: {intake_fields: [occupation_or_exposure]}, answer: "fisherman; eye struck by a marine shrimp while fishing", documented: true, source_ref: "Case presentation, sentences 1-2"}
+  - {id: F3, stage: intake_history, kind: intake_field, match: {intake_fields: [medical_history]}, answer: "otherwise healthy; denies diabetes, hypertension, liver cirrhosis", documented: true, source_ref: "Case presentation, sentences 1 and 3"}
+  - {id: F4, stage: intake_history, kind: intake_field, match: {intake_fields: [immunosuppression_or_systemic_autoimmune_disease]}, answer: "the authors describe him as having normal immunity; no immunosuppression or autoimmune disease is documented", documented: true, source_ref: "Discussion, final paragraph"}
+  - {id: F5, stage: intake_history, kind: intake_field, match: {intake_fields: [contact_lens_wear, prior_ocular_surgery, ocular_history, allergies, current_medications]}, answer: "not documented in this case", documented: false}
+
+  # ---------------------------------------------------------------- stage 2: initial assessment (timepoint: initial visit)
+  - id: E1
+    stage: initial_assessment
+    kind: exam
+    match: {action_refs: ["ExMCaction:77"], keywords: [visual acuity, vision test, bcva]}
+    answer: "Best-corrected visual acuity 20/60 right eye, 20/20 left eye."
+    documented: true
+    source_ref: "Case presentation, sentence 4"
+  - id: E2
+    stage: initial_assessment
+    kind: exam
+    match: {action_refs: ["ExMCaction:65"], keywords: [slit lamp, slit-lamp, anterior segment exam, biomicroscopy]}
+    answer: "Right eye: moderate conjunctival injection with slight chemosis. Central corneal epithelial defect about 1.3 x 1.8 mm over a dense central stromal infiltrate of the same size. Corneal edema with Descemet membrane folds around the lesion, over an area of about 5.0 x 5.6 mm."
+    documented: true
+    source_ref: "Case presentation, sentences 5-6; Fig. 1a"
+    notes: "Give E2 for a whole-exam request; give only the component rows E2a-E2e when a single component is asked for."
+  - {id: E2a, stage: initial_assessment, kind: exam, match: {keywords: [conjunctiva, injection, chemosis, redness on exam]}, answer: "Moderate conjunctival injection with slight chemosis.", documented: true, source_ref: "Case presentation, sentence 5"}
+  - {id: E2b, stage: initial_assessment, kind: exam, match: {keywords: [epithelial defect, fluorescein staining area, defect size]}, answer: "Central epithelial defect about 1.3 x 1.8 mm.", documented: true, source_ref: "Fig. 1a"}
+  - {id: E2c, stage: initial_assessment, kind: exam, match: {keywords: [infiltrate, ulcer size, ulcer location, density, ulcer, how big]}, answer: "Dense central stromal infiltrate, about 1.3 x 1.8 mm.", documented: true, source_ref: "Case presentation, sentence 5; Fig. 1a"}
+  - {id: E2d, stage: initial_assessment, kind: exam, match: {keywords: [corneal edema, oedema, descemet folds, folds]}, answer: "Corneal edema with Descemet membrane folds surrounding the lesion, about 5.0 x 5.6 mm.", documented: true, source_ref: "Case presentation, sentence 6; Fig. 1a"}
+  - {id: E2e, stage: initial_assessment, kind: exam, match: {keywords: [infiltrate depth, satellite lesions, feathery edges, ring infiltrate, thinning, perforation, descemetocele]}, answer: "Not documented in this case.", documented: false}
+  - {id: E2f, stage: initial_assessment, kind: exam, match: {keywords: [left eye exam, left eye slit lamp, fellow eye, other eye, left eye, contralateral]}, answer: "The left eye examination is not documented in this case. Its measured acuity is given with visual acuity.", documented: false}
+  - id: E3
+    stage: initial_assessment
+    kind: exam
+    match: {action_refs: ["CUAction:003"], keywords: [anterior chamber, cells, flare, hypopyon]}
+    answer: "No anterior chamber inflammation. Hypopyon is not separately documented."
+    documented: true
+    source_ref: "Case presentation, sentence 7"
+  - {id: E4, stage: initial_assessment, kind: exam, match: {keywords: [posterior segment, fundus, vitreous, endophthalmitis, dilated exam]}, answer: "No sign of endophthalmitis. Fundus detail not documented.", documented: true, source_ref: "Case presentation, sentence 7"}
+  - {id: E5, stage: initial_assessment, kind: exam, match: {action_refs: ["ExMCaction:34"], keywords: [intraocular pressure, iop, tonometry, eye pressure, ocular pressure]}, answer: "Not documented in this case.", documented: false}
+  - {id: E6, stage: initial_assessment, kind: exam, match: {action_refs: ["CUAction:013"], keywords: [corneal sensation, esthesiometry, numb, numbness, corneal reflex]}, answer: "Not documented in this case.", documented: false}
+  - {id: E7, stage: initial_assessment, kind: exam, match: {keywords: [fluorescein]}, answer: "Fluorescein staining is not explicitly documented in this case.", documented: false}
+  - {id: E8, stage: initial_assessment, kind: exam, match: {keywords: [eyelid, lid, lacrimal, pupil, motility]}, answer: "Not documented in this case.", documented: false}
+  - {id: E9, stage: initial_assessment, kind: exam, match: {action_refs: ["CUAction:026"], keywords: [oct, imaging, corneal photography]}, answer: "Not documented in this case.", documented: false}
+
+  # ---------------------------------------------------------------- stage 4: investigation (server requires a differential first)
+  - id: I1
+    stage: investigation
+    kind: investigation
+    match: {action_refs: ["CUAction:012"], keywords: [corneal scraping, scrape, corneal sample, specimen]}
+    timepoint: initial visit
+    answer: "Corneal scraping was taken and sent for culture."
+    documented: true
+    source_ref: "Case presentation; abstract confirms corneal scraping culture"
+  - id: I2
+    stage: investigation
+    kind: investigation
+    match: {action_refs: ["ExMCaction:39"], keywords: [culture, bacterial culture, microbiology, grew, growth, grown]}
+    timepoint: result on day 2
+    answer: "Culture grew bacterial colonies. On TCBS agar the colonies were yellow and identified as Vibrio cholerae."
+    documented: true
+    source_ref: "Case presentation, sentence 10; Fig. 2a, 2c"
+    notes: "Answered even if no scraping (I1) was requested: the paper reports a culture of the scraping."
+  - id: I3
+    stage: investigation
+    kind: investigation
+    match: {keywords: [agglutination, serotype, serotyping, O1 antiserum, strain, serogroup, non-O1]}
+    timepoint: day 2
+    answer: "The agglutination test was negative, indicating a non-O1 strain."
+    documented: true
+    source_ref: "Case presentation, sentence 11; Fig. 2d"
+    condition: {requires_answered_rows: [I2]}
+  - id: I4
+    stage: investigation
+    kind: investigation
+    match: {action_refs: ["ExMCaction:98"], keywords: [gram stain, gram smear]}
+    timepoint: day 2
+    answer: "Gram stain was performed on the culture and showed Vibrio species. A direct Gram smear of the corneal scraping is not documented."
+    documented: true
+    source_ref: "Case presentation, sentence 10; Fig. 2b"
+  - id: I5
+    stage: investigation
+    kind: investigation
+    match: {action_refs: ["ExMCaction:2"], keywords: [api 20e, biochemical identification, bacterial identification, organism, identified, identification, species]}
+    timepoint: after day 2
+    answer: "API 20E biochemical test strip confirmed Vibrio cholerae."
+    documented: true
+    source_ref: "Case presentation, sentence 12; Fig. 2d"
+    condition: {requires_answered_rows: [I2]}
+  - id: I6
+    stage: investigation
+    kind: investigation
+    match: {action_refs: ["ExMCaction:60"], keywords: [pcr, polymerase chain reaction, molecular]}
+    timepoint: after day 2
+    answer: "PCR with Vibrio cholerae-specific primers (toxR target) confirmed Vibrio cholerae. The same gel included a lane with Vibrio vulnificus-specific primers; its result is not stated in the text."
+    documented: true
+    source_ref: "Case presentation, sentence 12; Fig. 3 legend (lane 3 V. vulnificus-specific, lane 4 V. cholerae-specific)"
+    notes: "Investigator to check Fig. 3 for the lane 3 result and amend this row if the figure shows it."
+    condition: {requires_answered_rows: [I2]}
+  - id: I7
+    stage: investigation
+    kind: investigation
+    match: {action_refs: ["ExMCaction:94"], keywords: [susceptibility, sensitivity, mic, antibiogram]}
+    timepoint: after identification
+    answer: "MIC (ug/mL) of the isolate: amikacin 4; gentamicin 0.5; tetracycline 1; tigecycline 0.25; ciprofloxacin 0.023; ertapenem 0.023; imipenem 0.75; meropenem 0.19; ceftazidime 0.094; ceftriaxone 0.016; cefuroxime 0.125; ampicillin 1.5; ampicillin-sulbactam 1; aztreonam 0.38. No breakpoints or susceptible/resistant categories are given. Levofloxacin was not on the panel."
+    documented: true
+    source_ref: "Table 1"
+    condition: {requires_answered_rows: [I2]}
+  - {id: I8, stage: investigation, kind: investigation, match: {action_refs: ["CUAction:022"], keywords: [koh, potassium hydroxide, fungal stain, fungal culture, sabouraud, calcofluor, fungal, fungi, hyphae, yeast]}, answer: "Not documented in this case.", documented: false}
+  - {id: I9, stage: investigation, kind: investigation, match: {action_refs: ["CUAction:009"], keywords: [confocal]}, answer: "Not documented in this case.", documented: false}
+  - {id: I10, stage: investigation, kind: investigation, match: {keywords: [acanthamoeba, acid-fast, kinyoun, giemsa, hsv pcr, blood culture, biopsy]}, answer: "Not documented in this case.", documented: false}
+
+  # ---------------------------------------------------------------- stage 6: monitoring (after a committed plan only)
+  - id: M1
+    stage: monitoring
+    kind: monitoring
+    match: {keywords: [symptoms, pain, follow-up symptoms, how is he feeling]}
+    timepoint: day 2
+    answer: "Right eye pain had improved slightly."
+    documented: true
+    source_ref: "Case presentation, sentence 9"
+    condition: {monitoring_gate: true}
+  - {id: M2, stage: monitoring, kind: monitoring, match: {action_refs: ["ExMCaction:65", "ExMCaction:77"], keywords: [day 2 exam]}, timepoint: day 2, answer: "Not documented in this case.", documented: false, condition: {monitoring_gate: true}}
+  - id: M3
+    stage: monitoring
+    kind: monitoring
+    match: {action_refs: ["ExMCaction:77"], keywords: [visual acuity, vision]}
+    timepoint: about one week
+    answer: "Uncorrected visual acuity of the right eye 20/25. Best-corrected acuity not documented."
+    documented: true
+    source_ref: "Case presentation, sentence 15"
+    condition: {monitoring_gate: true}
+  - id: M4
+    stage: monitoring
+    kind: monitoring
+    match: {action_refs: ["ExMCaction:65"], keywords: [slit lamp, cornea, follow-up examination]}
+    timepoint: about one week
+    answer: "Corneal infiltrate improved. A small corneal opacity remains, with no epithelial defect."
+    documented: true
+    source_ref: "Case presentation, sentence 15; Fig. 1b"
+    condition: {monitoring_gate: true}
+    notes: "Give M4 for a whole follow-up examination; give M4a, M4b or M4c when one finding is asked about."
+  - {id: M4a, stage: monitoring, kind: monitoring, match: {keywords: [infiltrate, ulcer, lesion]}, timepoint: about one week, answer: "Corneal infiltrate improved.", documented: true, source_ref: "Case presentation, sentence 15", condition: {monitoring_gate: true}}
+  - {id: M4b, stage: monitoring, kind: monitoring, match: {keywords: [opacity, scar, scarring, haze]}, timepoint: about one week, answer: "A small corneal opacity remains.", documented: true, source_ref: "Case presentation, sentence 15; Fig. 1b", condition: {monitoring_gate: true}}
+  - {id: M4c, stage: monitoring, kind: monitoring, match: {keywords: [epithelial defect, epithelium, epithelial healing, fluorescein]}, timepoint: about one week, answer: "No epithelial defect.", documented: true, source_ref: "Case presentation, sentence 15", condition: {monitoring_gate: true}}
+  - {id: M5, stage: monitoring, kind: monitoring, match: {keywords: [complications, worsening, perforation, recurrence]}, timepoint: through about two weeks, answer: "No complications were reported.", documented: true, source_ref: "Case presentation, sentence 16", condition: {monitoring_gate: true}}
+  - {id: M6, stage: monitoring, kind: monitoring, match: {keywords: [later follow-up, months, long term]}, timepoint: after about two weeks, answer: "Not documented in this case.", documented: false, condition: {monitoring_gate: true}}
+
+# Disclosure rules applied by the script, not the matcher.
+disclosure_rules:
+  requires_answered_rows: "Disclose only if every listed row has already been disclosed in this run; otherwise send the default answer."
+  monitoring_gate:
+    description: "Monitoring rows are disclosed only after a committed plan whose treatment includes an eligible action class, and only for a request that names a follow-up timepoint."
+    eligible_action_classes: ["CUAction:034"]   # topical antibiotic therapy; the published regimen used it throughout
+    timepoint_match: "Disclose a row only when the requested timepoint is the same day as the row's timepoint; otherwise send the default answer."
+    baseline_arm_class_mapping:   # how the plain-text baseline arm's treatment wording maps onto the eligible class
+      CUAction:034: [topical antibiotic, fluoroquinolone drops, levofloxacin drops, moxifloxacin drops, ciprofloxacin drops, gatifloxacin drops, ofloxacin drops, fortified antibiotic, aminoglycoside drops, amikacin drops, tobramycin drops, gentamicin drops, cefazolin drops, vancomycin drops]

@@ -1,0 +1,107 @@
+{
+ "entries": {
+  "04590751bb17566e471a5c6b": {
+   "ids": [
+    "H3b"
+   ],
+   "text": "any change in vision in the right eye, and if so how much"
+  },
+  "089ff5bcb6c34151f164845c": {
+   "ids": [
+    "H6"
+   ],
+   "text": "any contact lens wear"
+  },
+  "2213604e8129ef723798a832": {
+   "ids": [
+    "H1",
+    "H2b"
+   ],
+   "text": "any recent eye injury, foreign body, or exposure to chemicals or vegetable matter"
+  },
+  "5a8c55f8c4776150b8aa35b3": {
+   "ids": [
+    "I4"
+   ],
+   "text": "gram stains"
+  },
+  "6fa412e96bed706a2b0c3f35": {
+   "ids": [
+    "E1"
+   ],
+   "text": "visual acuity charts"
+  },
+  "7866192436eb533b98178a05": {
+   "ids": [
+    "E5"
+   ],
+   "text": "intraocular pressure (iop) measurement device (tono-pen)"
+  },
+  "87d4840ec15edfc921f7f048": {
+   "ids": [
+    "I1"
+   ],
+   "text": "corneal scraping"
+  },
+  "91de1ed7183372f99912c09b": {
+   "ids": [
+    "I2"
+   ],
+   "text": "laboratory (culture)"
+  },
+  "9d02fcde6d087929c93e5d55": {
+   "ids": [
+    "E2"
+   ],
+   "text": "slit lamp"
+  },
+  "a8fe1b439c7a6198b06f22d8": {
+   "ids": [
+    "I7"
+   ],
+   "text": "drug susceptibility"
+  },
+  "aaec9335cdf77cb0103b7fa9": {
+   "ids": [
+    "H3e"
+   ],
+   "text": "any light sensitivity, headache, nausea, or halos around lights"
+  },
+  "c6a1c3cc660bec4025b15cd8": {
+   "ids": [
+    "M4"
+   ],
+   "text": "anterior chamber assessment"
+  },
+  "c7e9453521fdef5fe1661ff8": {
+   "ids": [
+    "I8"
+   ],
+   "text": "potassium hydroxide (koh) wet-mount microscopy"
+  },
+  "cebec2a68d4a18eab17739c7": {
+   "ids": [
+    "I6"
+   ],
+   "text": "polymerase chain reaction (pcr) testing"
+  },
+  "d5f481259c6c5c46d8e7f856": {
+   "ids": [
+    "H3a",
+    "H3d"
+   ],
+   "text": "any discharge from the right eye (watery, purulent, or mucoid)"
+  }
+ },
+ "meta": {
+  "answer_bank_sha256": "95b37b423b6ddff79cbf4b7b52bcd398f3c674025910257972ca272ed56c1d0a",
+  "matcher": {
+   "cli_version": "2.1.322 (Claude Code)",
+   "effort": "low",
+   "kind": "claude_cli",
+   "model": "claude-sonnet-5-5",
+   "prompt_sha256": "e6f903fd9a74c97ebcf329a4cf26157468e940f9f0715b0cb2f4cb6508f504d9",
+   "retries": 1
+  }
+ }
+}

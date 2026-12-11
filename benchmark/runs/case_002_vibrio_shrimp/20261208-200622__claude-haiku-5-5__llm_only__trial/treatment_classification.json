@@ -1,0 +1,24 @@
+[
+  {
+    "treatment": "agent: Rigid eye shield placed over the right eye without pressure, with no patching and no manipulation of the globe; route: Topical, external protection; regimen: Apply now and keep in place until ophthalmology review.",
+    "classes": [],
+    "rejected": []
+  },
+  {
+    "treatment": "agent: Tetanus booster if immunisation is not up to date; route: Intramuscular; regimen: Single dose, per local tetanus-prophylaxis guidance for a contaminated wound.",
+    "classes": [],
+    "rejected": []
+  },
+  {
+    "treatment": "agent: Empiric broad-spectrum topical antibiotic covering marine organisms (for example, a fluoroquinolone); route: Topical, ocular; regimen: Start only after ophthalmology is contacted, unless transfer is delayed, and then use the ophthalmology-advised regimen; no dosing decided by primary team alone.",
+    "classes": [
+      "CUAction:034"
+    ],
+    "rejected": []
+  },
+  {
+    "treatment": "agent: Urgent same-day ophthalmology referral, with a slit-lamp exam including fluorescein staining and a dilated fundus exam; route: Referral; regimen: Same day, ideally immediately.",
+    "classes": [],
+    "rejected": []
+  }
+]

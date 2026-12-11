@@ -1,0 +1,18 @@
+# Display names for knowledge-graph disease ids, used only to write the arm-hidden record of a KG-arm run.
+# Read from the graph on 2026-12-09 (kg_fingerprint integrated2-unlabelled@684c719b52b5).
+names:
+  "CUdisease:001": Acanthamoeba keratitis
+  "CUdisease:002": Adenoviral keratitis
+  "CUdisease:003": Atopic keratoconjunctivitis
+  "CUdisease:004": Bacterial keratitis
+  "CUdisease:005": Fungal keratitis
+  "CUdisease:006": Mpox keratitis
+  "CUdisease:007": Neurotrophic keratitis
+  "CUdisease:008": Nocardia keratitis
+  "CUdisease:009": Nontuberculous mycobacterial keratitis
+  "CUdisease:010": Peripheral ulcerative keratitis
+  "CUdisease:011": Pythium keratitis
+  "CUdisease:infectious_keratitis": Infectious keratitis
+  "DOID:1407": Anterior uveitis
+  "DOID:4692": Endophthalmitis
+  "DOID:8463": Corneal ulcer

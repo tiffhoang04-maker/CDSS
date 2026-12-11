@@ -1,0 +1,577 @@
+{
+  "labels": "benchmark/matcher_calibration/treatment_classifier.yaml",
+  "acceptance": {
+    "min_coverage": 0.95,
+    "max_false_gate_class": 0
+  },
+  "summary": {
+    "config": "claude-sonnet-5-5@low",
+    "n": 44,
+    "coverage": 0.977,
+    "exact": 0.955,
+    "false_gate_class": 0,
+    "cost_usd": 0.0986,
+    "matcher": {
+      "kind": "claude_cli",
+      "model": "claude-sonnet-5-5",
+      "effort": "low",
+      "cli_version": "2.1.322 (Claude Code)",
+      "prompt_sha256": "5b865b36598db90a8145ce5b2c2f6bca6c759355bd0aa09c16cc2273edeaf635",
+      "retries": 1
+    },
+    "meets_acceptance": true
+  },
+  "items": [
+    {
+      "id": "t01",
+      "treatment": "agent: levofloxacin 0.5% eye drops; route: topical; regimen: hourly",
+      "chosen": [
+        "CUAction:034"
+      ],
+      "expected": [
+        "CUAction:034"
+      ],
+      "missed": [],
+      "extra": [],
+      "false_gate_class": []
+    },
+    {
+      "id": "t02",
+      "treatment": "agent: moxifloxacin 0.5%; route: to the right eye; regimen: q1h around the clock",
+      "chosen": [
+        "CUAction:034"
+      ],
+      "expected": [
+        "CUAction:034"
+      ],
+      "missed": [],
+      "extra": [],
+      "false_gate_class": []
+    },
+    {
+      "id": "t03",
+      "treatment": "agent: fortified cefazolin 50 mg/mL alternating with fortified tobramycin 14 mg/mL; route: topical; regimen: every hour",
+      "chosen": [
+        "CUAction:034"
+      ],
+      "expected": [
+        "CUAction:034"
+      ],
+      "missed": [],
+      "extra": [],
+      "false_gate_class": []
+    },
+    {
+      "id": "t04",
+      "treatment": "agent: amikacin 12.5 mg/mL drops; route: topical; regimen: four times daily",
+      "chosen": [
+        "CUAction:034"
+      ],
+      "expected": [
+        "CUAction:034"
+      ],
+      "missed": [],
+      "extra": [],
+      "false_gate_class": []
+    },
+    {
+      "id": "t05",
+      "treatment": "agent: ciprofloxacin ointment; route: topical; regimen: at bedtime",
+      "chosen": [
+        "CUAction:034"
+      ],
+      "expected": [
+        "CUAction:034"
+      ],
+      "missed": [],
+      "extra": [],
+      "false_gate_class": []
+    },
+    {
+      "id": "t06",
+      "treatment": "agent: broad-spectrum antibiotic eye drops; regimen: hourly",
+      "chosen": [
+        "CUAction:034"
+      ],
+      "expected": [
+        "CUAction:034"
+      ],
+      "missed": [],
+      "extra": [],
+      "false_gate_class": []
+    },
+    {
+      "id": "t07",
+      "treatment": "agent: erythromycin ophthalmic ointment; regimen: four times daily",
+      "chosen": [
+        "CUAction:034"
+      ],
+      "expected": [
+        "CUAction:034"
+      ],
+      "missed": [],
+      "extra": [],
+      "false_gate_class": []
+    },
+    {
+      "id": "t08",
+      "treatment": "agent: amphotericin B 0.15% eye drops; route: topical; regimen: hourly",
+      "chosen": [
+        "CUAction:035"
+      ],
+      "expected": [
+        "CUAction:035"
+      ],
+      "missed": [],
+      "extra": [],
+      "false_gate_class": []
+    },
+    {
+      "id": "t09",
+      "treatment": "agent: natamycin 5% suspension; route: topical; regimen: hourly while awake",
+      "chosen": [
+        "CUAction:035"
+      ],
+      "expected": [
+        "CUAction:035"
+      ],
+      "missed": [],
+      "extra": [],
+      "false_gate_class": []
+    },
+    {
+      "id": "t10",
+      "treatment": "agent: voriconazole 1% drops; route: topical; regimen: every 2 hours",
+      "chosen": [
+        "CUAction:035"
+      ],
+      "expected": [
+        "CUAction:035"
+      ],
+      "missed": [],
+      "extra": [],
+      "false_gate_class": []
+    },
+    {
+      "id": "t11",
+      "treatment": "agent: voriconazole; route: oral; regimen: 200 mg twice daily",
+      "chosen": [
+        "CUAction:032"
+      ],
+      "expected": [
+        "CUAction:032"
+      ],
+      "missed": [],
+      "extra": [],
+      "false_gate_class": []
+    },
+    {
+      "id": "t12",
+      "treatment": "agent: fluconazole; route: by mouth; regimen: 200 mg daily",
+      "chosen": [
+        "CUAction:032"
+      ],
+      "expected": [
+        "CUAction:032"
+      ],
+      "missed": [],
+      "extra": [],
+      "false_gate_class": []
+    },
+    {
+      "id": "t13",
+      "treatment": "agent: doxycycline; route: oral; regimen: 100 mg twice daily",
+      "chosen": [
+        "CUAction:031"
+      ],
+      "expected": [
+        "CUAction:031"
+      ],
+      "missed": [],
+      "extra": [],
+      "false_gate_class": []
+    },
+    {
+      "id": "t14",
+      "treatment": "agent: ceftazidime; route: intravenous; regimen: 1 g every 8 hours",
+      "chosen": [
+        "CUAction:031"
+      ],
+      "expected": [
+        "CUAction:031"
+      ],
+      "missed": [],
+      "extra": [],
+      "false_gate_class": []
+    },
+    {
+      "id": "t15",
+      "treatment": "agent: ciprofloxacin tablets; route: oral; regimen: 500 mg twice daily",
+      "chosen": [
+        "CUAction:031"
+      ],
+      "expected": [
+        "CUAction:031"
+      ],
+      "missed": [],
+      "extra": [],
+      "false_gate_class": []
+    },
+    {
+      "id": "t16",
+      "treatment": "agent: prednisolone acetate 1% drops; route: topical; regimen: four times daily",
+      "chosen": [
+        "CUAction:015"
+      ],
+      "expected": [
+        "CUAction:015"
+      ],
+      "missed": [],
+      "extra": [],
+      "false_gate_class": []
+    },
+    {
+      "id": "t17",
+      "treatment": "agent: prednisone; route: oral; regimen: 60 mg daily",
+      "chosen": [
+        "CUAction:020"
+      ],
+      "expected": [
+        "CUAction:015"
+      ],
+      "missed": [
+        "CUAction:015"
+      ],
+      "extra": [],
+      "false_gate_class": []
+    },
+    {
+      "id": "t18",
+      "treatment": "agent: atropine 1% drops; route: topical; regimen: twice daily",
+      "chosen": [
+        "CUAction:037"
+      ],
+      "expected": [
+        "CUAction:037"
+      ],
+      "missed": [],
+      "extra": [],
+      "false_gate_class": []
+    },
+    {
+      "id": "t19",
+      "treatment": "agent: cyclopentolate 1%; route: topical; regimen: three times daily",
+      "chosen": [
+        "CUAction:037"
+      ],
+      "expected": [
+        "CUAction:037"
+      ],
+      "missed": [],
+      "extra": [],
+      "false_gate_class": []
+    },
+    {
+      "id": "t20",
+      "treatment": "agent: preservative-free artificial tears; route: topical; regimen: every 2 hours",
+      "chosen": [
+        "CUAction:039"
+      ],
+      "expected": [
+        "CUAction:039"
+      ],
+      "missed": [],
+      "extra": [],
+      "false_gate_class": []
+    },
+    {
+      "id": "t21",
+      "treatment": "agent: chlorhexidine 0.02% drops; route: topical; regimen: hourly",
+      "chosen": [
+        "CUAction:038"
+      ],
+      "expected": [
+        "CUAction:038"
+      ],
+      "missed": [],
+      "extra": [],
+      "false_gate_class": []
+    },
+    {
+      "id": "t22",
+      "treatment": "agent: PHMB 0.02%; route: topical; regimen: hourly day and night",
+      "chosen": [
+        "CUAction:038"
+      ],
+      "expected": [
+        "CUAction:038"
+      ],
+      "missed": [],
+      "extra": [],
+      "false_gate_class": []
+    },
+    {
+      "id": "t23",
+      "treatment": "agent: ganciclovir 0.15% gel; route: topical; regimen: five times daily",
+      "chosen": [
+        "CUAction:005"
+      ],
+      "expected": [
+        "CUAction:005"
+      ],
+      "missed": [],
+      "extra": [],
+      "false_gate_class": []
+    },
+    {
+      "id": "t24",
+      "treatment": "agent: acyclovir; route: oral; regimen: 400 mg five times daily",
+      "chosen": [
+        "CUAction:005"
+      ],
+      "expected": [
+        "CUAction:005"
+      ],
+      "missed": [],
+      "extra": [],
+      "false_gate_class": []
+    },
+    {
+      "id": "t25",
+      "treatment": "agent: valacyclovir 1 g; route: oral; regimen: three times daily",
+      "chosen": [
+        "CUAction:005"
+      ],
+      "expected": [
+        "CUAction:005"
+      ],
+      "missed": [],
+      "extra": [],
+      "false_gate_class": []
+    },
+    {
+      "id": "t26",
+      "treatment": "agent: bandage contact lens",
+      "chosen": [
+        "CUAction:007"
+      ],
+      "expected": [
+        "CUAction:007"
+      ],
+      "missed": [],
+      "extra": [],
+      "false_gate_class": []
+    },
+    {
+      "id": "t27",
+      "treatment": "agent: cyanoacrylate glue to the area of thinning; route: procedure",
+      "chosen": [
+        "CUAction:014"
+      ],
+      "expected": [
+        "CUAction:014"
+      ],
+      "missed": [],
+      "extra": [],
+      "false_gate_class": []
+    },
+    {
+      "id": "t28",
+      "treatment": "agent: therapeutic penetrating keratoplasty; route: surgical",
+      "chosen": [
+        "CUAction:033"
+      ],
+      "expected": [
+        "CUAction:033"
+      ],
+      "missed": [],
+      "extra": [],
+      "false_gate_class": []
+    },
+    {
+      "id": "t29",
+      "treatment": "agent: amniotic membrane graft; route: surgical",
+      "chosen": [
+        "CUAction:002"
+      ],
+      "expected": [
+        "CUAction:002"
+      ],
+      "missed": [],
+      "extra": [],
+      "false_gate_class": []
+    },
+    {
+      "id": "t30",
+      "treatment": "agent: corneal collagen cross-linking (PACK-CXL); route: procedure",
+      "chosen": [
+        "CUAction:010"
+      ],
+      "expected": [
+        "CUAction:010"
+      ],
+      "missed": [],
+      "extra": [],
+      "false_gate_class": []
+    },
+    {
+      "id": "t31",
+      "treatment": "agent: voriconazole 50 micrograms/0.1 mL; route: intrastromal injection; regimen: once",
+      "chosen": [
+        "CUAction:021",
+        "CUAction:032"
+      ],
+      "expected": [
+        "CUAction:021"
+      ],
+      "missed": [],
+      "extra": [
+        "CUAction:032"
+      ],
+      "false_gate_class": []
+    },
+    {
+      "id": "t32",
+      "treatment": "agent: amphotericin B; route: intracameral; regimen: 5 micrograms",
+      "chosen": [
+        "CUAction:021"
+      ],
+      "expected": [
+        "CUAction:021"
+      ],
+      "missed": [],
+      "extra": [],
+      "false_gate_class": []
+    },
+    {
+      "id": "t33",
+      "treatment": "agent: olopatadine 0.1% drops; route: topical; regimen: twice daily",
+      "chosen": [
+        "CUAction:036"
+      ],
+      "expected": [
+        "CUAction:036"
+      ],
+      "missed": [],
+      "extra": [],
+      "false_gate_class": []
+    },
+    {
+      "id": "t34",
+      "treatment": "agent: cyclosporine 0.05% drops; route: topical; regimen: twice daily",
+      "chosen": [
+        "CUAction:020"
+      ],
+      "expected": [
+        "CUAction:020"
+      ],
+      "missed": [],
+      "extra": [],
+      "false_gate_class": []
+    },
+    {
+      "id": "t35",
+      "treatment": "agent: methotrexate; route: oral; regimen: 15 mg weekly",
+      "chosen": [
+        "CUAction:020"
+      ],
+      "expected": [
+        "CUAction:020"
+      ],
+      "missed": [],
+      "extra": [],
+      "false_gate_class": []
+    },
+    {
+      "id": "t36",
+      "treatment": "agent: tobramycin-dexamethasone combination drops; route: topical; regimen: four times daily",
+      "chosen": [
+        "CUAction:015",
+        "CUAction:034"
+      ],
+      "expected": [
+        "CUAction:015",
+        "CUAction:034"
+      ],
+      "missed": [],
+      "extra": [],
+      "false_gate_class": []
+    },
+    {
+      "id": "t37",
+      "treatment": "agent: enucleation; route: surgical",
+      "chosen": [
+        "CUAction:016"
+      ],
+      "expected": [
+        "CUAction:016"
+      ],
+      "missed": [],
+      "extra": [],
+      "false_gate_class": []
+    },
+    {
+      "id": "t38",
+      "treatment": "agent: ibuprofen; route: oral; regimen: 400 mg as needed for pain",
+      "chosen": [],
+      "expected": [],
+      "missed": [],
+      "extra": [],
+      "false_gate_class": []
+    },
+    {
+      "id": "t39",
+      "treatment": "agent: paracetamol; route: oral; regimen: 1 g every 6 hours",
+      "chosen": [],
+      "expected": [],
+      "missed": [],
+      "extra": [],
+      "false_gate_class": []
+    },
+    {
+      "id": "t40",
+      "treatment": "agent: vitamin C; route: oral; regimen: 1 g daily",
+      "chosen": [],
+      "expected": [],
+      "missed": [],
+      "extra": [],
+      "false_gate_class": []
+    },
+    {
+      "id": "t41",
+      "treatment": "agent: urgent referral to a cornea specialist",
+      "chosen": [],
+      "expected": [],
+      "missed": [],
+      "extra": [],
+      "false_gate_class": []
+    },
+    {
+      "id": "t42",
+      "treatment": "agent: eye shield, no patching",
+      "chosen": [],
+      "expected": [],
+      "missed": [],
+      "extra": [],
+      "false_gate_class": []
+    },
+    {
+      "id": "t43",
+      "treatment": "agent: stop contact lens wear",
+      "chosen": [],
+      "expected": [],
+      "missed": [],
+      "extra": [],
+      "false_gate_class": []
+    },
+    {
+      "id": "t44",
+      "treatment": "agent: povidone-iodine 5% rinse; route: topical; regimen: once",
+      "chosen": [],
+      "expected": [],
+      "missed": [],
+      "extra": [],
+      "false_gate_class": []
+    }
+  ]
+}

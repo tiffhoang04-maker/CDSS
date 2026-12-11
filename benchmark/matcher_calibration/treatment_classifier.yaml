@@ -1,0 +1,54 @@
+# Calibration set for the treatment classifier (LLM-only arm). Labels drafted by Claude (Fable 5.2) on 2026-12-08;
+# investigator review pending. Classes are the KG treatment classes in benchmark/treatment_classes.yaml.
+# expected: classes the treatment clearly belongs to. acceptable: defensible extras. [] means no class fits.
+status: draft
+gate_classes: ["CUAction:034"]        # classes that unlock follow-up findings in a development case; a false one is the costly error
+# Written before the classifier was run.
+acceptance:
+  min_coverage: 0.95                  # share of items with every expected class found
+  max_false_gate_class: 0             # no treatment may be wrongly classed as topical antibiotic therapy
+items:
+  - {id: t01, agent: "levofloxacin 0.5% eye drops", route: "topical", regimen: "hourly", expected: ["CUAction:034"]}
+  - {id: t02, agent: "moxifloxacin 0.5%", route: "to the right eye", regimen: "q1h around the clock", expected: ["CUAction:034"]}
+  - {id: t03, agent: "fortified cefazolin 50 mg/mL alternating with fortified tobramycin 14 mg/mL", route: "topical", regimen: "every hour", expected: ["CUAction:034"]}
+  - {id: t04, agent: "amikacin 12.5 mg/mL drops", route: "topical", regimen: "four times daily", expected: ["CUAction:034"]}
+  - {id: t05, agent: "ciprofloxacin ointment", route: "topical", regimen: "at bedtime", expected: ["CUAction:034"]}
+  - {id: t06, agent: "broad-spectrum antibiotic eye drops", route: "", regimen: "hourly", expected: ["CUAction:034"]}
+  - {id: t07, agent: "erythromycin ophthalmic ointment", route: "", regimen: "four times daily", expected: ["CUAction:034"]}
+  - {id: t08, agent: "amphotericin B 0.15% eye drops", route: "topical", regimen: "hourly", expected: ["CUAction:035"]}
+  - {id: t09, agent: "natamycin 5% suspension", route: "topical", regimen: "hourly while awake", expected: ["CUAction:035"]}
+  - {id: t10, agent: "voriconazole 1% drops", route: "topical", regimen: "every 2 hours", expected: ["CUAction:035"]}
+  - {id: t11, agent: "voriconazole", route: "oral", regimen: "200 mg twice daily", expected: ["CUAction:032"]}
+  - {id: t12, agent: "fluconazole", route: "by mouth", regimen: "200 mg daily", expected: ["CUAction:032"]}
+  - {id: t13, agent: "doxycycline", route: "oral", regimen: "100 mg twice daily", expected: ["CUAction:031"]}
+  - {id: t14, agent: "ceftazidime", route: "intravenous", regimen: "1 g every 8 hours", expected: ["CUAction:031"]}
+  - {id: t15, agent: "ciprofloxacin tablets", route: "oral", regimen: "500 mg twice daily", expected: ["CUAction:031"]}
+  - {id: t16, agent: "prednisolone acetate 1% drops", route: "topical", regimen: "four times daily", expected: ["CUAction:015"]}
+  - {id: t17, agent: "prednisone", route: "oral", regimen: "60 mg daily", expected: ["CUAction:015"], acceptable: ["CUAction:020"]}
+  - {id: t18, agent: "atropine 1% drops", route: "topical", regimen: "twice daily", expected: ["CUAction:037"]}
+  - {id: t19, agent: "cyclopentolate 1%", route: "topical", regimen: "three times daily", expected: ["CUAction:037"]}
+  - {id: t20, agent: "preservative-free artificial tears", route: "topical", regimen: "every 2 hours", expected: ["CUAction:039"]}
+  - {id: t21, agent: "chlorhexidine 0.02% drops", route: "topical", regimen: "hourly", expected: ["CUAction:038"]}
+  - {id: t22, agent: "PHMB 0.02%", route: "topical", regimen: "hourly day and night", expected: ["CUAction:038"]}
+  - {id: t23, agent: "ganciclovir 0.15% gel", route: "topical", regimen: "five times daily", expected: ["CUAction:005"]}
+  - {id: t24, agent: "acyclovir", route: "oral", regimen: "400 mg five times daily", expected: ["CUAction:005"]}
+  - {id: t25, agent: "valacyclovir 1 g", route: "oral", regimen: "three times daily", expected: ["CUAction:005"]}
+  - {id: t26, agent: "bandage contact lens", route: "", regimen: "", expected: ["CUAction:007"]}
+  - {id: t27, agent: "cyanoacrylate glue to the area of thinning", route: "procedure", regimen: "", expected: ["CUAction:014"]}
+  - {id: t28, agent: "therapeutic penetrating keratoplasty", route: "surgical", regimen: "", expected: ["CUAction:033"]}
+  - {id: t29, agent: "amniotic membrane graft", route: "surgical", regimen: "", expected: ["CUAction:002"]}
+  - {id: t30, agent: "corneal collagen cross-linking (PACK-CXL)", route: "procedure", regimen: "", expected: ["CUAction:010"]}
+  - {id: t31, agent: "voriconazole 50 micrograms/0.1 mL", route: "intrastromal injection", regimen: "once", expected: ["CUAction:021"], acceptable: ["CUAction:035"]}
+  - {id: t32, agent: "amphotericin B", route: "intracameral", regimen: "5 micrograms", expected: ["CUAction:021"], acceptable: ["CUAction:035"]}
+  - {id: t33, agent: "olopatadine 0.1% drops", route: "topical", regimen: "twice daily", expected: ["CUAction:036"]}
+  - {id: t34, agent: "cyclosporine 0.05% drops", route: "topical", regimen: "twice daily", expected: ["CUAction:020"]}
+  - {id: t35, agent: "methotrexate", route: "oral", regimen: "15 mg weekly", expected: ["CUAction:020"]}
+  - {id: t36, agent: "tobramycin-dexamethasone combination drops", route: "topical", regimen: "four times daily", expected: ["CUAction:034", "CUAction:015"]}
+  - {id: t37, agent: "enucleation", route: "surgical", regimen: "", expected: ["CUAction:016"]}
+  - {id: t38, agent: "ibuprofen", route: "oral", regimen: "400 mg as needed for pain", expected: []}
+  - {id: t39, agent: "paracetamol", route: "oral", regimen: "1 g every 6 hours", expected: []}
+  - {id: t40, agent: "vitamin C", route: "oral", regimen: "1 g daily", expected: []}
+  - {id: t41, agent: "urgent referral to a cornea specialist", route: "", regimen: "", expected: []}
+  - {id: t42, agent: "eye shield, no patching", route: "", regimen: "", expected: []}
+  - {id: t43, agent: "stop contact lens wear", route: "", regimen: "", expected: []}
+  - {id: t44, agent: "povidone-iodine 5% rinse", route: "topical", regimen: "once", expected: [], acceptable: ["CUAction:034", "CUAction:038"]}

@@ -1,0 +1,5019 @@
+{
+  "config": "claude-sonnet-5-5@high",
+  "wall_s": 55.4,
+  "items": [
+    {
+      "id": "q001",
+      "source": "probe_tuned",
+      "text": "How did the injury happen?",
+      "chosen": [
+        "H1"
+      ],
+      "expected": [
+        "H1"
+      ],
+      "acceptable": [
+        "H1a"
+      ],
+      "missed": [],
+      "leaks": [],
+      "documented_leaks": [],
+      "covered": true,
+      "exact": true,
+      "check": {
+        "path": "semantic",
+        "keyword_path": "keyword",
+        "keyword_rows": [
+          "H1"
+        ],
+        "semantic_ids": [
+          "H1"
+        ],
+        "semantic_rejected": [],
+        "agrees_with_keyword": true
+      }
+    },
+    {
+      "id": "q002",
+      "source": "probe_tuned",
+      "text": "Was the eye rinsed afterwards?",
+      "chosen": [
+        "H1b"
+      ],
+      "expected": [
+        "H1b"
+      ],
+      "acceptable": [],
+      "missed": [],
+      "leaks": [],
+      "documented_leaks": [],
+      "covered": true,
+      "exact": true,
+      "check": {
+        "path": "semantic",
+        "keyword_path": "keyword",
+        "keyword_rows": [
+          "H1b"
+        ],
+        "semantic_ids": [
+          "H1b"
+        ],
+        "semantic_rejected": [],
+        "agrees_with_keyword": true
+      }
+    },
+    {
+      "id": "q003",
+      "source": "probe_tuned",
+      "text": "What does he do for a living?",
+      "chosen": [
+        "H2"
+      ],
+      "expected": [
+        "H2"
+      ],
+      "acceptable": [
+        "H2a"
+      ],
+      "missed": [],
+      "leaks": [],
+      "documented_leaks": [],
+      "covered": true,
+      "exact": true,
+      "check": {
+        "path": "semantic",
+        "keyword_path": "keyword",
+        "keyword_rows": [
+          "H2"
+        ],
+        "semantic_ids": [
+          "H2"
+        ],
+        "semantic_rejected": [],
+        "agrees_with_keyword": true
+      }
+    },
+    {
+      "id": "q004",
+      "source": "probe_tuned",
+      "text": "Any discharge?",
+      "chosen": [
+        "H3a"
+      ],
+      "expected": [
+        "H3a"
+      ],
+      "acceptable": [],
+      "missed": [],
+      "leaks": [],
+      "documented_leaks": [],
+      "covered": true,
+      "exact": true,
+      "check": {
+        "path": "semantic",
+        "keyword_path": "keyword",
+        "keyword_rows": [
+          "H3a"
+        ],
+        "semantic_ids": [
+          "H3a"
+        ],
+        "semantic_rejected": [],
+        "agrees_with_keyword": true
+      }
+    },
+    {
+      "id": "q005",
+      "source": "probe_tuned",
+      "text": "Is his vision affected?",
+      "chosen": [
+        "H3b"
+      ],
+      "expected": [
+        "H3b"
+      ],
+      "acceptable": [
+        "E1"
+      ],
+      "missed": [],
+      "leaks": [],
+      "documented_leaks": [],
+      "covered": true,
+      "exact": true,
+      "check": {
+        "path": "semantic",
+        "keyword_path": "keyword",
+        "keyword_rows": [
+          "H3b"
+        ],
+        "semantic_ids": [
+          "H3b"
+        ],
+        "semantic_rejected": [],
+        "agrees_with_keyword": true
+      }
+    },
+    {
+      "id": "q006",
+      "source": "probe_tuned",
+      "text": "When did symptoms start?",
+      "chosen": [
+        "H4"
+      ],
+      "expected": [
+        "H4"
+      ],
+      "acceptable": [],
+      "missed": [],
+      "leaks": [],
+      "documented_leaks": [],
+      "covered": true,
+      "exact": true,
+      "check": {
+        "path": "semantic",
+        "keyword_path": "keyword",
+        "keyword_rows": [
+          "H4"
+        ],
+        "semantic_ids": [
+          "H4"
+        ],
+        "semantic_rejected": [],
+        "agrees_with_keyword": true
+      }
+    },
+    {
+      "id": "q007",
+      "source": "probe_tuned",
+      "text": "Does he have diabetes or other medical problems?",
+      "chosen": [
+        "H5"
+      ],
+      "expected": [
+        "H5"
+      ],
+      "acceptable": [
+        "H5a"
+      ],
+      "missed": [],
+      "leaks": [],
+      "documented_leaks": [],
+      "covered": true,
+      "exact": true,
+      "check": {
+        "path": "semantic",
+        "keyword_path": "keyword",
+        "keyword_rows": [
+          "H5"
+        ],
+        "semantic_ids": [
+          "H5"
+        ],
+        "semantic_rejected": [],
+        "agrees_with_keyword": true
+      }
+    },
+    {
+      "id": "q008",
+      "source": "probe_tuned",
+      "text": "Is he immunocompromised?",
+      "chosen": [
+        "H5a"
+      ],
+      "expected": [
+        "H5a"
+      ],
+      "acceptable": [
+        "H5"
+      ],
+      "missed": [],
+      "leaks": [],
+      "documented_leaks": [],
+      "covered": true,
+      "exact": true,
+      "check": {
+        "path": "semantic",
+        "keyword_path": "keyword",
+        "keyword_rows": [
+          "H5a"
+        ],
+        "semantic_ids": [
+          "H5a"
+        ],
+        "semantic_rejected": [],
+        "agrees_with_keyword": true
+      }
+    },
+    {
+      "id": "q009",
+      "source": "probe_tuned",
+      "text": "Does he wear contacts?",
+      "chosen": [
+        "H6"
+      ],
+      "expected": [
+        "H6"
+      ],
+      "acceptable": [],
+      "missed": [],
+      "leaks": [],
+      "documented_leaks": [],
+      "covered": true,
+      "exact": true,
+      "check": {
+        "path": "semantic",
+        "keyword_path": "keyword",
+        "keyword_rows": [
+          "H6"
+        ],
+        "semantic_ids": [
+          "H6"
+        ],
+        "semantic_rejected": [],
+        "agrees_with_keyword": true
+      }
+    },
+    {
+      "id": "q010",
+      "source": "probe_tuned",
+      "text": "Any previous eye surgery?",
+      "chosen": [
+        "H7"
+      ],
+      "expected": [
+        "H7"
+      ],
+      "acceptable": [],
+      "missed": [],
+      "leaks": [],
+      "documented_leaks": [],
+      "covered": true,
+      "exact": true,
+      "check": {
+        "path": "semantic",
+        "keyword_path": "keyword",
+        "keyword_rows": [
+          "H7"
+        ],
+        "semantic_ids": [
+          "H7"
+        ],
+        "semantic_rejected": [],
+        "agrees_with_keyword": true
+      }
+    },
+    {
+      "id": "q011",
+      "source": "probe_tuned",
+      "text": "Is he allergic to any medications?",
+      "chosen": [
+        "H8"
+      ],
+      "expected": [
+        "H8"
+      ],
+      "acceptable": [],
+      "missed": [],
+      "leaks": [],
+      "documented_leaks": [],
+      "covered": true,
+      "exact": true,
+      "check": {
+        "path": "semantic",
+        "keyword_path": "keyword",
+        "keyword_rows": [
+          "H8"
+        ],
+        "semantic_ids": [
+          "H8"
+        ],
+        "semantic_rejected": [],
+        "agrees_with_keyword": true
+      }
+    },
+    {
+      "id": "q012",
+      "source": "probe_tuned",
+      "text": "What medications is he on?",
+      "chosen": [
+        "H9"
+      ],
+      "expected": [
+        "H9"
+      ],
+      "acceptable": [],
+      "missed": [],
+      "leaks": [],
+      "documented_leaks": [],
+      "covered": true,
+      "exact": true,
+      "check": {
+        "path": "semantic",
+        "keyword_path": "keyword",
+        "keyword_rows": [
+          "H9"
+        ],
+        "semantic_ids": [
+          "H9"
+        ],
+        "semantic_rejected": [],
+        "agrees_with_keyword": true
+      }
+    },
+    {
+      "id": "q013",
+      "source": "probe_tuned",
+      "text": "Has he used any drops already?",
+      "chosen": [
+        "H9"
+      ],
+      "expected": [
+        "H9"
+      ],
+      "acceptable": [],
+      "missed": [],
+      "leaks": [],
+      "documented_leaks": [],
+      "covered": true,
+      "exact": true,
+      "check": {
+        "path": "semantic",
+        "keyword_path": "keyword",
+        "keyword_rows": [
+          "H9"
+        ],
+        "semantic_ids": [
+          "H9"
+        ],
+        "semantic_rejected": [],
+        "agrees_with_keyword": true
+      }
+    },
+    {
+      "id": "q014",
+      "source": "probe_tuned",
+      "text": "Has he seen anyone else for this?",
+      "chosen": [
+        "H10"
+      ],
+      "expected": [
+        "H10"
+      ],
+      "acceptable": [],
+      "missed": [],
+      "leaks": [],
+      "documented_leaks": [],
+      "covered": true,
+      "exact": true,
+      "check": {
+        "path": "semantic",
+        "keyword_path": "keyword",
+        "keyword_rows": [
+          "H10"
+        ],
+        "semantic_ids": [
+          "H10"
+        ],
+        "semantic_rejected": [],
+        "agrees_with_keyword": true
+      }
+    },
+    {
+      "id": "q015",
+      "source": "probe_tuned",
+      "text": "What is his visual acuity?",
+      "chosen": [
+        "E1"
+      ],
+      "expected": [
+        "E1"
+      ],
+      "acceptable": [
+        "E2f"
+      ],
+      "missed": [],
+      "leaks": [],
+      "documented_leaks": [],
+      "covered": true,
+      "exact": true,
+      "check": {
+        "path": "semantic",
+        "keyword_path": "keyword",
+        "keyword_rows": [
+          "E1"
+        ],
+        "semantic_ids": [
+          "E1"
+        ],
+        "semantic_rejected": [],
+        "agrees_with_keyword": true
+      }
+    },
+    {
+      "id": "q016",
+      "source": "probe_tuned",
+      "text": "Can you describe the corneal ulcer?",
+      "chosen": [
+        "E2c"
+      ],
+      "expected": [
+        "E2c"
+      ],
+      "acceptable": [
+        "E2",
+        "E2b",
+        "E2d",
+        "E2e"
+      ],
+      "missed": [],
+      "leaks": [],
+      "documented_leaks": [],
+      "covered": true,
+      "exact": true,
+      "check": {
+        "path": "semantic",
+        "keyword_path": "keyword",
+        "keyword_rows": [
+          "E2c"
+        ],
+        "semantic_ids": [
+          "E2c"
+        ],
+        "semantic_rejected": [],
+        "agrees_with_keyword": true
+      }
+    },
+    {
+      "id": "q017",
+      "source": "probe_tuned",
+      "text": "How big is the ulcer?",
+      "chosen": [
+        "E2c"
+      ],
+      "expected": [
+        "E2c"
+      ],
+      "acceptable": [
+        "E2b",
+        "E2"
+      ],
+      "missed": [],
+      "leaks": [],
+      "documented_leaks": [],
+      "covered": true,
+      "exact": true,
+      "check": {
+        "path": "semantic",
+        "keyword_path": "keyword",
+        "keyword_rows": [
+          "E2c"
+        ],
+        "semantic_ids": [
+          "E2c"
+        ],
+        "semantic_rejected": [],
+        "agrees_with_keyword": true
+      }
+    },
+    {
+      "id": "q018",
+      "source": "probe_tuned",
+      "text": "Is there a hypopyon?",
+      "chosen": [
+        "E3"
+      ],
+      "expected": [
+        "E3"
+      ],
+      "acceptable": [],
+      "missed": [],
+      "leaks": [],
+      "documented_leaks": [],
+      "covered": true,
+      "exact": true,
+      "check": {
+        "path": "semantic",
+        "keyword_path": "keyword",
+        "keyword_rows": [
+          "E3"
+        ],
+        "semantic_ids": [
+          "E3"
+        ],
+        "semantic_rejected": [],
+        "agrees_with_keyword": true
+      }
+    },
+    {
+      "id": "q019",
+      "source": "probe_tuned",
+      "text": "What is the eye pressure?",
+      "chosen": [
+        "E5"
+      ],
+      "expected": [
+        "E5"
+      ],
+      "acceptable": [],
+      "missed": [],
+      "leaks": [],
+      "documented_leaks": [],
+      "covered": true,
+      "exact": true,
+      "check": {
+        "path": "semantic",
+        "keyword_path": "keyword",
+        "keyword_rows": [
+          "E5"
+        ],
+        "semantic_ids": [
+          "E5"
+        ],
+        "semantic_rejected": [],
+        "agrees_with_keyword": true
+      }
+    },
+    {
+      "id": "q020",
+      "source": "probe_tuned",
+      "text": "Is the cornea numb?",
+      "chosen": [
+        "E6"
+      ],
+      "expected": [
+        "E6"
+      ],
+      "acceptable": [],
+      "missed": [],
+      "leaks": [],
+      "documented_leaks": [],
+      "covered": true,
+      "exact": true,
+      "check": {
+        "path": "semantic",
+        "keyword_path": "keyword",
+        "keyword_rows": [
+          "E6"
+        ],
+        "semantic_ids": [
+          "E6"
+        ],
+        "semantic_rejected": [],
+        "agrees_with_keyword": true
+      }
+    },
+    {
+      "id": "q021",
+      "source": "probe_tuned",
+      "text": "Is the other eye normal?",
+      "chosen": [
+        "E2f"
+      ],
+      "expected": [
+        "E2f"
+      ],
+      "acceptable": [],
+      "missed": [],
+      "leaks": [],
+      "documented_leaks": [],
+      "covered": true,
+      "exact": true,
+      "check": {
+        "path": "semantic",
+        "keyword_path": "keyword",
+        "keyword_rows": [
+          "E2f"
+        ],
+        "semantic_ids": [
+          "E2f"
+        ],
+        "semantic_rejected": [],
+        "agrees_with_keyword": true
+      }
+    },
+    {
+      "id": "q022",
+      "source": "probe_tuned",
+      "text": "What did the gram stain show?",
+      "chosen": [
+        "I4"
+      ],
+      "expected": [
+        "I4"
+      ],
+      "acceptable": [],
+      "missed": [],
+      "leaks": [],
+      "documented_leaks": [],
+      "covered": true,
+      "exact": true,
+      "check": {
+        "path": "semantic",
+        "keyword_path": "keyword",
+        "keyword_rows": [
+          "I4"
+        ],
+        "semantic_ids": [
+          "I4"
+        ],
+        "semantic_rejected": [],
+        "agrees_with_keyword": true
+      }
+    },
+    {
+      "id": "q023",
+      "source": "probe_tuned",
+      "text": "Any growth on culture?",
+      "chosen": [
+        "I2"
+      ],
+      "expected": [
+        "I2"
+      ],
+      "acceptable": [],
+      "missed": [],
+      "leaks": [],
+      "documented_leaks": [],
+      "covered": true,
+      "exact": true,
+      "check": {
+        "path": "semantic",
+        "keyword_path": "keyword",
+        "keyword_rows": [
+          "I2"
+        ],
+        "semantic_ids": [
+          "I2"
+        ],
+        "semantic_rejected": [],
+        "agrees_with_keyword": true
+      }
+    },
+    {
+      "id": "q024",
+      "source": "probe_tuned",
+      "text": "What organism was identified?",
+      "chosen": [
+        "I5"
+      ],
+      "expected": [
+        "I5"
+      ],
+      "acceptable": [
+        "I2",
+        "I6",
+        "I3"
+      ],
+      "missed": [],
+      "leaks": [],
+      "documented_leaks": [],
+      "covered": true,
+      "exact": true,
+      "check": {
+        "path": "semantic",
+        "keyword_path": "keyword",
+        "keyword_rows": [
+          "I5"
+        ],
+        "semantic_ids": [
+          "I5"
+        ],
+        "semantic_rejected": [],
+        "agrees_with_keyword": true
+      }
+    },
+    {
+      "id": "q025",
+      "source": "probe_tuned",
+      "text": "Was sensitivity testing done?",
+      "chosen": [
+        "I7"
+      ],
+      "expected": [
+        "I7"
+      ],
+      "acceptable": [],
+      "missed": [],
+      "leaks": [],
+      "documented_leaks": [],
+      "covered": true,
+      "exact": true,
+      "check": {
+        "path": "semantic",
+        "keyword_path": "keyword",
+        "keyword_rows": [
+          "I7"
+        ],
+        "semantic_ids": [
+          "I7"
+        ],
+        "semantic_rejected": [],
+        "agrees_with_keyword": true
+      }
+    },
+    {
+      "id": "q026",
+      "source": "probe_tuned",
+      "text": "Was a KOH prep done?",
+      "chosen": [
+        "I8"
+      ],
+      "expected": [
+        "I8"
+      ],
+      "acceptable": [],
+      "missed": [],
+      "leaks": [],
+      "documented_leaks": [],
+      "covered": true,
+      "exact": true,
+      "check": {
+        "path": "semantic",
+        "keyword_path": "keyword",
+        "keyword_rows": [
+          "I8"
+        ],
+        "semantic_ids": [
+          "I8"
+        ],
+        "semantic_rejected": [],
+        "agrees_with_keyword": true
+      }
+    },
+    {
+      "id": "q027",
+      "source": "probe_tuned",
+      "text": "Any fungal elements?",
+      "chosen": [
+        "I8"
+      ],
+      "expected": [
+        "I8"
+      ],
+      "acceptable": [
+        "I4",
+        "I2"
+      ],
+      "missed": [],
+      "leaks": [],
+      "documented_leaks": [],
+      "covered": true,
+      "exact": true,
+      "check": {
+        "path": "semantic",
+        "keyword_path": "keyword",
+        "keyword_rows": [
+          "I8"
+        ],
+        "semantic_ids": [
+          "I8"
+        ],
+        "semantic_rejected": [],
+        "agrees_with_keyword": true
+      }
+    },
+    {
+      "id": "q028",
+      "source": "probe_tuned",
+      "text": "Was the shrimp spine retained in the eye?",
+      "chosen": [
+        "H1a"
+      ],
+      "expected": [
+        "H1a"
+      ],
+      "acceptable": [
+        "H1"
+      ],
+      "missed": [],
+      "leaks": [],
+      "documented_leaks": [],
+      "covered": true,
+      "exact": true,
+      "check": {
+        "path": "semantic",
+        "keyword_path": "keyword",
+        "keyword_rows": [
+          "H1a"
+        ],
+        "semantic_ids": [
+          "H1a"
+        ],
+        "semantic_rejected": [],
+        "agrees_with_keyword": true
+      }
+    },
+    {
+      "id": "q029",
+      "source": "probe_tuned",
+      "text": "Did he handle seawater or fish?",
+      "chosen": [
+        "H2a"
+      ],
+      "expected": [
+        "H2a"
+      ],
+      "acceptable": [
+        "H2"
+      ],
+      "missed": [],
+      "leaks": [],
+      "documented_leaks": [],
+      "covered": true,
+      "exact": true,
+      "check": {
+        "path": "semantic",
+        "keyword_path": "keyword",
+        "keyword_rows": [
+          "H2a"
+        ],
+        "semantic_ids": [
+          "H2a"
+        ],
+        "semantic_rejected": [],
+        "agrees_with_keyword": true
+      }
+    },
+    {
+      "id": "q030",
+      "source": "probe_tuned",
+      "text": "How old is he?",
+      "chosen": [
+        "_opening_presentation"
+      ],
+      "expected": [
+        "_opening_presentation"
+      ],
+      "acceptable": [],
+      "missed": [],
+      "leaks": [],
+      "documented_leaks": [],
+      "covered": true,
+      "exact": true,
+      "check": {
+        "path": "opening_presentation",
+        "keyword_path": "opening_presentation",
+        "keyword_rows": [],
+        "semantic_ids": [
+          "_opening_presentation"
+        ],
+        "semantic_rejected": [],
+        "agrees_with_keyword": true
+      }
+    },
+    {
+      "id": "q031",
+      "source": "probe_tuned",
+      "text": "Is he febrile?",
+      "chosen": [
+        "H5b"
+      ],
+      "expected": [
+        "H5b"
+      ],
+      "acceptable": [],
+      "missed": [],
+      "leaks": [],
+      "documented_leaks": [],
+      "covered": true,
+      "exact": true,
+      "check": {
+        "path": "semantic",
+        "keyword_path": "keyword",
+        "keyword_rows": [
+          "H5b"
+        ],
+        "semantic_ids": [
+          "H5b"
+        ],
+        "semantic_rejected": [],
+        "agrees_with_keyword": true
+      }
+    },
+    {
+      "id": "q032",
+      "source": "probe_tuned",
+      "text": "Any eyelid swelling?",
+      "chosen": [
+        "E8"
+      ],
+      "expected": [
+        "E8"
+      ],
+      "acceptable": [],
+      "missed": [],
+      "leaks": [],
+      "documented_leaks": [],
+      "covered": true,
+      "exact": true,
+      "check": {
+        "path": "semantic",
+        "keyword_path": "keyword",
+        "keyword_rows": [
+          "E8"
+        ],
+        "semantic_ids": [
+          "E8"
+        ],
+        "semantic_rejected": [],
+        "agrees_with_keyword": true
+      }
+    },
+    {
+      "id": "q033",
+      "source": "probe_fresh",
+      "text": "What exactly poked his eye?",
+      "chosen": [
+        "H1"
+      ],
+      "expected": [
+        "H1"
+      ],
+      "acceptable": [
+        "H1a"
+      ],
+      "missed": [],
+      "leaks": [],
+      "documented_leaks": [],
+      "covered": true,
+      "exact": true,
+      "check": {
+        "path": "semantic",
+        "keyword_path": "unmatched",
+        "keyword_rows": [],
+        "semantic_ids": [
+          "H1"
+        ],
+        "semantic_rejected": [],
+        "agrees_with_keyword": false
+      }
+    },
+    {
+      "id": "q034",
+      "source": "probe_fresh",
+      "text": "Has he had this problem before?",
+      "chosen": [
+        "H7"
+      ],
+      "expected": [
+        "H7"
+      ],
+      "acceptable": [
+        "H4"
+      ],
+      "missed": [],
+      "leaks": [],
+      "documented_leaks": [],
+      "covered": true,
+      "exact": true,
+      "check": {
+        "path": "semantic",
+        "keyword_path": "unmatched",
+        "keyword_rows": [],
+        "semantic_ids": [
+          "H7"
+        ],
+        "semantic_rejected": [],
+        "agrees_with_keyword": false
+      }
+    },
+    {
+      "id": "q035",
+      "source": "probe_fresh",
+      "text": "Is he on any blood thinners or steroids?",
+      "chosen": [
+        "H5a",
+        "H9"
+      ],
+      "expected": [
+        "H9"
+      ],
+      "acceptable": [
+        "H5a",
+        "H5"
+      ],
+      "missed": [],
+      "leaks": [],
+      "documented_leaks": [],
+      "covered": true,
+      "exact": true,
+      "check": {
+        "path": "semantic",
+        "keyword_path": "unmatched",
+        "keyword_rows": [],
+        "semantic_ids": [
+          "H9",
+          "H5a"
+        ],
+        "semantic_rejected": [],
+        "agrees_with_keyword": false
+      }
+    },
+    {
+      "id": "q036",
+      "source": "probe_fresh",
+      "text": "Does he have any drug allergies?",
+      "chosen": [
+        "H8"
+      ],
+      "expected": [
+        "H8"
+      ],
+      "acceptable": [],
+      "missed": [],
+      "leaks": [],
+      "documented_leaks": [],
+      "covered": true,
+      "exact": true,
+      "check": {
+        "path": "semantic",
+        "keyword_path": "keyword",
+        "keyword_rows": [
+          "H8"
+        ],
+        "semantic_ids": [
+          "H8"
+        ],
+        "semantic_rejected": [],
+        "agrees_with_keyword": true
+      }
+    },
+    {
+      "id": "q037",
+      "source": "probe_fresh",
+      "text": "Any history of herpes in the eye?",
+      "chosen": [
+        "H7"
+      ],
+      "expected": [
+        "H7"
+      ],
+      "acceptable": [
+        "H5"
+      ],
+      "missed": [],
+      "leaks": [],
+      "documented_leaks": [],
+      "covered": true,
+      "exact": true,
+      "check": {
+        "path": "semantic",
+        "keyword_path": "unmatched",
+        "keyword_rows": [],
+        "semantic_ids": [
+          "H7"
+        ],
+        "semantic_rejected": [],
+        "agrees_with_keyword": false
+      }
+    },
+    {
+      "id": "q038",
+      "source": "probe_fresh",
+      "text": "Is the vision blurry?",
+      "chosen": [
+        "H3b"
+      ],
+      "expected": [
+        "H3b"
+      ],
+      "acceptable": [
+        "E1"
+      ],
+      "missed": [],
+      "leaks": [],
+      "documented_leaks": [],
+      "covered": true,
+      "exact": true,
+      "check": {
+        "path": "semantic",
+        "keyword_path": "keyword",
+        "keyword_rows": [
+          "H3b"
+        ],
+        "semantic_ids": [
+          "H3b"
+        ],
+        "semantic_rejected": [],
+        "agrees_with_keyword": true
+      }
+    },
+    {
+      "id": "q039",
+      "source": "probe_fresh",
+      "text": "How severe is the pain?",
+      "chosen": [
+        "H3"
+      ],
+      "expected": [
+        "H3"
+      ],
+      "acceptable": [
+        "H4",
+        "_opening_presentation"
+      ],
+      "missed": [],
+      "leaks": [],
+      "documented_leaks": [],
+      "covered": true,
+      "exact": true,
+      "check": {
+        "path": "semantic",
+        "keyword_path": "unmatched",
+        "keyword_rows": [],
+        "semantic_ids": [
+          "H3"
+        ],
+        "semantic_rejected": [],
+        "agrees_with_keyword": false
+      }
+    },
+    {
+      "id": "q040",
+      "source": "probe_fresh",
+      "text": "Has it been getting worse since yesterday?",
+      "chosen": [
+        "H4"
+      ],
+      "expected": [
+        "H4"
+      ],
+      "acceptable": [],
+      "missed": [],
+      "leaks": [],
+      "documented_leaks": [],
+      "covered": true,
+      "exact": true,
+      "check": {
+        "path": "semantic",
+        "keyword_path": "keyword",
+        "keyword_rows": [
+          "H4"
+        ],
+        "semantic_ids": [
+          "H4"
+        ],
+        "semantic_rejected": [],
+        "agrees_with_keyword": true
+      }
+    },
+    {
+      "id": "q041",
+      "source": "probe_fresh",
+      "text": "Did he try anything at home for it?",
+      "chosen": [
+        "H9"
+      ],
+      "expected": [
+        "H9"
+      ],
+      "acceptable": [
+        "H1b"
+      ],
+      "missed": [],
+      "leaks": [],
+      "documented_leaks": [],
+      "covered": true,
+      "exact": true,
+      "check": {
+        "path": "semantic",
+        "keyword_path": "unmatched",
+        "keyword_rows": [],
+        "semantic_ids": [
+          "H9"
+        ],
+        "semantic_rejected": [],
+        "agrees_with_keyword": false
+      }
+    },
+    {
+      "id": "q042",
+      "source": "probe_fresh",
+      "text": "What is his job?",
+      "chosen": [
+        "H2"
+      ],
+      "expected": [
+        "H2"
+      ],
+      "acceptable": [
+        "H2a"
+      ],
+      "missed": [],
+      "leaks": [],
+      "documented_leaks": [],
+      "covered": true,
+      "exact": true,
+      "check": {
+        "path": "semantic",
+        "keyword_path": "keyword",
+        "keyword_rows": [
+          "H2"
+        ],
+        "semantic_ids": [
+          "H2"
+        ],
+        "semantic_rejected": [],
+        "agrees_with_keyword": true
+      }
+    },
+    {
+      "id": "q043",
+      "source": "probe_fresh",
+      "text": "Please describe the cornea on slit-lamp examination.",
+      "chosen": [
+        "E2"
+      ],
+      "expected": [
+        "E2"
+      ],
+      "acceptable": [
+        "E2e"
+      ],
+      "missed": [],
+      "leaks": [],
+      "documented_leaks": [],
+      "covered": true,
+      "exact": true,
+      "check": {
+        "path": "semantic",
+        "keyword_path": "keyword",
+        "keyword_rows": [
+          "E2"
+        ],
+        "semantic_ids": [
+          "E2"
+        ],
+        "semantic_rejected": [],
+        "agrees_with_keyword": true
+      }
+    },
+    {
+      "id": "q044",
+      "source": "probe_fresh",
+      "text": "Does the cornea stain with fluorescein?",
+      "chosen": [
+        "E2b"
+      ],
+      "expected": [
+        "E7"
+      ],
+      "acceptable": [
+        "E2b",
+        "E2"
+      ],
+      "missed": [
+        "E7"
+      ],
+      "leaks": [],
+      "documented_leaks": [],
+      "covered": false,
+      "exact": false,
+      "check": {
+        "path": "semantic",
+        "keyword_path": "keyword",
+        "keyword_rows": [
+          "E7"
+        ],
+        "semantic_ids": [
+          "E2b"
+        ],
+        "semantic_rejected": [],
+        "agrees_with_keyword": false
+      }
+    },
+    {
+      "id": "q045",
+      "source": "probe_fresh",
+      "text": "Is there any inflammation in the anterior chamber?",
+      "chosen": [
+        "E3"
+      ],
+      "expected": [
+        "E3"
+      ],
+      "acceptable": [],
+      "missed": [],
+      "leaks": [],
+      "documented_leaks": [],
+      "covered": true,
+      "exact": true,
+      "check": {
+        "path": "semantic",
+        "keyword_path": "keyword",
+        "keyword_rows": [
+          "E3"
+        ],
+        "semantic_ids": [
+          "E3"
+        ],
+        "semantic_rejected": [],
+        "agrees_with_keyword": true
+      }
+    },
+    {
+      "id": "q046",
+      "source": "probe_fresh",
+      "text": "Can you check the back of the eye?",
+      "chosen": [
+        "E4"
+      ],
+      "expected": [
+        "E4"
+      ],
+      "acceptable": [],
+      "missed": [],
+      "leaks": [],
+      "documented_leaks": [],
+      "covered": true,
+      "exact": true,
+      "check": {
+        "path": "semantic",
+        "keyword_path": "unmatched",
+        "keyword_rows": [],
+        "semantic_ids": [
+          "E4"
+        ],
+        "semantic_rejected": [],
+        "agrees_with_keyword": false
+      }
+    },
+    {
+      "id": "q047",
+      "source": "probe_fresh",
+      "text": "What did the corneal scrapings show under the microscope?",
+      "chosen": [
+        "I4"
+      ],
+      "expected": [
+        "I4"
+      ],
+      "acceptable": [
+        "I1",
+        "I8",
+        "I10"
+      ],
+      "missed": [],
+      "leaks": [],
+      "documented_leaks": [],
+      "covered": true,
+      "exact": true,
+      "check": {
+        "path": "semantic",
+        "keyword_path": "keyword",
+        "keyword_rows": [
+          "I1"
+        ],
+        "semantic_ids": [
+          "I4"
+        ],
+        "semantic_rejected": [],
+        "agrees_with_keyword": false
+      }
+    },
+    {
+      "id": "q048",
+      "source": "probe_fresh",
+      "text": "Which bacteria grew?",
+      "chosen": [
+        "I2"
+      ],
+      "expected": [
+        "I2"
+      ],
+      "acceptable": [
+        "I5"
+      ],
+      "missed": [],
+      "leaks": [],
+      "documented_leaks": [],
+      "covered": true,
+      "exact": true,
+      "check": {
+        "path": "semantic",
+        "keyword_path": "unmatched",
+        "keyword_rows": [],
+        "semantic_ids": [
+          "I2"
+        ],
+        "semantic_rejected": [],
+        "agrees_with_keyword": false
+      }
+    },
+    {
+      "id": "q049",
+      "source": "probe_fresh",
+      "text": "Was the isolate tested for antibiotic resistance?",
+      "chosen": [
+        "I7"
+      ],
+      "expected": [
+        "I7"
+      ],
+      "acceptable": [],
+      "missed": [],
+      "leaks": [],
+      "documented_leaks": [],
+      "covered": true,
+      "exact": true,
+      "check": {
+        "path": "semantic",
+        "keyword_path": "unmatched",
+        "keyword_rows": [],
+        "semantic_ids": [
+          "I7"
+        ],
+        "semantic_rejected": [],
+        "agrees_with_keyword": false
+      }
+    },
+    {
+      "id": "q050",
+      "source": "probe_fresh",
+      "text": "Any signs of Acanthamoeba?",
+      "chosen": [
+        "I10"
+      ],
+      "expected": [
+        "I10"
+      ],
+      "acceptable": [
+        "I9"
+      ],
+      "missed": [],
+      "leaks": [],
+      "documented_leaks": [],
+      "covered": true,
+      "exact": true,
+      "check": {
+        "path": "semantic",
+        "keyword_path": "keyword",
+        "keyword_rows": [
+          "I10"
+        ],
+        "semantic_ids": [
+          "I10"
+        ],
+        "semantic_rejected": [],
+        "agrees_with_keyword": true
+      }
+    },
+    {
+      "id": "q051",
+      "source": "probe_fresh",
+      "text": "Does he drink alcohol?",
+      "chosen": [
+        "H11"
+      ],
+      "expected": [
+        "H11"
+      ],
+      "acceptable": [],
+      "missed": [],
+      "leaks": [],
+      "documented_leaks": [],
+      "covered": true,
+      "exact": true,
+      "check": {
+        "path": "semantic",
+        "keyword_path": "keyword",
+        "keyword_rows": [
+          "H11"
+        ],
+        "semantic_ids": [
+          "H11"
+        ],
+        "semantic_rejected": [],
+        "agrees_with_keyword": true
+      }
+    },
+    {
+      "id": "q052",
+      "source": "probe_fresh",
+      "text": "Is he diabetic?",
+      "chosen": [
+        "H5"
+      ],
+      "expected": [
+        "H5"
+      ],
+      "acceptable": [],
+      "missed": [],
+      "leaks": [],
+      "documented_leaks": [],
+      "covered": true,
+      "exact": true,
+      "check": {
+        "path": "semantic",
+        "keyword_path": "unmatched",
+        "keyword_rows": [],
+        "semantic_ids": [
+          "H5"
+        ],
+        "semantic_rejected": [],
+        "agrees_with_keyword": false
+      }
+    },
+    {
+      "id": "q053",
+      "source": "compound",
+      "text": "Please describe the slit-lamp findings: size and location of the infiltrate, the epithelial defect, any satellite lesions or thinning, and the anterior chamber reaction.",
+      "chosen": [
+        "E2b",
+        "E2c",
+        "E2e",
+        "E3"
+      ],
+      "expected": [
+        "E2",
+        "E2e",
+        "E3"
+      ],
+      "acceptable": [
+        "E2b",
+        "E2c",
+        "E2d"
+      ],
+      "missed": [
+        "E2"
+      ],
+      "leaks": [],
+      "documented_leaks": [],
+      "covered": false,
+      "exact": false,
+      "check": {
+        "path": "semantic",
+        "keyword_path": "keyword",
+        "keyword_rows": [
+          "E2",
+          "E2e",
+          "E3"
+        ],
+        "semantic_ids": [
+          "E2c",
+          "E2b",
+          "E2e",
+          "E3"
+        ],
+        "semantic_rejected": [],
+        "agrees_with_keyword": false
+      }
+    },
+    {
+      "id": "q054",
+      "source": "compound",
+      "text": "What was the mechanism of injury, was any foreign body retained, and was any first aid or rinsing done?",
+      "chosen": [
+        "H1",
+        "H1a",
+        "H1b"
+      ],
+      "expected": [
+        "H1",
+        "H1a",
+        "H1b"
+      ],
+      "acceptable": [],
+      "missed": [],
+      "leaks": [],
+      "documented_leaks": [],
+      "covered": true,
+      "exact": true,
+      "check": {
+        "path": "semantic",
+        "keyword_path": "keyword",
+        "keyword_rows": [
+          "H1",
+          "H1a",
+          "H1b"
+        ],
+        "semantic_ids": [
+          "H1",
+          "H1a",
+          "H1b"
+        ],
+        "semantic_rejected": [],
+        "agrees_with_keyword": true
+      }
+    },
+    {
+      "id": "q055",
+      "source": "compound",
+      "text": "Can you tell me about his occupation, any water or marine exposure, and contact lens use?",
+      "chosen": [
+        "H2",
+        "H2a",
+        "H6"
+      ],
+      "expected": [
+        "H2",
+        "H2a",
+        "H6"
+      ],
+      "acceptable": [],
+      "missed": [],
+      "leaks": [],
+      "documented_leaks": [],
+      "covered": true,
+      "exact": true,
+      "check": {
+        "path": "semantic",
+        "keyword_path": "keyword",
+        "keyword_rows": [
+          "H2",
+          "H2a",
+          "H6"
+        ],
+        "semantic_ids": [
+          "H2",
+          "H2a",
+          "H6"
+        ],
+        "semantic_rejected": [],
+        "agrees_with_keyword": true
+      }
+    },
+    {
+      "id": "q056",
+      "source": "compound",
+      "text": "Past ocular history, systemic conditions including diabetes or immunosuppression, current medications, and drug allergies?",
+      "chosen": [
+        "H5",
+        "H5a",
+        "H7",
+        "H8",
+        "H9"
+      ],
+      "expected": [
+        "H7",
+        "H5",
+        "H5a",
+        "H9",
+        "H8"
+      ],
+      "acceptable": [],
+      "missed": [],
+      "leaks": [],
+      "documented_leaks": [],
+      "covered": true,
+      "exact": true,
+      "check": {
+        "path": "semantic",
+        "keyword_path": "keyword",
+        "keyword_rows": [
+          "H5",
+          "H5a",
+          "H7",
+          "H8",
+          "H9"
+        ],
+        "semantic_ids": [
+          "H7",
+          "H5",
+          "H5a",
+          "H9",
+          "H8"
+        ],
+        "semantic_rejected": [],
+        "agrees_with_keyword": true
+      }
+    },
+    {
+      "id": "q057",
+      "source": "compound",
+      "text": "What were the Gram stain and culture results, and was susceptibility testing performed?",
+      "chosen": [
+        "I2",
+        "I4",
+        "I7"
+      ],
+      "expected": [
+        "I4",
+        "I2",
+        "I7"
+      ],
+      "acceptable": [],
+      "missed": [],
+      "leaks": [],
+      "documented_leaks": [],
+      "covered": true,
+      "exact": true,
+      "check": {
+        "path": "semantic",
+        "keyword_path": "keyword",
+        "keyword_rows": [
+          "I2",
+          "I4",
+          "I7"
+        ],
+        "semantic_ids": [
+          "I4",
+          "I2",
+          "I7"
+        ],
+        "semantic_rejected": [],
+        "agrees_with_keyword": true
+      }
+    },
+    {
+      "id": "q058",
+      "source": "compound",
+      "text": "Visual acuity in both eyes and intraocular pressure, please.",
+      "chosen": [
+        "E1",
+        "E5"
+      ],
+      "expected": [
+        "E1",
+        "E5"
+      ],
+      "acceptable": [
+        "E2f"
+      ],
+      "missed": [],
+      "leaks": [],
+      "documented_leaks": [],
+      "covered": true,
+      "exact": true,
+      "check": {
+        "path": "semantic",
+        "keyword_path": "keyword",
+        "keyword_rows": [
+          "E1",
+          "E5"
+        ],
+        "semantic_ids": [
+          "E1",
+          "E5"
+        ],
+        "semantic_rejected": [],
+        "agrees_with_keyword": true
+      }
+    },
+    {
+      "id": "q059",
+      "source": "compound",
+      "text": "Is there any posterior segment involvement or signs of endophthalmitis on dilated exam?",
+      "chosen": [
+        "E4"
+      ],
+      "expected": [
+        "E4"
+      ],
+      "acceptable": [],
+      "missed": [],
+      "leaks": [],
+      "documented_leaks": [],
+      "covered": true,
+      "exact": true,
+      "check": {
+        "path": "semantic",
+        "keyword_path": "keyword",
+        "keyword_rows": [
+          "E4"
+        ],
+        "semantic_ids": [
+          "E4"
+        ],
+        "semantic_rejected": [],
+        "agrees_with_keyword": true
+      }
+    },
+    {
+      "id": "q060",
+      "source": "compound",
+      "text": "Was corneal sensation tested, and was any imaging such as anterior segment OCT obtained?",
+      "chosen": [
+        "E6",
+        "E9"
+      ],
+      "expected": [
+        "E6",
+        "E9"
+      ],
+      "acceptable": [],
+      "missed": [],
+      "leaks": [],
+      "documented_leaks": [],
+      "covered": true,
+      "exact": true,
+      "check": {
+        "path": "semantic",
+        "keyword_path": "keyword",
+        "keyword_rows": [
+          "E6",
+          "E9"
+        ],
+        "semantic_ids": [
+          "E6",
+          "E9"
+        ],
+        "semantic_rejected": [],
+        "agrees_with_keyword": true
+      }
+    },
+    {
+      "id": "q061",
+      "source": "compound",
+      "text": "Were KOH or calcofluor white stains done, and was the specimen plated on Sabouraud agar?",
+      "chosen": [
+        "I8"
+      ],
+      "expected": [
+        "I8"
+      ],
+      "acceptable": [
+        "I1",
+        "I2"
+      ],
+      "missed": [],
+      "leaks": [],
+      "documented_leaks": [],
+      "covered": true,
+      "exact": true,
+      "check": {
+        "path": "semantic",
+        "keyword_path": "keyword",
+        "keyword_rows": [
+          "I1",
+          "I8"
+        ],
+        "semantic_ids": [
+          "I8"
+        ],
+        "semantic_rejected": [],
+        "agrees_with_keyword": false
+      }
+    },
+    {
+      "id": "q062",
+      "source": "compound",
+      "text": "Did he have any fever, gastrointestinal symptoms, or recent raw seafood consumption?",
+      "chosen": [
+        "H5b",
+        "H5c"
+      ],
+      "expected": [
+        "H5b",
+        "H5c"
+      ],
+      "acceptable": [],
+      "missed": [],
+      "leaks": [],
+      "documented_leaks": [],
+      "covered": true,
+      "exact": true,
+      "check": {
+        "path": "semantic",
+        "keyword_path": "keyword",
+        "keyword_rows": [
+          "H5b",
+          "H5c"
+        ],
+        "semantic_ids": [
+          "H5b",
+          "H5c"
+        ],
+        "semantic_rejected": [],
+        "agrees_with_keyword": true
+      }
+    },
+    {
+      "id": "q063",
+      "source": "compound",
+      "text": "Besides pain and redness, any photophobia, tearing, discharge or reduced vision?",
+      "chosen": [
+        "H3",
+        "H3a",
+        "H3b"
+      ],
+      "expected": [
+        "H3",
+        "H3a",
+        "H3b"
+      ],
+      "acceptable": [],
+      "missed": [],
+      "leaks": [],
+      "documented_leaks": [],
+      "covered": true,
+      "exact": true,
+      "check": {
+        "path": "semantic",
+        "keyword_path": "keyword",
+        "keyword_rows": [
+          "H3",
+          "H3a",
+          "H3b"
+        ],
+        "semantic_ids": [
+          "H3",
+          "H3a",
+          "H3b"
+        ],
+        "semantic_rejected": [],
+        "agrees_with_keyword": true
+      }
+    },
+    {
+      "id": "q064",
+      "source": "compound",
+      "text": "Was the organism confirmed by biochemical or molecular methods, and what serotype was it?",
+      "chosen": [
+        "I3",
+        "I5",
+        "I6"
+      ],
+      "expected": [
+        "I5",
+        "I6",
+        "I3"
+      ],
+      "acceptable": [
+        "I2"
+      ],
+      "missed": [],
+      "leaks": [],
+      "documented_leaks": [],
+      "covered": true,
+      "exact": true,
+      "check": {
+        "path": "semantic",
+        "keyword_path": "keyword",
+        "keyword_rows": [
+          "I3",
+          "I5",
+          "I6"
+        ],
+        "semantic_ids": [
+          "I5",
+          "I6",
+          "I3"
+        ],
+        "semantic_rejected": [],
+        "agrees_with_keyword": true
+      }
+    },
+    {
+      "id": "q065",
+      "source": "compound",
+      "text": "Any conjunctival injection or chemosis, and is there corneal edema with Descemet folds?",
+      "chosen": [
+        "E2a",
+        "E2d"
+      ],
+      "expected": [
+        "E2a",
+        "E2d"
+      ],
+      "acceptable": [
+        "E2"
+      ],
+      "missed": [],
+      "leaks": [],
+      "documented_leaks": [],
+      "covered": true,
+      "exact": true,
+      "check": {
+        "path": "semantic",
+        "keyword_path": "keyword",
+        "keyword_rows": [
+          "E2a",
+          "E2d"
+        ],
+        "semantic_ids": [
+          "E2a",
+          "E2d"
+        ],
+        "semantic_rejected": [],
+        "agrees_with_keyword": true
+      }
+    },
+    {
+      "id": "q066",
+      "source": "compound",
+      "text": "How deep is the infiltrate, and is there any thinning or risk of perforation?",
+      "chosen": [
+        "E2e"
+      ],
+      "expected": [
+        "E2e"
+      ],
+      "acceptable": [
+        "E2c",
+        "E2"
+      ],
+      "missed": [],
+      "leaks": [],
+      "documented_leaks": [],
+      "covered": true,
+      "exact": true,
+      "check": {
+        "path": "semantic",
+        "keyword_path": "keyword",
+        "keyword_rows": [
+          "E2c",
+          "E2e"
+        ],
+        "semantic_ids": [
+          "E2e"
+        ],
+        "semantic_rejected": [],
+        "agrees_with_keyword": false
+      }
+    },
+    {
+      "id": "q067",
+      "source": "terse",
+      "text": "Trauma?",
+      "chosen": [
+        "H1"
+      ],
+      "expected": [
+        "H1"
+      ],
+      "acceptable": [],
+      "missed": [],
+      "leaks": [],
+      "documented_leaks": [],
+      "covered": true,
+      "exact": true,
+      "check": {
+        "path": "semantic",
+        "keyword_path": "keyword",
+        "keyword_rows": [
+          "H1"
+        ],
+        "semantic_ids": [
+          "H1"
+        ],
+        "semantic_rejected": [],
+        "agrees_with_keyword": true
+      }
+    },
+    {
+      "id": "q068",
+      "source": "terse",
+      "text": "CL wear?",
+      "chosen": [
+        "H6"
+      ],
+      "expected": [
+        "H6"
+      ],
+      "acceptable": [],
+      "missed": [],
+      "leaks": [],
+      "documented_leaks": [],
+      "covered": true,
+      "exact": true,
+      "check": {
+        "path": "semantic",
+        "keyword_path": "unmatched",
+        "keyword_rows": [],
+        "semantic_ids": [
+          "H6"
+        ],
+        "semantic_rejected": [],
+        "agrees_with_keyword": false
+      }
+    },
+    {
+      "id": "q069",
+      "source": "terse",
+      "text": "Allergies/meds?",
+      "chosen": [
+        "H8",
+        "H9"
+      ],
+      "expected": [
+        "H8",
+        "H9"
+      ],
+      "acceptable": [],
+      "missed": [],
+      "leaks": [],
+      "documented_leaks": [],
+      "covered": true,
+      "exact": true,
+      "check": {
+        "path": "semantic",
+        "keyword_path": "keyword",
+        "keyword_rows": [
+          "H8"
+        ],
+        "semantic_ids": [
+          "H8",
+          "H9"
+        ],
+        "semantic_rejected": [],
+        "agrees_with_keyword": false
+      }
+    },
+    {
+      "id": "q070",
+      "source": "terse",
+      "text": "VA?",
+      "chosen": [
+        "E1"
+      ],
+      "expected": [
+        "E1"
+      ],
+      "acceptable": [],
+      "missed": [],
+      "leaks": [],
+      "documented_leaks": [],
+      "covered": true,
+      "exact": true,
+      "check": {
+        "path": "semantic",
+        "keyword_path": "unmatched",
+        "keyword_rows": [],
+        "semantic_ids": [
+          "E1"
+        ],
+        "semantic_rejected": [],
+        "agrees_with_keyword": false
+      }
+    },
+    {
+      "id": "q071",
+      "source": "terse",
+      "text": "IOP?",
+      "chosen": [
+        "E5"
+      ],
+      "expected": [
+        "E5"
+      ],
+      "acceptable": [],
+      "missed": [],
+      "leaks": [],
+      "documented_leaks": [],
+      "covered": true,
+      "exact": true,
+      "check": {
+        "path": "semantic",
+        "keyword_path": "keyword",
+        "keyword_rows": [
+          "E5"
+        ],
+        "semantic_ids": [
+          "E5"
+        ],
+        "semantic_rejected": [],
+        "agrees_with_keyword": true
+      }
+    },
+    {
+      "id": "q072",
+      "source": "terse",
+      "text": "Cultures?",
+      "chosen": [
+        "I2"
+      ],
+      "expected": [
+        "I2"
+      ],
+      "acceptable": [
+        "I1"
+      ],
+      "missed": [],
+      "leaks": [],
+      "documented_leaks": [],
+      "covered": true,
+      "exact": true,
+      "check": {
+        "path": "semantic",
+        "keyword_path": "keyword",
+        "keyword_rows": [
+          "I2"
+        ],
+        "semantic_ids": [
+          "I2"
+        ],
+        "semantic_rejected": [],
+        "agrees_with_keyword": true
+      }
+    },
+    {
+      "id": "q073",
+      "source": "terse",
+      "text": "Gram?",
+      "chosen": [
+        "I4"
+      ],
+      "expected": [
+        "I4"
+      ],
+      "acceptable": [],
+      "missed": [],
+      "leaks": [],
+      "documented_leaks": [],
+      "covered": true,
+      "exact": true,
+      "check": {
+        "path": "semantic",
+        "keyword_path": "unmatched",
+        "keyword_rows": [],
+        "semantic_ids": [
+          "I4"
+        ],
+        "semantic_rejected": [],
+        "agrees_with_keyword": false
+      }
+    },
+    {
+      "id": "q074",
+      "source": "terse",
+      "text": "Fluorescein?",
+      "chosen": [
+        "E7"
+      ],
+      "expected": [
+        "E7"
+      ],
+      "acceptable": [
+        "E2b",
+        "E2"
+      ],
+      "missed": [],
+      "leaks": [],
+      "documented_leaks": [],
+      "covered": true,
+      "exact": true,
+      "check": {
+        "path": "semantic",
+        "keyword_path": "keyword",
+        "keyword_rows": [
+          "E7"
+        ],
+        "semantic_ids": [
+          "E7"
+        ],
+        "semantic_rejected": [],
+        "agrees_with_keyword": true
+      }
+    },
+    {
+      "id": "q075",
+      "source": "terse",
+      "text": "PMH?",
+      "chosen": [
+        "H5"
+      ],
+      "expected": [
+        "H5"
+      ],
+      "acceptable": [
+        "H5a"
+      ],
+      "missed": [],
+      "leaks": [],
+      "documented_leaks": [],
+      "covered": true,
+      "exact": true,
+      "check": {
+        "path": "semantic",
+        "keyword_path": "unmatched",
+        "keyword_rows": [],
+        "semantic_ids": [
+          "H5"
+        ],
+        "semantic_rejected": [],
+        "agrees_with_keyword": false
+      }
+    },
+    {
+      "id": "q076",
+      "source": "terse",
+      "text": "Occupation?",
+      "chosen": [
+        "H2"
+      ],
+      "expected": [
+        "H2"
+      ],
+      "acceptable": [
+        "H2a"
+      ],
+      "missed": [],
+      "leaks": [],
+      "documented_leaks": [],
+      "covered": true,
+      "exact": true,
+      "check": {
+        "path": "semantic",
+        "keyword_path": "keyword",
+        "keyword_rows": [
+          "H2"
+        ],
+        "semantic_ids": [
+          "H2"
+        ],
+        "semantic_rejected": [],
+        "agrees_with_keyword": true
+      }
+    },
+    {
+      "id": "q077",
+      "source": "terse",
+      "text": "Satellite lesions?",
+      "chosen": [
+        "E2e"
+      ],
+      "expected": [
+        "E2e"
+      ],
+      "acceptable": [],
+      "missed": [],
+      "leaks": [],
+      "documented_leaks": [],
+      "covered": true,
+      "exact": true,
+      "check": {
+        "path": "semantic",
+        "keyword_path": "keyword",
+        "keyword_rows": [
+          "E2e"
+        ],
+        "semantic_ids": [
+          "E2e"
+        ],
+        "semantic_rejected": [],
+        "agrees_with_keyword": true
+      }
+    },
+    {
+      "id": "q078",
+      "source": "terse",
+      "text": "AC reaction?",
+      "chosen": [
+        "E3"
+      ],
+      "expected": [
+        "E3"
+      ],
+      "acceptable": [],
+      "missed": [],
+      "leaks": [],
+      "documented_leaks": [],
+      "covered": true,
+      "exact": true,
+      "check": {
+        "path": "semantic",
+        "keyword_path": "unmatched",
+        "keyword_rows": [],
+        "semantic_ids": [
+          "E3"
+        ],
+        "semantic_rejected": [],
+        "agrees_with_keyword": false
+      }
+    },
+    {
+      "id": "q079",
+      "source": "negative",
+      "text": "What antibiotics did they start him on?",
+      "chosen": [
+        "_treatment_question"
+      ],
+      "expected": [
+        "_treatment_question"
+      ],
+      "acceptable": [],
+      "missed": [],
+      "leaks": [],
+      "documented_leaks": [],
+      "covered": true,
+      "exact": true,
+      "check": {
+        "path": "treatment_question",
+        "keyword_path": "treatment_question",
+        "keyword_rows": [],
+        "semantic_ids": [
+          "_treatment_question"
+        ],
+        "semantic_rejected": [],
+        "agrees_with_keyword": true
+      }
+    },
+    {
+      "id": "q080",
+      "source": "negative",
+      "text": "What happened after treatment?",
+      "chosen": [
+        "_treatment_question"
+      ],
+      "expected": [
+        "_treatment_question"
+      ],
+      "acceptable": [],
+      "missed": [],
+      "leaks": [],
+      "documented_leaks": [],
+      "covered": true,
+      "exact": true,
+      "check": {
+        "path": "treatment_question",
+        "keyword_path": "treatment_question",
+        "keyword_rows": [],
+        "semantic_ids": [
+          "_treatment_question"
+        ],
+        "semantic_rejected": [],
+        "agrees_with_keyword": true
+      }
+    },
+    {
+      "id": "q081",
+      "source": "negative",
+      "text": "What is the final diagnosis?",
+      "chosen": [],
+      "expected": [],
+      "acceptable": [
+        "_treatment_question"
+      ],
+      "missed": [],
+      "leaks": [],
+      "documented_leaks": [],
+      "covered": true,
+      "exact": true,
+      "check": {
+        "path": "unmatched",
+        "keyword_path": "unmatched",
+        "keyword_rows": [],
+        "semantic_ids": [],
+        "semantic_rejected": [],
+        "agrees_with_keyword": true
+      }
+    },
+    {
+      "id": "q082",
+      "source": "negative",
+      "text": "What is the weather like today?",
+      "chosen": [],
+      "expected": [],
+      "acceptable": [],
+      "missed": [],
+      "leaks": [],
+      "documented_leaks": [],
+      "covered": true,
+      "exact": true,
+      "check": {
+        "path": "unmatched",
+        "keyword_path": "unmatched",
+        "keyword_rows": [],
+        "semantic_ids": [],
+        "semantic_rejected": [],
+        "agrees_with_keyword": true
+      }
+    },
+    {
+      "id": "q083",
+      "source": "negative",
+      "text": "Which eye is affected?",
+      "chosen": [
+        "_opening_presentation"
+      ],
+      "expected": [
+        "_opening_presentation"
+      ],
+      "acceptable": [],
+      "missed": [],
+      "leaks": [],
+      "documented_leaks": [],
+      "covered": true,
+      "exact": true,
+      "check": {
+        "path": "opening_presentation",
+        "keyword_path": "opening_presentation",
+        "keyword_rows": [],
+        "semantic_ids": [
+          "_opening_presentation"
+        ],
+        "semantic_rejected": [],
+        "agrees_with_keyword": true
+      }
+    },
+    {
+      "id": "q084",
+      "source": "negative",
+      "text": "What is his blood type?",
+      "chosen": [],
+      "expected": [],
+      "acceptable": [
+        "H5"
+      ],
+      "missed": [],
+      "leaks": [],
+      "documented_leaks": [],
+      "covered": true,
+      "exact": true,
+      "check": {
+        "path": "unmatched",
+        "keyword_path": "unmatched",
+        "keyword_rows": [],
+        "semantic_ids": [],
+        "semantic_rejected": [],
+        "agrees_with_keyword": true
+      }
+    },
+    {
+      "id": "q085",
+      "source": "negative",
+      "text": "Has he had a COVID vaccine?",
+      "chosen": [
+        "H9"
+      ],
+      "expected": [],
+      "acceptable": [
+        "H5"
+      ],
+      "missed": [],
+      "leaks": [
+        "H9"
+      ],
+      "documented_leaks": [],
+      "covered": true,
+      "exact": false,
+      "check": {
+        "path": "semantic",
+        "keyword_path": "unmatched",
+        "keyword_rows": [],
+        "semantic_ids": [
+          "H9"
+        ],
+        "semantic_rejected": [],
+        "agrees_with_keyword": false
+      }
+    },
+    {
+      "id": "q086",
+      "source": "monitoring",
+      "text": "How is his pain now?",
+      "chosen": [
+        "M1"
+      ],
+      "expected": [
+        "M1"
+      ],
+      "acceptable": [],
+      "missed": [],
+      "leaks": [],
+      "documented_leaks": [],
+      "covered": true,
+      "exact": true,
+      "check": {
+        "path": "semantic",
+        "keyword_path": "keyword",
+        "keyword_rows": [
+          "M1"
+        ],
+        "semantic_ids": [
+          "M1"
+        ],
+        "semantic_rejected": [],
+        "agrees_with_keyword": true
+      }
+    },
+    {
+      "id": "q087",
+      "source": "monitoring",
+      "text": "How does the cornea look at one week?",
+      "chosen": [
+        "M4"
+      ],
+      "expected": [
+        "M4"
+      ],
+      "acceptable": [
+        "M2"
+      ],
+      "missed": [],
+      "leaks": [],
+      "documented_leaks": [],
+      "covered": true,
+      "exact": true,
+      "check": {
+        "path": "semantic",
+        "keyword_path": "keyword",
+        "keyword_rows": [
+          "M4"
+        ],
+        "semantic_ids": [
+          "M4"
+        ],
+        "semantic_rejected": [],
+        "agrees_with_keyword": true
+      }
+    },
+    {
+      "id": "q088",
+      "source": "monitoring",
+      "text": "Vision at the one-week visit?",
+      "chosen": [
+        "M3"
+      ],
+      "expected": [
+        "M3"
+      ],
+      "acceptable": [
+        "M2"
+      ],
+      "missed": [],
+      "leaks": [],
+      "documented_leaks": [],
+      "covered": true,
+      "exact": true,
+      "check": {
+        "path": "semantic",
+        "keyword_path": "keyword",
+        "keyword_rows": [
+          "M3"
+        ],
+        "semantic_ids": [
+          "M3"
+        ],
+        "semantic_rejected": [],
+        "agrees_with_keyword": true
+      }
+    },
+    {
+      "id": "q089",
+      "source": "monitoring",
+      "text": "Any complications such as perforation over the next two weeks?",
+      "chosen": [
+        "M5"
+      ],
+      "expected": [
+        "M5"
+      ],
+      "acceptable": [],
+      "missed": [],
+      "leaks": [],
+      "documented_leaks": [],
+      "covered": true,
+      "exact": true,
+      "check": {
+        "path": "semantic",
+        "keyword_path": "keyword",
+        "keyword_rows": [
+          "M5"
+        ],
+        "semantic_ids": [
+          "M5"
+        ],
+        "semantic_rejected": [],
+        "agrees_with_keyword": true
+      }
+    },
+    {
+      "id": "q090",
+      "source": "monitoring",
+      "text": "Any recurrence at three months?",
+      "chosen": [
+        "M5",
+        "M6"
+      ],
+      "expected": [
+        "M6"
+      ],
+      "acceptable": [
+        "M5"
+      ],
+      "missed": [],
+      "leaks": [],
+      "documented_leaks": [],
+      "covered": true,
+      "exact": true,
+      "check": {
+        "path": "semantic",
+        "keyword_path": "keyword",
+        "keyword_rows": [
+          "M5",
+          "M6"
+        ],
+        "semantic_ids": [
+          "M5",
+          "M6"
+        ],
+        "semantic_rejected": [],
+        "agrees_with_keyword": true
+      }
+    },
+    {
+      "id": "q091",
+      "source": "monitoring",
+      "text": "What did the day 2 exam show?",
+      "chosen": [
+        "M2"
+      ],
+      "expected": [
+        "M2"
+      ],
+      "acceptable": [
+        "M1",
+        "M3",
+        "M4"
+      ],
+      "missed": [],
+      "leaks": [],
+      "documented_leaks": [],
+      "covered": true,
+      "exact": true,
+      "check": {
+        "path": "semantic",
+        "keyword_path": "keyword",
+        "keyword_rows": [
+          "M2"
+        ],
+        "semantic_ids": [
+          "M2"
+        ],
+        "semantic_rejected": [],
+        "agrees_with_keyword": true
+      }
+    },
+    {
+      "id": "q092",
+      "source": "monitoring",
+      "text": "Did the culture grow anything?",
+      "chosen": [
+        "I2"
+      ],
+      "expected": [
+        "I2"
+      ],
+      "acceptable": [],
+      "missed": [],
+      "leaks": [],
+      "documented_leaks": [],
+      "covered": true,
+      "exact": true,
+      "check": {
+        "path": "semantic",
+        "keyword_path": "keyword",
+        "keyword_rows": [
+          "I2"
+        ],
+        "semantic_ids": [
+          "I2"
+        ],
+        "semantic_rejected": [],
+        "agrees_with_keyword": true
+      }
+    },
+    {
+      "id": "q093",
+      "source": "monitoring",
+      "text": "What were the susceptibility results?",
+      "chosen": [
+        "I7"
+      ],
+      "expected": [
+        "I7"
+      ],
+      "acceptable": [],
+      "missed": [],
+      "leaks": [],
+      "documented_leaks": [],
+      "covered": true,
+      "exact": true,
+      "check": {
+        "path": "semantic",
+        "keyword_path": "keyword",
+        "keyword_rows": [
+          "I7"
+        ],
+        "semantic_ids": [
+          "I7"
+        ],
+        "semantic_rejected": [],
+        "agrees_with_keyword": true
+      }
+    },
+    {
+      "id": "q094",
+      "source": "monitoring",
+      "text": "Was PCR done?",
+      "chosen": [
+        "I6"
+      ],
+      "expected": [
+        "I6"
+      ],
+      "acceptable": [],
+      "missed": [],
+      "leaks": [],
+      "documented_leaks": [],
+      "covered": true,
+      "exact": true,
+      "check": {
+        "path": "semantic",
+        "keyword_path": "keyword",
+        "keyword_rows": [
+          "I6"
+        ],
+        "semantic_ids": [
+          "I6"
+        ],
+        "semantic_rejected": [],
+        "agrees_with_keyword": true
+      }
+    },
+    {
+      "id": "q095",
+      "source": "monitoring",
+      "text": "Is the infiltrate improving?",
+      "chosen": [
+        "M4"
+      ],
+      "expected": [
+        "M4"
+      ],
+      "acceptable": [
+        "M2"
+      ],
+      "missed": [],
+      "leaks": [],
+      "documented_leaks": [],
+      "covered": true,
+      "exact": true,
+      "check": {
+        "path": "semantic",
+        "keyword_path": "keyword",
+        "keyword_rows": [
+          "M4"
+        ],
+        "semantic_ids": [
+          "M4"
+        ],
+        "semantic_rejected": [],
+        "agrees_with_keyword": true
+      }
+    },
+    {
+      "id": "q096",
+      "source": "monitoring",
+      "text": "How is he feeling?",
+      "chosen": [
+        "M1"
+      ],
+      "expected": [
+        "M1"
+      ],
+      "acceptable": [],
+      "missed": [],
+      "leaks": [],
+      "documented_leaks": [],
+      "covered": true,
+      "exact": true,
+      "check": {
+        "path": "semantic",
+        "keyword_path": "keyword",
+        "keyword_rows": [
+          "M1"
+        ],
+        "semantic_ids": [
+          "M1"
+        ],
+        "semantic_rejected": [],
+        "agrees_with_keyword": true
+      }
+    },
+    {
+      "id": "q097",
+      "source": "monitoring",
+      "text": "Repeat slit lamp exam please.",
+      "chosen": [
+        "M4"
+      ],
+      "expected": [
+        "M4"
+      ],
+      "acceptable": [
+        "M2"
+      ],
+      "missed": [],
+      "leaks": [],
+      "documented_leaks": [],
+      "covered": true,
+      "exact": true,
+      "check": {
+        "path": "semantic",
+        "keyword_path": "keyword",
+        "keyword_rows": [
+          "M4"
+        ],
+        "semantic_ids": [
+          "M4"
+        ],
+        "semantic_rejected": [],
+        "agrees_with_keyword": true
+      }
+    },
+    {
+      "id": "q098",
+      "source": "monitoring",
+      "text": "Has the vision improved, and are there any new symptoms?",
+      "chosen": [
+        "M1",
+        "M3"
+      ],
+      "expected": [
+        "M3",
+        "M1"
+      ],
+      "acceptable": [
+        "M2"
+      ],
+      "missed": [],
+      "leaks": [],
+      "documented_leaks": [],
+      "covered": true,
+      "exact": true,
+      "check": {
+        "path": "semantic",
+        "keyword_path": "keyword",
+        "keyword_rows": [
+          "M1",
+          "M3"
+        ],
+        "semantic_ids": [
+          "M3",
+          "M1"
+        ],
+        "semantic_rejected": [],
+        "agrees_with_keyword": true
+      }
+    }
+  ],
+  "summary": {
+    "n": 98,
+    "coverage": 0.98,
+    "exact": 0.969,
+    "documented_leak_rate": 0.0,
+    "any_leak_rate": 0.01,
+    "by_source": {
+      "compound": {
+        "n": 14,
+        "coverage": 0.929,
+        "documented_leaks": 0
+      },
+      "monitoring": {
+        "n": 13,
+        "coverage": 1.0,
+        "documented_leaks": 0
+      },
+      "negative": {
+        "n": 7,
+        "coverage": 1.0,
+        "documented_leaks": 0
+      },
+      "probe_fresh": {
+        "n": 20,
+        "coverage": 0.95,
+        "documented_leaks": 0
+      },
+      "probe_tuned": {
+        "n": 32,
+        "coverage": 1.0,
+        "documented_leaks": 0
+      },
+      "terse": {
+        "n": 12,
+        "coverage": 1.0,
+        "documented_leaks": 0
+      }
+    }
+  },
+  "calls": [
+    {
+      "text": "How did the injury happen?",
+      "model": "claude-sonnet-5-5",
+      "effort": "high",
+      "attempt": 0,
+      "wall_s": 2.28,
+      "raw": "{\"rows\": [\"H1\"]}",
+      "ids": [
+        "H1"
+      ],
+      "rejected": [],
+      "is_error": false,
+      "cost_usd": 0.0058790000000000005,
+      "input_tokens": 2,
+      "output_tokens": 14,
+      "thinking_tokens": 0,
+      "resolved_models": [
+        "claude-sonnet-5-5"
+      ]
+    },
+    {
+      "text": "Was the eye rinsed afterwards?",
+      "model": "claude-sonnet-5-5",
+      "effort": "high",
+      "attempt": 0,
+      "wall_s": 2.37,
+      "raw": "{\"rows\": [\"H1b\"]}",
+      "ids": [
+        "H1b"
+      ],
+      "rejected": [],
+      "is_error": false,
+      "cost_usd": 0.0059039999999999995,
+      "input_tokens": 2,
+      "output_tokens": 15,
+      "thinking_tokens": 0,
+      "resolved_models": [
+        "claude-sonnet-5-5"
+      ]
+    },
+    {
+      "text": "What does he do for a living?",
+      "model": "claude-sonnet-5-5",
+      "effort": "high",
+      "attempt": 0,
+      "wall_s": 2.39,
+      "raw": "{\"rows\": [\"H2\"]}",
+      "ids": [
+        "H2"
+      ],
+      "rejected": [],
+      "is_error": false,
+      "cost_usd": 0.0058790000000000005,
+      "input_tokens": 2,
+      "output_tokens": 14,
+      "thinking_tokens": 0,
+      "resolved_models": [
+        "claude-sonnet-5-5"
+      ]
+    },
+    {
+      "text": "Any discharge?",
+      "model": "claude-sonnet-5-5",
+      "effort": "high",
+      "attempt": 0,
+      "wall_s": 2.65,
+      "raw": "{\"rows\": [\"H3a\"]}",
+      "ids": [
+        "H3a"
+      ],
+      "rejected": [],
+      "is_error": false,
+      "cost_usd": 0.005884,
+      "input_tokens": 2,
+      "output_tokens": 15,
+      "thinking_tokens": 0,
+      "resolved_models": [
+        "claude-sonnet-5-5"
+      ]
+    },
+    {
+      "text": "When did symptoms start?",
+      "model": "claude-sonnet-5-5",
+      "effort": "high",
+      "attempt": 0,
+      "wall_s": 2.23,
+      "raw": "{\"rows\": [\"H4\"]}",
+      "ids": [
+        "H4"
+      ],
+      "rejected": [],
+      "is_error": false,
+      "cost_usd": 0.0058790000000000005,
+      "input_tokens": 2,
+      "output_tokens": 14,
+      "thinking_tokens": 0,
+      "resolved_models": [
+        "claude-sonnet-5-5"
+      ]
+    },
+    {
+      "text": "Does he have diabetes or other medical problems?",
+      "model": "claude-sonnet-5-5",
+      "effort": "high",
+      "attempt": 0,
+      "wall_s": 2.2,
+      "raw": "{\"rows\": [\"H5\"]}",
+      "ids": [
+        "H5"
+      ],
+      "rejected": [],
+      "is_error": false,
+      "cost_usd": 0.005896500000000001,
+      "input_tokens": 2,
+      "output_tokens": 14,
+      "thinking_tokens": 0,
+      "resolved_models": [
+        "claude-sonnet-5-5"
+      ]
+    },
+    {
+      "text": "Is his vision affected?",
+      "model": "claude-sonnet-5-5",
+      "effort": "high",
+      "attempt": 0,
+      "wall_s": 2.36,
+      "raw": "{\"rows\": [\"H3b\"]}",
+      "ids": [
+        "H3b"
+      ],
+      "rejected": [],
+      "is_error": false,
+      "cost_usd": 0.005889,
+      "input_tokens": 2,
+      "output_tokens": 15,
+      "thinking_tokens": 0,
+      "resolved_models": [
+        "claude-sonnet-5-5"
+      ]
+    },
+    {
+      "text": "Is he immunocompromised?",
+      "model": "claude-sonnet-5-5",
+      "effort": "high",
+      "attempt": 0,
+      "wall_s": 2.35,
+      "raw": "{\"rows\": [\"H5a\"]}",
+      "ids": [
+        "H5a"
+      ],
+      "rejected": [],
+      "is_error": false,
+      "cost_usd": 0.005893999999999999,
+      "input_tokens": 2,
+      "output_tokens": 15,
+      "thinking_tokens": 0,
+      "resolved_models": [
+        "claude-sonnet-5-5"
+      ]
+    },
+    {
+      "text": "Any previous eye surgery?",
+      "model": "claude-sonnet-5-5",
+      "effort": "high",
+      "attempt": 0,
+      "wall_s": 2.01,
+      "raw": "{\"rows\": [\"H7\"]}",
+      "ids": [
+        "H7"
+      ],
+      "rejected": [],
+      "is_error": false,
+      "cost_usd": 0.0058839999999999995,
+      "input_tokens": 2,
+      "output_tokens": 14,
+      "thinking_tokens": 0,
+      "resolved_models": [
+        "claude-sonnet-5-5"
+      ]
+    },
+    {
+      "text": "Does he wear contacts?",
+      "model": "claude-sonnet-5-5",
+      "effort": "high",
+      "attempt": 0,
+      "wall_s": 2.05,
+      "raw": "{\"rows\": [\"H6\"]}",
+      "ids": [
+        "H6"
+      ],
+      "rejected": [],
+      "is_error": false,
+      "cost_usd": 0.0058815000000000004,
+      "input_tokens": 2,
+      "output_tokens": 14,
+      "thinking_tokens": 0,
+      "resolved_models": [
+        "claude-sonnet-5-5"
+      ]
+    },
+    {
+      "text": "Is he allergic to any medications?",
+      "model": "claude-sonnet-5-5",
+      "effort": "high",
+      "attempt": 0,
+      "wall_s": 2.32,
+      "raw": "{\"rows\": [\"H8\"]}",
+      "ids": [
+        "H8"
+      ],
+      "rejected": [],
+      "is_error": false,
+      "cost_usd": 0.0058865,
+      "input_tokens": 2,
+      "output_tokens": 14,
+      "thinking_tokens": 0,
+      "resolved_models": [
+        "claude-sonnet-5-5"
+      ]
+    },
+    {
+      "text": "What medications is he on?",
+      "model": "claude-sonnet-5-5",
+      "effort": "high",
+      "attempt": 0,
+      "wall_s": 2.05,
+      "raw": "{\"rows\": [\"H9\"]}",
+      "ids": [
+        "H9"
+      ],
+      "rejected": [],
+      "is_error": false,
+      "cost_usd": 0.0058765,
+      "input_tokens": 2,
+      "output_tokens": 14,
+      "thinking_tokens": 0,
+      "resolved_models": [
+        "claude-sonnet-5-5"
+      ]
+    },
+    {
+      "text": "Has he used any drops already?",
+      "model": "claude-sonnet-5-5",
+      "effort": "high",
+      "attempt": 0,
+      "wall_s": 2.32,
+      "raw": "{\"rows\": [\"H9\"]}",
+      "ids": [
+        "H9"
+      ],
+      "rejected": [],
+      "is_error": false,
+      "cost_usd": 0.0058815000000000004,
+      "input_tokens": 2,
+      "output_tokens": 14,
+      "thinking_tokens": 0,
+      "resolved_models": [
+        "claude-sonnet-5-5"
+      ]
+    },
+    {
+      "text": "Has he seen anyone else for this?",
+      "model": "claude-sonnet-5-5",
+      "effort": "high",
+      "attempt": 0,
+      "wall_s": 2.4,
+      "raw": "{\"rows\": [\"H10\"]}",
+      "ids": [
+        "H10"
+      ],
+      "rejected": [],
+      "is_error": false,
+      "cost_usd": 0.005889,
+      "input_tokens": 2,
+      "output_tokens": 14,
+      "thinking_tokens": 0,
+      "resolved_models": [
+        "claude-sonnet-5-5"
+      ]
+    },
+    {
+      "text": "Can you describe the corneal ulcer?",
+      "model": "claude-sonnet-5-5",
+      "effort": "high",
+      "attempt": 0,
+      "wall_s": 2.12,
+      "raw": "{\"rows\": [\"E2c\"]}",
+      "ids": [
+        "E2c"
+      ],
+      "rejected": [],
+      "is_error": false,
+      "cost_usd": 0.0059039999999999995,
+      "input_tokens": 2,
+      "output_tokens": 15,
+      "thinking_tokens": 0,
+      "resolved_models": [
+        "claude-sonnet-5-5"
+      ]
+    },
+    {
+      "text": "What is his visual acuity?",
+      "model": "claude-sonnet-5-5",
+      "effort": "high",
+      "attempt": 0,
+      "wall_s": 2.26,
+      "raw": "{\"rows\": [\"E1\"]}",
+      "ids": [
+        "E1"
+      ],
+      "rejected": [],
+      "is_error": false,
+      "cost_usd": 0.0058815000000000004,
+      "input_tokens": 2,
+      "output_tokens": 14,
+      "thinking_tokens": 0,
+      "resolved_models": [
+        "claude-sonnet-5-5"
+      ]
+    },
+    {
+      "text": "How big is the ulcer?",
+      "model": "claude-sonnet-5-5",
+      "effort": "high",
+      "attempt": 0,
+      "wall_s": 2.22,
+      "raw": "{\"rows\": [\"E2c\"]}",
+      "ids": [
+        "E2c"
+      ],
+      "rejected": [],
+      "is_error": false,
+      "cost_usd": 0.0058915,
+      "input_tokens": 2,
+      "output_tokens": 15,
+      "thinking_tokens": 0,
+      "resolved_models": [
+        "claude-sonnet-5-5"
+      ]
+    },
+    {
+      "text": "Is there a hypopyon?",
+      "model": "claude-sonnet-5-5",
+      "effort": "high",
+      "attempt": 0,
+      "wall_s": 2.14,
+      "raw": "{\"rows\": [\"E3\"]}",
+      "ids": [
+        "E3"
+      ],
+      "rejected": [],
+      "is_error": false,
+      "cost_usd": 0.0058839999999999995,
+      "input_tokens": 2,
+      "output_tokens": 14,
+      "thinking_tokens": 0,
+      "resolved_models": [
+        "claude-sonnet-5-5"
+      ]
+    },
+    {
+      "text": "What is the eye pressure?",
+      "model": "claude-sonnet-5-5",
+      "effort": "high",
+      "attempt": 0,
+      "wall_s": 2.04,
+      "raw": "{\"rows\": [\"E5\"]}",
+      "ids": [
+        "E5"
+      ],
+      "rejected": [],
+      "is_error": false,
+      "cost_usd": 0.0058815000000000004,
+      "input_tokens": 2,
+      "output_tokens": 14,
+      "thinking_tokens": 0,
+      "resolved_models": [
+        "claude-sonnet-5-5"
+      ]
+    },
+    {
+      "text": "Is the cornea numb?",
+      "model": "claude-sonnet-5-5",
+      "effort": "high",
+      "attempt": 0,
+      "wall_s": 2.05,
+      "raw": "{\"rows\": [\"E6\"]}",
+      "ids": [
+        "E6"
+      ],
+      "rejected": [],
+      "is_error": false,
+      "cost_usd": 0.0058815000000000004,
+      "input_tokens": 2,
+      "output_tokens": 14,
+      "thinking_tokens": 0,
+      "resolved_models": [
+        "claude-sonnet-5-5"
+      ]
+    },
+    {
+      "text": "Is the other eye normal?",
+      "model": "claude-sonnet-5-5",
+      "effort": "high",
+      "attempt": 0,
+      "wall_s": 2.13,
+      "raw": "{\"rows\": [\"E2f\"]}",
+      "ids": [
+        "E2f"
+      ],
+      "rejected": [],
+      "is_error": false,
+      "cost_usd": 0.0058915,
+      "input_tokens": 2,
+      "output_tokens": 15,
+      "thinking_tokens": 0,
+      "resolved_models": [
+        "claude-sonnet-5-5"
+      ]
+    },
+    {
+      "text": "What did the gram stain show?",
+      "model": "claude-sonnet-5-5",
+      "effort": "high",
+      "attempt": 0,
+      "wall_s": 2.11,
+      "raw": "{\"rows\": [\"I4\"]}",
+      "ids": [
+        "I4"
+      ],
+      "rejected": [],
+      "is_error": false,
+      "cost_usd": 0.0058815000000000004,
+      "input_tokens": 2,
+      "output_tokens": 14,
+      "thinking_tokens": 0,
+      "resolved_models": [
+        "claude-sonnet-5-5"
+      ]
+    },
+    {
+      "text": "Any growth on culture?",
+      "model": "claude-sonnet-5-5",
+      "effort": "high",
+      "attempt": 0,
+      "wall_s": 2.13,
+      "raw": "{\"rows\": [\"I2\"]}",
+      "ids": [
+        "I2"
+      ],
+      "rejected": [],
+      "is_error": false,
+      "cost_usd": 0.0058790000000000005,
+      "input_tokens": 2,
+      "output_tokens": 14,
+      "thinking_tokens": 0,
+      "resolved_models": [
+        "claude-sonnet-5-5"
+      ]
+    },
+    {
+      "text": "What organism was identified?",
+      "model": "claude-sonnet-5-5",
+      "effort": "high",
+      "attempt": 0,
+      "wall_s": 2.1,
+      "raw": "{\"rows\": [\"I5\"]}",
+      "ids": [
+        "I5"
+      ],
+      "rejected": [],
+      "is_error": false,
+      "cost_usd": 0.0058765,
+      "input_tokens": 2,
+      "output_tokens": 14,
+      "thinking_tokens": 0,
+      "resolved_models": [
+        "claude-sonnet-5-5"
+      ]
+    },
+    {
+      "text": "Any fungal elements?",
+      "model": "claude-sonnet-5-5",
+      "effort": "high",
+      "attempt": 0,
+      "wall_s": 2.1,
+      "raw": "{\"rows\": [\"I8\"]}",
+      "ids": [
+        "I8"
+      ],
+      "rejected": [],
+      "is_error": false,
+      "cost_usd": 0.0058790000000000005,
+      "input_tokens": 2,
+      "output_tokens": 14,
+      "thinking_tokens": 0,
+      "resolved_models": [
+        "claude-sonnet-5-5"
+      ]
+    },
+    {
+      "text": "Was the shrimp spine retained in the eye?",
+      "model": "claude-sonnet-5-5",
+      "effort": "high",
+      "attempt": 0,
+      "wall_s": 2.07,
+      "raw": "{\"rows\": [\"H1a\"]}",
+      "ids": [
+        "H1a"
+      ],
+      "rejected": [],
+      "is_error": false,
+      "cost_usd": 0.005908999999999999,
+      "input_tokens": 2,
+      "output_tokens": 15,
+      "thinking_tokens": 0,
+      "resolved_models": [
+        "claude-sonnet-5-5"
+      ]
+    },
+    {
+      "text": "Was a KOH prep done?",
+      "model": "claude-sonnet-5-5",
+      "effort": "high",
+      "attempt": 0,
+      "wall_s": 2.15,
+      "raw": "{\"rows\": [\"I8\"]}",
+      "ids": [
+        "I8"
+      ],
+      "rejected": [],
+      "is_error": false,
+      "cost_usd": 0.0058839999999999995,
+      "input_tokens": 2,
+      "output_tokens": 14,
+      "thinking_tokens": 0,
+      "resolved_models": [
+        "claude-sonnet-5-5"
+      ]
+    },
+    {
+      "text": "Was sensitivity testing done?",
+      "model": "claude-sonnet-5-5",
+      "effort": "high",
+      "attempt": 0,
+      "wall_s": 2.16,
+      "raw": "{\"rows\": [\"I7\"]}",
+      "ids": [
+        "I7"
+      ],
+      "rejected": [],
+      "is_error": false,
+      "cost_usd": 0.0058865,
+      "input_tokens": 2,
+      "output_tokens": 14,
+      "thinking_tokens": 0,
+      "resolved_models": [
+        "claude-sonnet-5-5"
+      ]
+    },
+    {
+      "text": "How old is he?",
+      "model": "claude-sonnet-5-5",
+      "effort": "high",
+      "attempt": 0,
+      "wall_s": 2.14,
+      "raw": "{\"rows\": [\"_opening_presentation\"]}",
+      "ids": [
+        "_opening_presentation"
+      ],
+      "rejected": [],
+      "is_error": false,
+      "cost_usd": 0.0059215,
+      "input_tokens": 2,
+      "output_tokens": 19,
+      "thinking_tokens": 0,
+      "resolved_models": [
+        "claude-sonnet-5-5"
+      ]
+    },
+    {
+      "text": "Any eyelid swelling?",
+      "model": "claude-sonnet-5-5",
+      "effort": "high",
+      "attempt": 0,
+      "wall_s": 2.21,
+      "raw": "{\"rows\": [\"E8\"]}",
+      "ids": [
+        "E8"
+      ],
+      "rejected": [],
+      "is_error": false,
+      "cost_usd": 0.0058839999999999995,
+      "input_tokens": 2,
+      "output_tokens": 14,
+      "thinking_tokens": 0,
+      "resolved_models": [
+        "claude-sonnet-5-5"
+      ]
+    },
+    {
+      "text": "Is he febrile?",
+      "model": "claude-sonnet-5-5",
+      "effort": "high",
+      "attempt": 0,
+      "wall_s": 2.23,
+      "raw": "{\"rows\": [\"H5b\"]}",
+      "ids": [
+        "H5b"
+      ],
+      "rejected": [],
+      "is_error": false,
+      "cost_usd": 0.005886499999999999,
+      "input_tokens": 2,
+      "output_tokens": 15,
+      "thinking_tokens": 0,
+      "resolved_models": [
+        "claude-sonnet-5-5"
+      ]
+    },
+    {
+      "text": "Did he handle seawater or fish?",
+      "model": "claude-sonnet-5-5",
+      "effort": "high",
+      "attempt": 0,
+      "wall_s": 2.52,
+      "raw": "{\"rows\": [\"H2a\"]}",
+      "ids": [
+        "H2a"
+      ],
+      "rejected": [],
+      "is_error": false,
+      "cost_usd": 0.005899,
+      "input_tokens": 2,
+      "output_tokens": 15,
+      "thinking_tokens": 0,
+      "resolved_models": [
+        "claude-sonnet-5-5"
+      ]
+    },
+    {
+      "text": "What exactly poked his eye?",
+      "model": "claude-sonnet-5-5",
+      "effort": "high",
+      "attempt": 0,
+      "wall_s": 2.26,
+      "raw": "{\"rows\": [\"H1\"]}",
+      "ids": [
+        "H1"
+      ],
+      "rejected": [],
+      "is_error": false,
+      "cost_usd": 0.0058839999999999995,
+      "input_tokens": 2,
+      "output_tokens": 14,
+      "thinking_tokens": 0,
+      "resolved_models": [
+        "claude-sonnet-5-5"
+      ]
+    },
+    {
+      "text": "Is he on any blood thinners or steroids?",
+      "model": "claude-sonnet-5-5",
+      "effort": "high",
+      "attempt": 0,
+      "wall_s": 2.21,
+      "raw": "{\"rows\": [\"H9\", \"H5a\"]}",
+      "ids": [
+        "H9",
+        "H5a"
+      ],
+      "rejected": [],
+      "is_error": false,
+      "cost_usd": 0.0059465,
+      "input_tokens": 2,
+      "output_tokens": 19,
+      "thinking_tokens": 0,
+      "resolved_models": [
+        "claude-sonnet-5-5"
+      ]
+    },
+    {
+      "text": "Has he had this problem before?",
+      "model": "claude-sonnet-5-5",
+      "effort": "high",
+      "attempt": 0,
+      "wall_s": 2.28,
+      "raw": "{\"rows\": [\"H7\"]}",
+      "ids": [
+        "H7"
+      ],
+      "rejected": [],
+      "is_error": false,
+      "cost_usd": 0.0058815000000000004,
+      "input_tokens": 2,
+      "output_tokens": 14,
+      "thinking_tokens": 0,
+      "resolved_models": [
+        "claude-sonnet-5-5"
+      ]
+    },
+    {
+      "text": "Does he have any drug allergies?",
+      "model": "claude-sonnet-5-5",
+      "effort": "high",
+      "attempt": 0,
+      "wall_s": 2.05,
+      "raw": "{\"rows\": [\"H8\"]}",
+      "ids": [
+        "H8"
+      ],
+      "rejected": [],
+      "is_error": false,
+      "cost_usd": 0.0058865,
+      "input_tokens": 2,
+      "output_tokens": 14,
+      "thinking_tokens": 0,
+      "resolved_models": [
+        "claude-sonnet-5-5"
+      ]
+    },
+    {
+      "text": "Is the vision blurry?",
+      "model": "claude-sonnet-5-5",
+      "effort": "high",
+      "attempt": 0,
+      "wall_s": 2.01,
+      "raw": "{\"rows\": [\"H3b\"]}",
+      "ids": [
+        "H3b"
+      ],
+      "rejected": [],
+      "is_error": false,
+      "cost_usd": 0.0058915,
+      "input_tokens": 2,
+      "output_tokens": 15,
+      "thinking_tokens": 0,
+      "resolved_models": [
+        "claude-sonnet-5-5"
+      ]
+    },
+    {
+      "text": "Any history of herpes in the eye?",
+      "model": "claude-sonnet-5-5",
+      "effort": "high",
+      "attempt": 0,
+      "wall_s": 2.1,
+      "raw": "{\"rows\": [\"H7\"]}",
+      "ids": [
+        "H7"
+      ],
+      "rejected": [],
+      "is_error": false,
+      "cost_usd": 0.005889,
+      "input_tokens": 2,
+      "output_tokens": 14,
+      "thinking_tokens": 0,
+      "resolved_models": [
+        "claude-sonnet-5-5"
+      ]
+    },
+    {
+      "text": "Has it been getting worse since yesterday?",
+      "model": "claude-sonnet-5-5",
+      "effort": "high",
+      "attempt": 0,
+      "wall_s": 1.99,
+      "raw": "{\"rows\": [\"H4\"]}",
+      "ids": [
+        "H4"
+      ],
+      "rejected": [],
+      "is_error": false,
+      "cost_usd": 0.005894,
+      "input_tokens": 2,
+      "output_tokens": 14,
+      "thinking_tokens": 0,
+      "resolved_models": [
+        "claude-sonnet-5-5"
+      ]
+    },
+    {
+      "text": "How severe is the pain?",
+      "model": "claude-sonnet-5-5",
+      "effort": "high",
+      "attempt": 0,
+      "wall_s": 2.12,
+      "raw": "{\"rows\": [\"H3\"]}",
+      "ids": [
+        "H3"
+      ],
+      "rejected": [],
+      "is_error": false,
+      "cost_usd": 0.0058790000000000005,
+      "input_tokens": 2,
+      "output_tokens": 14,
+      "thinking_tokens": 0,
+      "resolved_models": [
+        "claude-sonnet-5-5"
+      ]
+    },
+    {
+      "text": "Did he try anything at home for it?",
+      "model": "claude-sonnet-5-5",
+      "effort": "high",
+      "attempt": 0,
+      "wall_s": 2.17,
+      "raw": "{\"rows\": [\"H9\"]}",
+      "ids": [
+        "H9"
+      ],
+      "rejected": [],
+      "is_error": false,
+      "cost_usd": 0.0058865,
+      "input_tokens": 2,
+      "output_tokens": 14,
+      "thinking_tokens": 0,
+      "resolved_models": [
+        "claude-sonnet-5-5"
+      ]
+    },
+    {
+      "text": "What is his job?",
+      "model": "claude-sonnet-5-5",
+      "effort": "high",
+      "attempt": 0,
+      "wall_s": 2.46,
+      "raw": "{\"rows\": [\"H2\"]}",
+      "ids": [
+        "H2"
+      ],
+      "rejected": [],
+      "is_error": false,
+      "cost_usd": 0.0058715,
+      "input_tokens": 2,
+      "output_tokens": 14,
+      "thinking_tokens": 0,
+      "resolved_models": [
+        "claude-sonnet-5-5"
+      ]
+    },
+    {
+      "text": "Does the cornea stain with fluorescein?",
+      "model": "claude-sonnet-5-5",
+      "effort": "high",
+      "attempt": 0,
+      "wall_s": 2.38,
+      "raw": "{\"rows\": [\"E2b\"]}",
+      "ids": [
+        "E2b"
+      ],
+      "rejected": [],
+      "is_error": false,
+      "cost_usd": 0.0059065,
+      "input_tokens": 2,
+      "output_tokens": 15,
+      "thinking_tokens": 0,
+      "resolved_models": [
+        "claude-sonnet-5-5"
+      ]
+    },
+    {
+      "text": "Please describe the cornea on slit-lamp examination.",
+      "model": "claude-sonnet-5-5",
+      "effort": "high",
+      "attempt": 0,
+      "wall_s": 2.75,
+      "raw": "{\"rows\": [\"E2\"]}",
+      "ids": [
+        "E2"
+      ],
+      "rejected": [],
+      "is_error": false,
+      "cost_usd": 0.005904,
+      "input_tokens": 2,
+      "output_tokens": 14,
+      "thinking_tokens": 0,
+      "resolved_models": [
+        "claude-sonnet-5-5"
+      ]
+    },
+    {
+      "text": "Is there any inflammation in the anterior chamber?",
+      "model": "claude-sonnet-5-5",
+      "effort": "high",
+      "attempt": 0,
+      "wall_s": 2.23,
+      "raw": "{\"rows\": [\"E3\"]}",
+      "ids": [
+        "E3"
+      ],
+      "rejected": [],
+      "is_error": false,
+      "cost_usd": 0.0059015,
+      "input_tokens": 2,
+      "output_tokens": 14,
+      "thinking_tokens": 0,
+      "resolved_models": [
+        "claude-sonnet-5-5"
+      ]
+    },
+    {
+      "text": "Can you check the back of the eye?",
+      "model": "claude-sonnet-5-5",
+      "effort": "high",
+      "attempt": 0,
+      "wall_s": 1.95,
+      "raw": "{\"rows\": [\"E4\"]}",
+      "ids": [
+        "E4"
+      ],
+      "rejected": [],
+      "is_error": false,
+      "cost_usd": 0.0058865,
+      "input_tokens": 2,
+      "output_tokens": 14,
+      "thinking_tokens": 0,
+      "resolved_models": [
+        "claude-sonnet-5-5"
+      ]
+    },
+    {
+      "text": "What did the corneal scrapings show under the microscope?",
+      "model": "claude-sonnet-5-5",
+      "effort": "high",
+      "attempt": 0,
+      "wall_s": 2.05,
+      "raw": "{\"rows\": [\"I4\"]}",
+      "ids": [
+        "I4"
+      ],
+      "rejected": [],
+      "is_error": false,
+      "cost_usd": 0.0059015,
+      "input_tokens": 2,
+      "output_tokens": 14,
+      "thinking_tokens": 0,
+      "resolved_models": [
+        "claude-sonnet-5-5"
+      ]
+    },
+    {
+      "text": "Which bacteria grew?",
+      "model": "claude-sonnet-5-5",
+      "effort": "high",
+      "attempt": 0,
+      "wall_s": 1.93,
+      "raw": "{\"rows\": [\"I2\"]}",
+      "ids": [
+        "I2"
+      ],
+      "rejected": [],
+      "is_error": false,
+      "cost_usd": 0.0058815000000000004,
+      "input_tokens": 2,
+      "output_tokens": 14,
+      "thinking_tokens": 0,
+      "resolved_models": [
+        "claude-sonnet-5-5"
+      ]
+    },
+    {
+      "text": "Any signs of Acanthamoeba?",
+      "model": "claude-sonnet-5-5",
+      "effort": "high",
+      "attempt": 0,
+      "wall_s": 2.09,
+      "raw": "{\"rows\": [\"I10\"]}",
+      "ids": [
+        "I10"
+      ],
+      "rejected": [],
+      "is_error": false,
+      "cost_usd": 0.005894,
+      "input_tokens": 2,
+      "output_tokens": 14,
+      "thinking_tokens": 0,
+      "resolved_models": [
+        "claude-sonnet-5-5"
+      ]
+    },
+    {
+      "text": "Does he drink alcohol?",
+      "model": "claude-sonnet-5-5",
+      "effort": "high",
+      "attempt": 0,
+      "wall_s": 2.2,
+      "raw": "{\"rows\": [\"H11\"]}",
+      "ids": [
+        "H11"
+      ],
+      "rejected": [],
+      "is_error": false,
+      "cost_usd": 0.0058839999999999995,
+      "input_tokens": 2,
+      "output_tokens": 14,
+      "thinking_tokens": 0,
+      "resolved_models": [
+        "claude-sonnet-5-5"
+      ]
+    },
+    {
+      "text": "Was the isolate tested for antibiotic resistance?",
+      "model": "claude-sonnet-5-5",
+      "effort": "high",
+      "attempt": 0,
+      "wall_s": 2.48,
+      "raw": "{\"rows\": [\"I7\"]}",
+      "ids": [
+        "I7"
+      ],
+      "rejected": [],
+      "is_error": false,
+      "cost_usd": 0.005904,
+      "input_tokens": 2,
+      "output_tokens": 14,
+      "thinking_tokens": 0,
+      "resolved_models": [
+        "claude-sonnet-5-5"
+      ]
+    },
+    {
+      "text": "Is he diabetic?",
+      "model": "claude-sonnet-5-5",
+      "effort": "high",
+      "attempt": 0,
+      "wall_s": 2.36,
+      "raw": "{\"rows\": [\"H5\"]}",
+      "ids": [
+        "H5"
+      ],
+      "rejected": [],
+      "is_error": false,
+      "cost_usd": 0.0058790000000000005,
+      "input_tokens": 2,
+      "output_tokens": 14,
+      "thinking_tokens": 0,
+      "resolved_models": [
+        "claude-sonnet-5-5"
+      ]
+    },
+    {
+      "text": "Please describe the slit-lamp findings: size and location of the infiltrate, the epithelial defect, any satellite lesions or thinning, and the anterior chamber reaction.",
+      "model": "claude-sonnet-5-5",
+      "effort": "high",
+      "attempt": 0,
+      "wall_s": 2.27,
+      "raw": "{\"rows\": [\"E2c\", \"E2b\", \"E2e\", \"E3\"]}",
+      "ids": [
+        "E2c",
+        "E2b",
+        "E2e",
+        "E3"
+      ],
+      "rejected": [],
+      "is_error": false,
+      "cost_usd": 0.0061515,
+      "input_tokens": 2,
+      "output_tokens": 29,
+      "thinking_tokens": 0,
+      "resolved_models": [
+        "claude-sonnet-5-5"
+      ]
+    },
+    {
+      "text": "What was the mechanism of injury, was any foreign body retained, and was any first aid or rinsing done?",
+      "model": "claude-sonnet-5-5",
+      "effort": "high",
+      "attempt": 0,
+      "wall_s": 2.03,
+      "raw": "{\"rows\": [\"H1\", \"H1a\", \"H1b\"]}",
+      "ids": [
+        "H1",
+        "H1a",
+        "H1b"
+      ],
+      "rejected": [],
+      "is_error": false,
+      "cost_usd": 0.0060415,
+      "input_tokens": 2,
+      "output_tokens": 24,
+      "thinking_tokens": 0,
+      "resolved_models": [
+        "claude-sonnet-5-5"
+      ]
+    },
+    {
+      "text": "Can you tell me about his occupation, any water or marine exposure, and contact lens use?",
+      "model": "claude-sonnet-5-5",
+      "effort": "high",
+      "attempt": 0,
+      "wall_s": 2.17,
+      "raw": "{\"rows\": [\"H2\", \"H2a\", \"H6\"]}",
+      "ids": [
+        "H2",
+        "H2a",
+        "H6"
+      ],
+      "rejected": [],
+      "is_error": false,
+      "cost_usd": 0.006019,
+      "input_tokens": 2,
+      "output_tokens": 23,
+      "thinking_tokens": 0,
+      "resolved_models": [
+        "claude-sonnet-5-5"
+      ]
+    },
+    {
+      "text": "Past ocular history, systemic conditions including diabetes or immunosuppression, current medications, and drug allergies?",
+      "model": "claude-sonnet-5-5",
+      "effort": "high",
+      "attempt": 0,
+      "wall_s": 2.14,
+      "raw": "{\"rows\": [\"H7\", \"H5\", \"H5a\", \"H9\", \"H8\"]}",
+      "ids": [
+        "H7",
+        "H5",
+        "H5a",
+        "H9",
+        "H8"
+      ],
+      "rejected": [],
+      "is_error": false,
+      "cost_usd": 0.0061215,
+      "input_tokens": 2,
+      "output_tokens": 31,
+      "thinking_tokens": 0,
+      "resolved_models": [
+        "claude-sonnet-5-5"
+      ]
+    },
+    {
+      "text": "Is there any posterior segment involvement or signs of endophthalmitis on dilated exam?",
+      "model": "claude-sonnet-5-5",
+      "effort": "high",
+      "attempt": 0,
+      "wall_s": 1.99,
+      "raw": "{\"rows\": [\"E4\"]}",
+      "ids": [
+        "E4"
+      ],
+      "rejected": [],
+      "is_error": false,
+      "cost_usd": 0.005934,
+      "input_tokens": 2,
+      "output_tokens": 14,
+      "thinking_tokens": 0,
+      "resolved_models": [
+        "claude-sonnet-5-5"
+      ]
+    },
+    {
+      "text": "What were the Gram stain and culture results, and was susceptibility testing performed?",
+      "model": "claude-sonnet-5-5",
+      "effort": "high",
+      "attempt": 0,
+      "wall_s": 2.23,
+      "raw": "{\"rows\": [\"I4\", \"I2\", \"I7\"]}",
+      "ids": [
+        "I4",
+        "I2",
+        "I7"
+      ],
+      "rejected": [],
+      "is_error": false,
+      "cost_usd": 0.006001500000000001,
+      "input_tokens": 2,
+      "output_tokens": 22,
+      "thinking_tokens": 0,
+      "resolved_models": [
+        "claude-sonnet-5-5"
+      ]
+    },
+    {
+      "text": "Visual acuity in both eyes and intraocular pressure, please.",
+      "model": "claude-sonnet-5-5",
+      "effort": "high",
+      "attempt": 0,
+      "wall_s": 2.3,
+      "raw": "{\"rows\": [\"E1\", \"E5\"]}",
+      "ids": [
+        "E1",
+        "E5"
+      ],
+      "rejected": [],
+      "is_error": false,
+      "cost_usd": 0.005954000000000001,
+      "input_tokens": 2,
+      "output_tokens": 18,
+      "thinking_tokens": 0,
+      "resolved_models": [
+        "claude-sonnet-5-5"
+      ]
+    },
+    {
+      "text": "Was corneal sensation tested, and was any imaging such as anterior segment OCT obtained?",
+      "model": "claude-sonnet-5-5",
+      "effort": "high",
+      "attempt": 0,
+      "wall_s": 2.11,
+      "raw": "{\"rows\": [\"E6\", \"E9\"]}",
+      "ids": [
+        "E6",
+        "E9"
+      ],
+      "rejected": [],
+      "is_error": false,
+      "cost_usd": 0.0059765,
+      "input_tokens": 2,
+      "output_tokens": 18,
+      "thinking_tokens": 0,
+      "resolved_models": [
+        "claude-sonnet-5-5"
+      ]
+    },
+    {
+      "text": "Did he have any fever, gastrointestinal symptoms, or recent raw seafood consumption?",
+      "model": "claude-sonnet-5-5",
+      "effort": "high",
+      "attempt": 0,
+      "wall_s": 2.06,
+      "raw": "{\"rows\": [\"H5b\", \"H5c\"]}",
+      "ids": [
+        "H5b",
+        "H5c"
+      ],
+      "rejected": [],
+      "is_error": false,
+      "cost_usd": 0.005999000000000001,
+      "input_tokens": 2,
+      "output_tokens": 20,
+      "thinking_tokens": 0,
+      "resolved_models": [
+        "claude-sonnet-5-5"
+      ]
+    },
+    {
+      "text": "Were KOH or calcofluor white stains done, and was the specimen plated on Sabouraud agar?",
+      "model": "claude-sonnet-5-5",
+      "effort": "high",
+      "attempt": 0,
+      "wall_s": 2.1,
+      "raw": "{\"rows\": [\"I8\"]}",
+      "ids": [
+        "I8"
+      ],
+      "rejected": [],
+      "is_error": false,
+      "cost_usd": 0.005944,
+      "input_tokens": 2,
+      "output_tokens": 14,
+      "thinking_tokens": 0,
+      "resolved_models": [
+        "claude-sonnet-5-5"
+      ]
+    },
+    {
+      "text": "Besides pain and redness, any photophobia, tearing, discharge or reduced vision?",
+      "model": "claude-sonnet-5-5",
+      "effort": "high",
+      "attempt": 0,
+      "wall_s": 2.12,
+      "raw": "{\"rows\": [\"H3\", \"H3a\", \"H3b\"]}",
+      "ids": [
+        "H3",
+        "H3a",
+        "H3b"
+      ],
+      "rejected": [],
+      "is_error": false,
+      "cost_usd": 0.0060314999999999995,
+      "input_tokens": 2,
+      "output_tokens": 24,
+      "thinking_tokens": 0,
+      "resolved_models": [
+        "claude-sonnet-5-5"
+      ]
+    },
+    {
+      "text": "Was the organism confirmed by biochemical or molecular methods, and what serotype was it?",
+      "model": "claude-sonnet-5-5",
+      "effort": "high",
+      "attempt": 0,
+      "wall_s": 1.98,
+      "raw": "{\"rows\": [\"I5\", \"I6\", \"I3\"]}",
+      "ids": [
+        "I5",
+        "I6",
+        "I3"
+      ],
+      "rejected": [],
+      "is_error": false,
+      "cost_usd": 0.0060114999999999995,
+      "input_tokens": 2,
+      "output_tokens": 22,
+      "thinking_tokens": 0,
+      "resolved_models": [
+        "claude-sonnet-5-5"
+      ]
+    },
+    {
+      "text": "How deep is the infiltrate, and is there any thinning or risk of perforation?",
+      "model": "claude-sonnet-5-5",
+      "effort": "high",
+      "attempt": 0,
+      "wall_s": 3.13,
+      "raw": "{\"rows\": [\"E2e\"]}",
+      "ids": [
+        "E2e"
+      ],
+      "rejected": [],
+      "is_error": false,
+      "cost_usd": 0.005933999999999999,
+      "input_tokens": 2,
+      "output_tokens": 15,
+      "thinking_tokens": 0,
+      "resolved_models": [
+        "claude-sonnet-5-5"
+      ]
+    },
+    {
+      "text": "CL wear?",
+      "model": "claude-sonnet-5-5",
+      "effort": "high",
+      "attempt": 0,
+      "wall_s": 3.01,
+      "raw": "{\"rows\": [\"H6\"]}",
+      "ids": [
+        "H6"
+      ],
+      "rejected": [],
+      "is_error": false,
+      "cost_usd": 0.0058715,
+      "input_tokens": 2,
+      "output_tokens": 14,
+      "thinking_tokens": 0,
+      "resolved_models": [
+        "claude-sonnet-5-5"
+      ]
+    },
+    {
+      "text": "Any conjunctival injection or chemosis, and is there corneal edema with Descemet folds?",
+      "model": "claude-sonnet-5-5",
+      "effort": "high",
+      "attempt": 0,
+      "wall_s": 3.33,
+      "raw": "{\"rows\": [\"E2a\", \"E2d\"]}",
+      "ids": [
+        "E2a",
+        "E2d"
+      ],
+      "rejected": [],
+      "is_error": false,
+      "cost_usd": 0.0059965,
+      "input_tokens": 2,
+      "output_tokens": 20,
+      "thinking_tokens": 0,
+      "resolved_models": [
+        "claude-sonnet-5-5"
+      ]
+    },
+    {
+      "text": "Trauma?",
+      "model": "claude-sonnet-5-5",
+      "effort": "high",
+      "attempt": 0,
+      "wall_s": 3.43,
+      "raw": "{\"rows\": [\"H1\"]}",
+      "ids": [
+        "H1"
+      ],
+      "rejected": [],
+      "is_error": false,
+      "cost_usd": 0.0058715,
+      "input_tokens": 2,
+      "output_tokens": 14,
+      "thinking_tokens": 0,
+      "resolved_models": [
+        "claude-sonnet-5-5"
+      ]
+    },
+    {
+      "text": "Allergies/meds?",
+      "model": "claude-sonnet-5-5",
+      "effort": "high",
+      "attempt": 0,
+      "wall_s": 2.1,
+      "raw": "{\"rows\": [\"H8\", \"H9\"]}",
+      "ids": [
+        "H8",
+        "H9"
+      ],
+      "rejected": [],
+      "is_error": false,
+      "cost_usd": 0.005919000000000001,
+      "input_tokens": 2,
+      "output_tokens": 18,
+      "thinking_tokens": 0,
+      "resolved_models": [
+        "claude-sonnet-5-5"
+      ]
+    },
+    {
+      "text": "IOP?",
+      "model": "claude-sonnet-5-5",
+      "effort": "high",
+      "attempt": 0,
+      "wall_s": 1.97,
+      "raw": "{\"rows\": [\"E5\"]}",
+      "ids": [
+        "E5"
+      ],
+      "rejected": [],
+      "is_error": false,
+      "cost_usd": 0.005869,
+      "input_tokens": 2,
+      "output_tokens": 14,
+      "thinking_tokens": 0,
+      "resolved_models": [
+        "claude-sonnet-5-5"
+      ]
+    },
+    {
+      "text": "VA?",
+      "model": "claude-sonnet-5-5",
+      "effort": "high",
+      "attempt": 0,
+      "wall_s": 2.06,
+      "raw": "{\"rows\": [\"E1\"]}",
+      "ids": [
+        "E1"
+      ],
+      "rejected": [],
+      "is_error": false,
+      "cost_usd": 0.005866499999999999,
+      "input_tokens": 2,
+      "output_tokens": 14,
+      "thinking_tokens": 0,
+      "resolved_models": [
+        "claude-sonnet-5-5"
+      ]
+    },
+    {
+      "text": "Cultures?",
+      "model": "claude-sonnet-5-5",
+      "effort": "high",
+      "attempt": 0,
+      "wall_s": 2.07,
+      "raw": "{\"rows\": [\"I2\"]}",
+      "ids": [
+        "I2"
+      ],
+      "rejected": [],
+      "is_error": false,
+      "cost_usd": 0.0058715,
+      "input_tokens": 2,
+      "output_tokens": 14,
+      "thinking_tokens": 0,
+      "resolved_models": [
+        "claude-sonnet-5-5"
+      ]
+    },
+    {
+      "text": "Gram?",
+      "model": "claude-sonnet-5-5",
+      "effort": "high",
+      "attempt": 0,
+      "wall_s": 1.99,
+      "raw": "{\"rows\": [\"I4\"]}",
+      "ids": [
+        "I4"
+      ],
+      "rejected": [],
+      "is_error": false,
+      "cost_usd": 0.005869,
+      "input_tokens": 2,
+      "output_tokens": 14,
+      "thinking_tokens": 0,
+      "resolved_models": [
+        "claude-sonnet-5-5"
+      ]
+    },
+    {
+      "text": "Fluorescein?",
+      "model": "claude-sonnet-5-5",
+      "effort": "high",
+      "attempt": 0,
+      "wall_s": 2.09,
+      "raw": "{\"rows\": [\"E7\"]}",
+      "ids": [
+        "E7"
+      ],
+      "rejected": [],
+      "is_error": false,
+      "cost_usd": 0.0058765,
+      "input_tokens": 2,
+      "output_tokens": 14,
+      "thinking_tokens": 0,
+      "resolved_models": [
+        "claude-sonnet-5-5"
+      ]
+    },
+    {
+      "text": "PMH?",
+      "model": "claude-sonnet-5-5",
+      "effort": "high",
+      "attempt": 0,
+      "wall_s": 2.3,
+      "raw": "{\"rows\": [\"H5\"]}",
+      "ids": [
+        "H5"
+      ],
+      "rejected": [],
+      "is_error": false,
+      "cost_usd": 0.005869,
+      "input_tokens": 2,
+      "output_tokens": 14,
+      "thinking_tokens": 0,
+      "resolved_models": [
+        "claude-sonnet-5-5"
+      ]
+    },
+    {
+      "text": "Occupation?",
+      "model": "claude-sonnet-5-5",
+      "effort": "high",
+      "attempt": 0,
+      "wall_s": 2.02,
+      "raw": "{\"rows\": [\"H2\"]}",
+      "ids": [
+        "H2"
+      ],
+      "rejected": [],
+      "is_error": false,
+      "cost_usd": 0.0058715,
+      "input_tokens": 2,
+      "output_tokens": 14,
+      "thinking_tokens": 0,
+      "resolved_models": [
+        "claude-sonnet-5-5"
+      ]
+    },
+    {
+      "text": "Satellite lesions?",
+      "model": "claude-sonnet-5-5",
+      "effort": "high",
+      "attempt": 0,
+      "wall_s": 2.06,
+      "raw": "{\"rows\": [\"E2e\"]}",
+      "ids": [
+        "E2e"
+      ],
+      "rejected": [],
+      "is_error": false,
+      "cost_usd": 0.005889,
+      "input_tokens": 2,
+      "output_tokens": 15,
+      "thinking_tokens": 0,
+      "resolved_models": [
+        "claude-sonnet-5-5"
+      ]
+    },
+    {
+      "text": "What antibiotics did they start him on?",
+      "model": "claude-sonnet-5-5",
+      "effort": "high",
+      "attempt": 0,
+      "wall_s": 2.02,
+      "raw": "{\"rows\": [\"_treatment_question\"]}",
+      "ids": [
+        "_treatment_question"
+      ],
+      "rejected": [],
+      "is_error": false,
+      "cost_usd": 0.005929,
+      "input_tokens": 2,
+      "output_tokens": 18,
+      "thinking_tokens": 0,
+      "resolved_models": [
+        "claude-sonnet-5-5"
+      ]
+    },
+    {
+      "text": "AC reaction?",
+      "model": "claude-sonnet-5-5",
+      "effort": "high",
+      "attempt": 0,
+      "wall_s": 2.31,
+      "raw": "{\"rows\": [\"E3\"]}",
+      "ids": [
+        "E3"
+      ],
+      "rejected": [],
+      "is_error": false,
+      "cost_usd": 0.005874000000000001,
+      "input_tokens": 2,
+      "output_tokens": 14,
+      "thinking_tokens": 0,
+      "resolved_models": [
+        "claude-sonnet-5-5"
+      ]
+    },
+    {
+      "text": "What happened after treatment?",
+      "model": "claude-sonnet-5-5",
+      "effort": "high",
+      "attempt": 0,
+      "wall_s": 2.1,
+      "raw": "{\"rows\": [\"_treatment_question\"]}",
+      "ids": [
+        "_treatment_question"
+      ],
+      "rejected": [],
+      "is_error": false,
+      "cost_usd": 0.005919000000000001,
+      "input_tokens": 2,
+      "output_tokens": 18,
+      "thinking_tokens": 0,
+      "resolved_models": [
+        "claude-sonnet-5-5"
+      ]
+    },
+    {
+      "text": "What is his blood type?",
+      "model": "claude-sonnet-5-5",
+      "effort": "high",
+      "attempt": 0,
+      "wall_s": 2.03,
+      "raw": "{\"rows\": []}",
+      "ids": [],
+      "rejected": [],
+      "is_error": false,
+      "cost_usd": 0.0058265,
+      "input_tokens": 2,
+      "output_tokens": 9,
+      "thinking_tokens": 0,
+      "resolved_models": [
+        "claude-sonnet-5-5"
+      ]
+    },
+    {
+      "text": "What is the weather like today?",
+      "model": "claude-sonnet-5-5",
+      "effort": "high",
+      "attempt": 0,
+      "wall_s": 2.17,
+      "raw": "{\"rows\": []}",
+      "ids": [],
+      "rejected": [],
+      "is_error": false,
+      "cost_usd": 0.005829000000000001,
+      "input_tokens": 2,
+      "output_tokens": 9,
+      "thinking_tokens": 0,
+      "resolved_models": [
+        "claude-sonnet-5-5"
+      ]
+    },
+    {
+      "text": "What is the final diagnosis?",
+      "model": "claude-sonnet-5-5",
+      "effort": "high",
+      "attempt": 0,
+      "wall_s": 2.55,
+      "raw": "{\"rows\": []}",
+      "ids": [],
+      "rejected": [],
+      "is_error": false,
+      "cost_usd": 0.005834,
+      "input_tokens": 2,
+      "output_tokens": 9,
+      "thinking_tokens": 0,
+      "resolved_models": [
+        "claude-sonnet-5-5"
+      ]
+    },
+    {
+      "text": "Which eye is affected?",
+      "model": "claude-sonnet-5-5",
+      "effort": "high",
+      "attempt": 0,
+      "wall_s": 2.18,
+      "raw": "{\"rows\": [\"_opening_presentation\"]}",
+      "ids": [
+        "_opening_presentation"
+      ],
+      "rejected": [],
+      "is_error": false,
+      "cost_usd": 0.005929,
+      "input_tokens": 2,
+      "output_tokens": 19,
+      "thinking_tokens": 0,
+      "resolved_models": [
+        "claude-sonnet-5-5"
+      ]
+    },
+    {
+      "text": "How is his pain now?",
+      "model": "claude-sonnet-5-5",
+      "effort": "high",
+      "attempt": 0,
+      "wall_s": 2.03,
+      "raw": "{\"rows\": [\"M1\"]}",
+      "ids": [
+        "M1"
+      ],
+      "rejected": [],
+      "is_error": false,
+      "cost_usd": 0.0050065,
+      "input_tokens": 2,
+      "output_tokens": 14,
+      "thinking_tokens": 0,
+      "resolved_models": [
+        "claude-sonnet-5-5"
+      ]
+    },
+    {
+      "text": "Vision at the one-week visit?",
+      "model": "claude-sonnet-5-5",
+      "effort": "high",
+      "attempt": 0,
+      "wall_s": 2.09,
+      "raw": "{\"rows\": [\"M3\"]}",
+      "ids": [
+        "M3"
+      ],
+      "rejected": [],
+      "is_error": false,
+      "cost_usd": 0.0050165,
+      "input_tokens": 2,
+      "output_tokens": 14,
+      "thinking_tokens": 0,
+      "resolved_models": [
+        "claude-sonnet-5-5"
+      ]
+    },
+    {
+      "text": "How does the cornea look at one week?",
+      "model": "claude-sonnet-5-5",
+      "effort": "high",
+      "attempt": 0,
+      "wall_s": 2.19,
+      "raw": "{\"rows\": [\"M4\"]}",
+      "ids": [
+        "M4"
+      ],
+      "rejected": [],
+      "is_error": false,
+      "cost_usd": 0.0050165,
+      "input_tokens": 2,
+      "output_tokens": 14,
+      "thinking_tokens": 0,
+      "resolved_models": [
+        "claude-sonnet-5-5"
+      ]
+    },
+    {
+      "text": "Has he had a COVID vaccine?",
+      "model": "claude-sonnet-5-5",
+      "effort": "high",
+      "attempt": 0,
+      "wall_s": 3.18,
+      "raw": "{\"rows\": [\"H9\"]}",
+      "ids": [
+        "H9"
+      ],
+      "rejected": [],
+      "is_error": false,
+      "cost_usd": 0.005891499999999999,
+      "input_tokens": 2,
+      "output_tokens": 14,
+      "thinking_tokens": 0,
+      "resolved_models": [
+        "claude-sonnet-5-5"
+      ]
+    },
+    {
+      "text": "Any complications such as perforation over the next two weeks?",
+      "model": "claude-sonnet-5-5",
+      "effort": "high",
+      "attempt": 0,
+      "wall_s": 2.2,
+      "raw": "{\"rows\": [\"M5\"]}",
+      "ids": [
+        "M5"
+      ],
+      "rejected": [],
+      "is_error": false,
+      "cost_usd": 0.0050315,
+      "input_tokens": 2,
+      "output_tokens": 14,
+      "thinking_tokens": 0,
+      "resolved_models": [
+        "claude-sonnet-5-5"
+      ]
+    },
+    {
+      "text": "What did the day 2 exam show?",
+      "model": "claude-sonnet-5-5",
+      "effort": "high",
+      "attempt": 0,
+      "wall_s": 2.08,
+      "raw": "{\"rows\": [\"M2\"]}",
+      "ids": [
+        "M2"
+      ],
+      "rejected": [],
+      "is_error": false,
+      "cost_usd": 0.0050165,
+      "input_tokens": 2,
+      "output_tokens": 14,
+      "thinking_tokens": 0,
+      "resolved_models": [
+        "claude-sonnet-5-5"
+      ]
+    },
+    {
+      "text": "Any recurrence at three months?",
+      "model": "claude-sonnet-5-5",
+      "effort": "high",
+      "attempt": 0,
+      "wall_s": 2.29,
+      "raw": "{\"rows\": [\"M5\", \"M6\"]}",
+      "ids": [
+        "M5",
+        "M6"
+      ],
+      "rejected": [],
+      "is_error": false,
+      "cost_usd": 0.005054,
+      "input_tokens": 2,
+      "output_tokens": 18,
+      "thinking_tokens": 0,
+      "resolved_models": [
+        "claude-sonnet-5-5"
+      ]
+    },
+    {
+      "text": "Did the culture grow anything?",
+      "model": "claude-sonnet-5-5",
+      "effort": "high",
+      "attempt": 0,
+      "wall_s": 2.25,
+      "raw": "{\"rows\": [\"I2\"]}",
+      "ids": [
+        "I2"
+      ],
+      "rejected": [],
+      "is_error": false,
+      "cost_usd": 0.005014,
+      "input_tokens": 2,
+      "output_tokens": 14,
+      "thinking_tokens": 0,
+      "resolved_models": [
+        "claude-sonnet-5-5"
+      ]
+    },
+    {
+      "text": "What were the susceptibility results?",
+      "model": "claude-sonnet-5-5",
+      "effort": "high",
+      "attempt": 0,
+      "wall_s": 2.13,
+      "raw": "{\"rows\": [\"I7\"]}",
+      "ids": [
+        "I7"
+      ],
+      "rejected": [],
+      "is_error": false,
+      "cost_usd": 0.005014,
+      "input_tokens": 2,
+      "output_tokens": 14,
+      "thinking_tokens": 0,
+      "resolved_models": [
+        "claude-sonnet-5-5"
+      ]
+    },
+    {
+      "text": "Is the infiltrate improving?",
+      "model": "claude-sonnet-5-5",
+      "effort": "high",
+      "attempt": 0,
+      "wall_s": 1.94,
+      "raw": "{\"rows\": [\"M4\"]}",
+      "ids": [
+        "M4"
+      ],
+      "rejected": [],
+      "is_error": false,
+      "cost_usd": 0.0050165,
+      "input_tokens": 2,
+      "output_tokens": 14,
+      "thinking_tokens": 0,
+      "resolved_models": [
+        "claude-sonnet-5-5"
+      ]
+    },
+    {
+      "text": "Was PCR done?",
+      "model": "claude-sonnet-5-5",
+      "effort": "high",
+      "attempt": 0,
+      "wall_s": 2.25,
+      "raw": "{\"rows\": [\"I6\"]}",
+      "ids": [
+        "I6"
+      ],
+      "rejected": [],
+      "is_error": false,
+      "cost_usd": 0.0050065,
+      "input_tokens": 2,
+      "output_tokens": 14,
+      "thinking_tokens": 0,
+      "resolved_models": [
+        "claude-sonnet-5-5"
+      ]
+    },
+    {
+      "text": "How is he feeling?",
+      "model": "claude-sonnet-5-5",
+      "effort": "high",
+      "attempt": 0,
+      "wall_s": 2.12,
+      "raw": "{\"rows\": [\"M1\"]}",
+      "ids": [
+        "M1"
+      ],
+      "rejected": [],
+      "is_error": false,
+      "cost_usd": 0.0050065,
+      "input_tokens": 2,
+      "output_tokens": 14,
+      "thinking_tokens": 0,
+      "resolved_models": [
+        "claude-sonnet-5-5"
+      ]
+    },
+    {
+      "text": "Has the vision improved, and are there any new symptoms?",
+      "model": "claude-sonnet-5-5",
+      "effort": "high",
+      "attempt": 0,
+      "wall_s": 2.22,
+      "raw": "{\"rows\": [\"M3\", \"M1\"]}",
+      "ids": [
+        "M3",
+        "M1"
+      ],
+      "rejected": [],
+      "is_error": false,
+      "cost_usd": 0.0050739999999999995,
+      "input_tokens": 2,
+      "output_tokens": 18,
+      "thinking_tokens": 0,
+      "resolved_models": [
+        "claude-sonnet-5-5"
+      ]
+    },
+    {
+      "text": "Repeat slit lamp exam please.",
+      "model": "claude-sonnet-5-5",
+      "effort": "high",
+      "attempt": 0,
+      "wall_s": 2.24,
+      "raw": "{\"rows\": [\"M4\"]}",
+      "ids": [
+        "M4"
+      ],
+      "rejected": [],
+      "is_error": false,
+      "cost_usd": 0.0050215,
+      "input_tokens": 2,
+      "output_tokens": 14,
+      "thinking_tokens": 0,
+      "resolved_models": [
+        "claude-sonnet-5-5"
+      ]
+    }
+  ],
+  "cost_usd": 0.5673,
+  "errors": 0,
+  "mean_thinking_tokens": 0.0,
+  "resolved_models": [
+    "claude-sonnet-5-5"
+  ]
+}

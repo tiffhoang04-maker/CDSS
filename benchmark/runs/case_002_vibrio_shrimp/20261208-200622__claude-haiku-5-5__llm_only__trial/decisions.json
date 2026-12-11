@@ -1,0 +1,206 @@
+[
+  {
+    "after_turn": 2,
+    "turn": "request",
+    "timepoint": "initial visit",
+    "working_differential": [
+      "Acute angle-closure glaucoma",
+      "Anterior uveitis",
+      "Infectious keratitis (including contact-lens-related)",
+      "Scleritis",
+      "Viral or bacterial conjunctivitis"
+    ],
+    "items": [
+      {
+        "type": "history",
+        "ask": "Is there any change in visual acuity, blurred vision, or seeing halos around lights?"
+      },
+      {
+        "type": "history",
+        "ask": "Are there associated nausea, vomiting, or headache?"
+      },
+      {
+        "type": "history",
+        "ask": "Does he wear contact lenses, and has there been any trauma, foreign body, or recent eye procedure?"
+      },
+      {
+        "type": "examination",
+        "ask": "Measure visual acuity in each eye, with pinhole correction if needed."
+      },
+      {
+        "type": "examination",
+        "ask": "Describe pupil size, shape, and reactivity in the right eye compared with the left."
+      },
+      {
+        "type": "investigation",
+        "ask": "Measure intraocular pressure in both eyes by tonometry."
+      }
+    ],
+    "request_id": "request-1",
+    "item_stages": [
+      "intake_history",
+      "intake_history",
+      "intake_history",
+      "initial_assessment",
+      "initial_assessment",
+      "investigation"
+    ]
+  },
+  {
+    "after_turn": 4,
+    "turn": "plan",
+    "differential": [
+      {
+        "diagnosis": "Open globe injury (corneal or scleral laceration) from blunt or sharp marine trauma",
+        "status": "working",
+        "rationale": "Marine shrimp strike to the eye with new acuity loss to 20/60 and a red, painful eye; globe rupture must be excluded before any other manipulation."
+      },
+      {
+        "diagnosis": "Traumatic hyphema or intraocular foreign body",
+        "status": "working",
+        "rationale": "Blunt or penetrating trauma can cause bleeding into the anterior chamber or retained foreign material, both of which lower acuity and may raise intraocular pressure."
+      },
+      {
+        "diagnosis": "Infectious keratitis or endophthalmitis from marine bacteria",
+        "status": "working",
+        "rationale": "Marine organisms such as Vibrio and Aeromonas can infect traumatic wounds quickly, and this risk rises with any corneal breach or retained foreign body."
+      },
+      {
+        "diagnosis": "Traumatic anterior uveitis",
+        "status": "working",
+        "rationale": "Contusion or penetrating injury commonly causes inflammation with redness and pain, but it is a diagnosis of exclusion until structural injury is ruled out."
+      },
+      {
+        "diagnosis": "Acute angle-closure glaucoma",
+        "status": "working",
+        "rationale": "Still possible from trauma-induced angle changes or a fixed pupil, and it must be excluded by measuring intraocular pressure, though it is less likely than trauma given the history."
+      }
+    ],
+    "treatment_decision": "escalated",
+    "treatments": [
+      {
+        "agent": "Rigid eye shield placed over the right eye without pressure, with no patching and no manipulation of the globe",
+        "route": "Topical, external protection",
+        "regimen": "Apply now and keep in place until ophthalmology review."
+      },
+      {
+        "agent": "Tetanus booster if immunisation is not up to date",
+        "route": "Intramuscular",
+        "regimen": "Single dose, per local tetanus-prophylaxis guidance for a contaminated wound."
+      },
+      {
+        "agent": "Empiric broad-spectrum topical antibiotic covering marine organisms (for example, a fluoroquinolone)",
+        "route": "Topical, ocular",
+        "regimen": "Start only after ophthalmology is contacted, unless transfer is delayed, and then use the ophthalmology-advised regimen; no dosing decided by primary team alone."
+      },
+      {
+        "agent": "Urgent same-day ophthalmology referral, with a slit-lamp exam including fluorescein staining and a dilated fundus exam",
+        "route": "Referral",
+        "regimen": "Same day, ideally immediately."
+      }
+    ],
+    "decision_reason": "Reduced acuity after a sharp or blunt marine injury means open globe, intraocular foreign body, and infection must be excluded urgently by a specialist. Immediate protection of the globe and specialist escalation take priority over any further routine testing. Antibiotic choice and timing should follow the ophthalmology assessment.",
+    "follow_up": {
+      "when": "Same day, at ophthalmology review",
+      "reassess": [
+        "Slit-lamp examination for corneal or scleral laceration, Seidel sign, and anterior chamber findings including hyphema",
+        "Pupil size, shape, and reactivity in the right eye compared with the left",
+        "Intraocular pressure in both eyes",
+        "Dilated fundus exam and retinal status",
+        "Imaging (orbital CT or ultrasound) if an intraocular foreign body or globe rupture is suspected",
+        "Visual acuity trend and signs of infection"
+      ]
+    },
+    "limitations": [
+      "Pupil findings, intraocular pressure, and slit-lamp findings are not yet known and could change the diagnosis.",
+      "Whether the globe is intact or ruptured is unknown.",
+      "Tetanus immunisation status is not documented.",
+      "Systemic symptoms, contact lens use, and the exact species and mechanism of the marine strike are not documented.",
+      "Whether there is any retained foreign body is unknown."
+    ],
+    "decision_point": 1,
+    "treatment_classes": [
+      "CUAction:034"
+    ],
+    "treatments_classified": [
+      {
+        "treatment": "agent: Rigid eye shield placed over the right eye without pressure, with no patching and no manipulation of the globe; route: Topical, external protection; regimen: Apply now and keep in place until ophthalmology review.",
+        "classes": []
+      },
+      {
+        "treatment": "agent: Tetanus booster if immunisation is not up to date; route: Intramuscular; regimen: Single dose, per local tetanus-prophylaxis guidance for a contaminated wound.",
+        "classes": []
+      },
+      {
+        "treatment": "agent: Empiric broad-spectrum topical antibiotic covering marine organisms (for example, a fluoroquinolone); route: Topical, ocular; regimen: Start only after ophthalmology is contacted, unless transfer is delayed, and then use the ophthalmology-advised regimen; no dosing decided by primary team alone.",
+        "classes": [
+          "CUAction:034"
+        ]
+      },
+      {
+        "treatment": "agent: Urgent same-day ophthalmology referral, with a slit-lamp exam including fluorescein staining and a dilated fundus exam; route: Referral; regimen: Same day, ideally immediately.",
+        "classes": []
+      }
+    ]
+  },
+  {
+    "after_turn": 6,
+    "turn": "request",
+    "timepoint": "same day, at ophthalmology review",
+    "working_differential": [
+      "Open globe injury (corneal or scleral laceration)",
+      "Traumatic hyphema or intraocular foreign body",
+      "Infectious keratitis or endophthalmitis from marine bacteria",
+      "Traumatic anterior uveitis",
+      "Acute angle-closure glaucoma"
+    ],
+    "items": [
+      {
+        "type": "examination",
+        "ask": "Slit-lamp examination of the right eye, including corneal or scleral laceration, Seidel sign on fluorescein staining, and anterior chamber findings such as hyphema or cells."
+      },
+      {
+        "type": "examination",
+        "ask": "Pupil size, shape, and reactivity in the right eye compared with the left."
+      },
+      {
+        "type": "investigation",
+        "ask": "Intraocular pressure in both eyes by tonometry."
+      },
+      {
+        "type": "examination",
+        "ask": "Dilated fundus examination of the right eye, including retina and vitreous."
+      },
+      {
+        "type": "investigation",
+        "ask": "Orbital CT or ultrasound of the right eye to look for an intraocular foreign body or globe rupture."
+      }
+    ],
+    "request_id": "request-2",
+    "item_stages": [
+      "monitoring",
+      "monitoring",
+      "investigation",
+      "monitoring",
+      "investigation"
+    ]
+  },
+  {
+    "after_turn": 8,
+    "turn": "final",
+    "final_diagnosis": "Ocular trauma to the right eye from a marine shrimp strike, with reduced visual acuity; the extent of structural injury (open globe, intraocular foreign body, hyphema) and infection risk were not established",
+    "certainty": "uncertain",
+    "basis": "Right eye struck by a marine shrimp while fishing, with best-corrected visual acuity 20/60 in the right eye versus 20/20 in the left, and one day of right eye pain and redness. No slit-lamp, pupil, intraocular pressure, fundus, or imaging findings were documented, so none of the differential diagnoses could be confirmed or excluded.",
+    "remaining_gaps": [
+      "Whether the globe is intact or ruptured, and whether there is a corneal or scleral laceration or Seidel sign",
+      "Presence or absence of hyphema, anterior chamber cells, or an intraocular foreign body",
+      "Pupil size, shape, and reactivity in the right eye",
+      "Intraocular pressure in both eyes, so acute angle-closure glaucoma was never excluded",
+      "Retina and vitreous status on dilated fundus examination",
+      "Orbital imaging result",
+      "Visual symptoms, nausea, vomiting, headache, contact lens use, and systemic symptoms",
+      "Tetanus immunisation status and whether empiric antibiotics or the ophthalmology plan were started",
+      "Outcome after ophthalmology review"
+    ]
+  }
+]

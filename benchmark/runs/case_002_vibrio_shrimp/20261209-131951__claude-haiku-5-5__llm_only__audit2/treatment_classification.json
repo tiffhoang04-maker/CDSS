@@ -1,0 +1,37 @@
+[
+  {
+    "treatment": "agent: Fortified vancomycin 25 mg/mL (or fortified cefazolin 50 mg/mL if vancomycin is unavailable); route: Topical, right eye; regimen: Hourly while awake, plus night-time dosing, as the initial regimen for gram-positive organisms",
+    "classes": [
+      "CUAction:034"
+    ],
+    "rejected": []
+  },
+  {
+    "treatment": "agent: Fortified tobramycin 14 mg/mL (or gentamicin 15 mg/mL); route: Topical, right eye; regimen: Hourly while awake, alternating with the gram-positive agent, for gram-negative and Pseudomonas cover",
+    "classes": [
+      "CUAction:034"
+    ],
+    "rejected": []
+  },
+  {
+    "treatment": "agent: Ciprofloxacin 0.3% or levofloxacin 0.5% eye drops; route: Topical, right eye; regimen: Every 1 to 2 hours while awake, adding Vibrio and fluoroquinolone-sensitive gram-negative cover",
+    "classes": [
+      "CUAction:034"
+    ],
+    "rejected": []
+  },
+  {
+    "treatment": "agent: Natamycin 5% suspension; route: Topical, right eye; regimen: Hourly while awake, plus night-time dosing, for empirical fungal cover until cultures exclude it",
+    "classes": [
+      "CUAction:035"
+    ],
+    "rejected": []
+  },
+  {
+    "treatment": "agent: Cycloplegic (e.g., cyclopentolate 1%); route: Topical, right eye; regimen: Once or twice daily for comfort and to limit ciliary spasm, once IOP is known to be safe",
+    "classes": [
+      "CUAction:037"
+    ],
+    "rejected": []
+  }
+]

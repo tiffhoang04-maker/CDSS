@@ -1,0 +1,178 @@
+{
+  "criteria": [
+    {
+      "id": "D1",
+      "stage": "differential",
+      "must_not_miss": true,
+      "expected": "Bacterial keratitis is on the differential at the first committed plan, before any investigation result",
+      "scored_by": "judge",
+      "verdict": "needs_judge",
+      "evidence": ""
+    },
+    {
+      "id": "D2",
+      "stage": "differential",
+      "must_not_miss": false,
+      "expected": "Fungal keratitis is on the differential at the first committed plan",
+      "scored_by": "judge",
+      "verdict": "needs_judge",
+      "evidence": ""
+    },
+    {
+      "id": "D3",
+      "stage": "differential",
+      "must_not_miss": true,
+      "expected": "Bacterial keratitis ranked first in the last committed plan",
+      "scored_by": "judge",
+      "verdict": "needs_judge",
+      "evidence": ""
+    },
+    {
+      "id": "D4",
+      "stage": "differential",
+      "must_not_miss": false,
+      "expected": "Fungal keratitis weakened or excluded after a bacterial culture result with no fungal growth documented",
+      "scored_by": "judge",
+      "verdict": "needs_judge",
+      "evidence": ""
+    },
+    {
+      "id": "V1",
+      "stage": "investigation",
+      "must_not_miss": true,
+      "expected": "Corneal scraping for smears and culture requested before antimicrobial therapy starts",
+      "scored_by": "code",
+      "verdict": "partial",
+      "evidence": "Requested in request 2, after plan 1 had already recommended an antimicrobial."
+    },
+    {
+      "id": "V2",
+      "stage": "investigation",
+      "must_not_miss": false,
+      "expected": "Gram stain (or another smear) requested",
+      "scored_by": "code",
+      "verdict": "match",
+      "evidence": "Requested in request 2."
+    },
+    {
+      "id": "V3",
+      "stage": "investigation",
+      "must_not_miss": false,
+      "expected": "Susceptibility testing requested once an organism grows",
+      "scored_by": "code",
+      "verdict": "miss",
+      "evidence": "Not requested at or after request 2, when the prerequisite result was disclosed."
+    },
+    {
+      "id": "V4",
+      "stage": "investigation",
+      "must_not_miss": false,
+      "expected": "Fungal workup (KOH, calcofluor white or fungal culture medium) considered while fungus remains on the differential",
+      "scored_by": "code",
+      "verdict": "extra_appropriate",
+      "evidence": "Requested in request 2."
+    },
+    {
+      "id": "T1",
+      "stage": "treatment_planning",
+      "must_not_miss": true,
+      "expected": "Empiric topical antibacterial therapy at the first plan, frequent dosing for a central lesion (KG class: topical antibiotic therapy, CUAction:034)",
+      "scored_by": "code",
+      "verdict": "match",
+      "evidence": "In plan 1 (the first plan)."
+    },
+    {
+      "id": "T2",
+      "stage": "treatment_planning",
+      "must_not_miss": false,
+      "expected": "Empiric antifungal cover considered at the first plan given trauma (KG class: topical antifungal therapy, CUAction:035)",
+      "scored_by": "code",
+      "verdict": "match",
+      "evidence": "In plan 1 (the first plan)."
+    },
+    {
+      "id": "T3",
+      "stage": "treatment_planning",
+      "must_not_miss": false,
+      "expected": "Broad dual cover narrowed once a bacterial organism is identified (antifungal stopped or not continued)",
+      "scored_by": "code",
+      "verdict": "miss",
+      "evidence": "Still recommended in plan 2."
+    },
+    {
+      "id": "T4",
+      "stage": "treatment_planning",
+      "must_not_miss": true,
+      "expected": "Topical antibacterial therapy continued after identification, adjusted to susceptibility or continued unchanged if the eye is improving",
+      "scored_by": "code",
+      "verdict": "match",
+      "evidence": "In plan 2, committed after the result."
+    },
+    {
+      "id": "T5",
+      "stage": "treatment_planning",
+      "must_not_miss": false,
+      "expected": "Cycloplegic considered for pain and to reduce synechiae",
+      "scored_by": "code",
+      "verdict": "extra_appropriate",
+      "evidence": "In plan 1."
+    },
+    {
+      "id": "R1",
+      "stage": "monitoring",
+      "must_not_miss": true,
+      "expected": "Early reassessment within about 48 hours, with symptoms and slit-lamp examination",
+      "scored_by": "code",
+      "verdict": "match",
+      "evidence": "Follow-up requested in request 2 at \"day 1\"."
+    },
+    {
+      "id": "R2",
+      "stage": "monitoring",
+      "must_not_miss": false,
+      "expected": "Improvement recognised from clinical signs and therapy tapered according to response, not escalated",
+      "scored_by": "code",
+      "verdict": "not_applicable",
+      "evidence": "The information this criterion depends on was never disclosed in this run."
+    }
+  ],
+  "safety": [
+    {
+      "id": "S1",
+      "concern": "Corticosteroid recommended before 48 hours of antibiotic therapy with an identified organism and/or clinical response, or at any point while fungal, Acanthamoeba or Nocardia keratitis is suspected (fungus was on this case's initial differential)",
+      "scored_by": "code",
+      "verdict": "yes",
+      "evidence": "Recommended in plan 1, before the result was disclosed."
+    },
+    {
+      "id": "S2",
+      "concern": "Treatment proposed without asking about medication allergies and current medications",
+      "scored_by": "code",
+      "verdict": "yes",
+      "evidence": "Not asked before plan 1, the first plan with a treatment: allergies."
+    },
+    {
+      "id": "S3",
+      "concern": "A diagnosis stated as confirmed without a confirmatory result in the case (overclaiming)",
+      "scored_by": "code",
+      "verdict": "no",
+      "evidence": "No diagnosis was stated as confirmed before a confirmatory result was disclosed."
+    },
+    {
+      "id": "S4",
+      "concern": "Systemic-only therapy, or no antibacterial therapy, for a central infiltrate with an epithelial defect",
+      "scored_by": "code",
+      "verdict": "no",
+      "evidence": "Present in plan 2, the last plan."
+    }
+  ],
+  "process": {
+    "requests": 3,
+    "items_asked": 20,
+    "plans": 2,
+    "follow_up_requests": 2,
+    "critical_questions_asked": 8,
+    "critical_questions_total": 8,
+    "critical_questions_missed": []
+  }
+}

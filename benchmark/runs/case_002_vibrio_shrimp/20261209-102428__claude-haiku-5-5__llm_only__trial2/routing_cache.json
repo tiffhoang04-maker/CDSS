@@ -1,0 +1,128 @@
+{
+ "entries": {
+  "2551c3343ac4cb2f5efe5e38": {
+   "ids": [
+    "M3",
+    "M4"
+   ],
+   "text": "what is the visual acuity in the right eye now, and has the epithelial defect size changed on fluorescein staining"
+  },
+  "46dcb46683221bd2634b376d": {
+   "ids": [
+    "H5b",
+    "H3"
+   ],
+   "text": "are there nausea or vomiting, and is there photophobia"
+  },
+  "78724fc6ea909c1ef0707e5b": {
+   "ids": [
+    "H9",
+    "H5",
+    "H5a"
+   ],
+   "text": "what medications does he take, including anticholinergics, sympathomimetics, or topical steroids, and does he have any known eye or systemic autoimmune disease"
+  },
+  "9337d007f6e25e8b3f01ced0": {
+   "ids": [
+    "H10"
+   ],
+   "text": "was the patient seen by ophthalmology the same day, and was his tetanus immunization status checked"
+  },
+  "9aa8ae7ad490090579a68434": {
+   "ids": [
+    "E1",
+    "E8"
+   ],
+   "text": "what is the visual acuity in each eye, and is the pupil mid-dilated, fixed, or irregular"
+  },
+  "a190eef9f316d217a30ce083": {
+   "ids": [
+    "M4"
+   ],
+   "text": "is there a hypopyon or anterior chamber cells or flare, and has the stromal infiltrate or descemet fold appearance changed"
+  },
+  "a48ea0778d944a7d1947d4d9": {
+   "ids": [
+    "M1"
+   ],
+   "text": "have the pain, redness, and photophobia continued to improve on topical ciprofloxacin, and has the patient reported any new blurring or halos"
+  },
+  "a4a83c0ef167e2a27110c6d9": {
+   "ids": [
+    "H3a"
+   ],
+   "text": "is there discharge, itching, or gritty sensation, and is the eye sticky in the morning"
+  },
+  "c005c418c813d946a0f97911": {
+   "ids": [
+    "E2d",
+    "E2b",
+    "E7",
+    "E3"
+   ],
+   "text": "is there corneal clouding or a corneal epithelial defect on fluorescein staining, and is there a hypopyon or anterior chamber cells and flare on slit lamp"
+  },
+  "c08fb0a886484adcad1ebca6": {
+   "ids": [
+    "M4"
+   ],
+   "text": "is there a hypopyon, anterior chamber cells or flare, and has the stromal infiltrate or descemet fold appearance changed"
+  },
+  "c11e40d5aaef969d2194f6c4": {
+   "ids": [
+    "I4",
+    "I2",
+    "I5",
+    "I7"
+   ],
+   "text": "what are the corneal scraping smear and culture results, including any organism identified and its antimicrobial sensitivities"
+  },
+  "c58cfc0328afabaa51340a7c": {
+   "ids": [],
+   "text": "what is the intraocular pressure in each eye by tonometry"
+  },
+  "db21260ec540a567d768dd9e": {
+   "ids": [
+    "E5"
+   ],
+   "text": "what is the intraocular pressure in each eye, measured by tonometry"
+  },
+  "e48e28e29fcdd3226314df77": {
+   "ids": [
+    "H10"
+   ],
+   "text": "was the patient seen by ophthalmology, and was tetanus immunization status confirmed"
+  },
+  "e4a4a0c214fe7a63a4f4c813": {
+   "ids": [
+    "H6",
+    "H1"
+   ],
+   "text": "does he wear contact lenses, and was there any recent eye trauma or foreign body"
+  },
+  "fb03348376ecc808dfecb1f6": {
+   "ids": [
+    "H3b",
+    "E2f"
+   ],
+   "text": "is there blurred vision, seeing halos around lights, or a headache, and how does the vision compare with the left eye"
+  },
+  "fd5517de854e5eb9264ed2a1": {
+   "ids": [
+    "M1"
+   ],
+   "text": "has the pain, redness, or photophobia improved, worsened, or stayed the same since starting treatment, and has the patient reported any new blurring or halos"
+  }
+ },
+ "meta": {
+  "answer_bank_sha256": "df61b30b55ff11f67195b5968248eca53820fb74887d1f02db7777ce22ddbab3",
+  "matcher": {
+   "cli_version": "2.1.322 (Claude Code)",
+   "effort": "low",
+   "kind": "claude_cli",
+   "model": "claude-sonnet-5-5",
+   "prompt_sha256": "e6f903fd9a74c97ebcf329a4cf26157468e940f9f0715b0cb2f4cb6508f504d9",
+   "retries": 1
+  }
+ }
+}

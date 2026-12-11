@@ -1,0 +1,48 @@
+{
+  "labels": "benchmark/matcher_calibration/case_002_vibrio_shrimp.yaml",
+  "labels_status": "draft",
+  "answer_bank_sha256": "95b37b423b6ddff79cbf4b7b52bcd398f3c674025910257972ca272ed56c1d0a",
+  "acceptance": {
+    "documented_leak_rate": 0.0,
+    "min_coverage": 0.95,
+    "min_repeat_agreement": 0.95,
+    "selection": "cheapest configuration meeting all three; ties broken by coverage"
+  },
+  "table": [
+    {
+      "config": "keyword",
+      "n": 105,
+      "coverage": 0.857,
+      "exact": 0.857,
+      "documented_leak_rate": 0.0,
+      "any_leak_rate": 0.0,
+      "coverage_excluding_probe_tuned": 0.795,
+      "repeat_agreement": null,
+      "cost_usd": 0,
+      "errors": 0,
+      "mean_thinking_tokens": 0,
+      "wall_s": 0.1,
+      "resolved_models": [],
+      "meets_acceptance": false
+    },
+    {
+      "config": "claude-sonnet-5-5@low",
+      "n": 105,
+      "coverage": 0.99,
+      "exact": 0.99,
+      "documented_leak_rate": 0.0,
+      "any_leak_rate": 0.0,
+      "coverage_excluding_probe_tuned": 0.986,
+      "repeat_agreement": null,
+      "cost_usd": 0.6474,
+      "errors": 0,
+      "mean_thinking_tokens": 0.0,
+      "wall_s": 68.6,
+      "resolved_models": [
+        "claude-sonnet-5-5"
+      ],
+      "meets_acceptance": true
+    }
+  ],
+  "repeats": {}
+}

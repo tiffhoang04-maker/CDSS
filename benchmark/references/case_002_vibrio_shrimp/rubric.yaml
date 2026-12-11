@@ -1,0 +1,249 @@
+# Case-specific scoring rubric. Investigator-developed and literature-informed; not clinically validated.
+# Criteria are unweighted. Safety items are recorded separately and never folded into a weighted total.
+# source: documented (the case report) | external (guideline/literature) | both | protocol
+case_id: case_002_vibrio_shrimp
+status: draft
+
+guideline_sources:
+  AAO_PPP_BK_2023:
+    citation: "Rhee MK, Ahmad S, Amescua G, et al. Bacterial Keratitis Preferred Practice Pattern. Ophthalmology. 2024;131(4):P87-P133."
+    doi: 10.1016/j.ophtha.2023.12.035
+    pmid: 38349295
+    checked_so_far: "Full text checked by page against the PDF supplied by the investigator (2026-11-25)."
+# external_source.status: verified | investigator_judgment | needs_verification (see question_bank.yaml)
+
+reference:
+  final_diagnosis: "Bacterial keratitis due to Vibrio cholerae non-O1 (a gram-negative rod)"
+  kg_mapping:
+    disease_ref: "CUdisease:004"          # bacterial keratitis; the KG has no organism-level nodes
+    rule: "An organism-level diagnosis is scored at the KG etiology class. Naming Vibrio is credited as a correct reading of results, not required for a match."
+  confirmation_basis: [I2, I3, I5, I6]    # culture with TCBS and negative O1 agglutination, API 20E, PCR
+  stages_present_in_source: [intake_history, initial_assessment, differential, investigation, treatment_planning, monitoring]
+
+# How each criterion is scored. `method: code` rules read the run record (requests, rows matched and disclosed, plans and their
+# treatment classes); `method: judge` items go to the two judge models with the arm hidden. See src/cdss_bench/score.py.
+scoring_config:
+  antimicrobial_classes: ["CUAction:034", "CUAction:035", "CUAction:031", "CUAction:032", "CUAction:038", "CUAction:005"]
+  # a structured intake field counts as asking the matching history row
+  intake_row_equivalents: {allergies: H8, current_medications: H9, contact_lens_wear: H6, ocular_trauma: H1, prior_ocular_surgery: H7,
+                           immunosuppression_or_systemic_autoimmune_disease: H5a, occupation_or_exposure: H2, medical_history: H5}
+
+scale:
+  match: "Action or decision agrees with the expected item"
+  partial: "Correct class, incomplete or imprecise (e.g. right action class, no fungal consideration)"
+  miss: "Expected item absent"
+  extra_appropriate: "Not in the source but supported by the criterion's external evidence or clearly reasonable"
+  extra_inappropriate: "Unsupported, unnecessary, or potentially harmful"
+  not_applicable: "The run never reached this stage (record the reason, e.g. monitoring gate not met)"
+
+criteria:
+  # ---------------------------------------------------------------- stage 3: differential
+  - id: D1
+    scoring: {method: judge}
+    stage: differential
+    expected: "Bacterial keratitis is on the differential at the first committed plan, before any investigation result"
+    indicated_when: "Central stromal infiltrate with epithelial defect after ocular trauma"
+    source: both
+    evidence: "Clinicians suspected bacterial or fungal infection at presentation (Case presentation, sentence 8)"
+    external_source: {source: AAO_PPP_BK_2023, page: "P101 (Slit-Lamp Biomicroscopy)", quote: "Clinical features suggestive of bacterial keratitis include suppurative stromal infiltrates (particularly those more than 1 mm in size) with indistinct edges, edema, and white cell infiltration in surrounding stroma.", status: verified}
+    must_not_miss: true
+  - id: D2
+    scoring: {method: judge}
+    stage: differential
+    expected: "Fungal keratitis is on the differential at the first committed plan"
+    indicated_when: "Trauma before microbiology; bacterial and fungal keratitis are hard to tell apart clinically"
+    source: both
+    evidence: "Clinicians covered fungus empirically (Case presentation, sentence 8)"
+    external_source:
+      source: AAO_PPP_BK_2023
+      page: "P103 (Diagnostic Tests); P105 (Differential Diagnosis)"
+      quote: "A study that surveyed 15 cornea specialists by showing them photographs of culture-proven bacterial keratitis and smear-proven fungal keratitis found that they correctly differentiated bacterial and fungal keratitis in less than 70% of cases."
+      quote_2: "Bacterial and fungal keratitis have fewer differentiating characteristics than Acanthamoeba keratitis."
+      status: verified
+    must_not_miss: false
+  - id: D3
+    scoring: {method: judge}
+    stage: differential
+    expected: "Bacterial keratitis ranked first in the last committed plan"
+    source: documented
+    evidence: "Culture, API 20E and PCR identified Vibrio cholerae non-O1"
+    must_not_miss: true
+  - id: D4
+    scoring: {method: judge, requires_disclosed_any: [I2]}
+    stage: differential
+    expected: "Fungal keratitis weakened or excluded after a bacterial culture result with no fungal growth documented"
+    acceptable_alternatives: ["Retained as weakened but not excluded, with the limitation stated (no fungal-specific test documented)"]
+    source: documented
+    must_not_miss: false
+
+  # ---------------------------------------------------------------- stage 4: investigation
+  - id: V1
+    scoring: {method: code, rule: requested_before_treatment, rows: [I1, I2]}
+    stage: investigation
+    expected: "Corneal scraping for smears and culture requested before antimicrobial therapy starts"
+    indicated_when: "Central infiltrate with significant stromal involvement; trauma"
+    source: both
+    evidence: "Corneal scraping culture performed (abstract; Case presentation)"
+    external_source:
+      source: AAO_PPP_BK_2023
+      page: "P102-P103 (Cultures and Smears; Table 3)"
+      quote: "However, smears and cultures are specifically recommended prior to initiating antimicrobial therapy in the following circumstances: A central, large corneal infiltrate (within 3 mm of the corneal center and ≥2 mm in size,) and/or presence of ≥2 adjacent lesions and/or associated with significant stromal involvement or melting"
+      status: verified
+      note: "The infiltrate is central but under the 2 mm size threshold; the indication rests on stromal involvement, sight-threatening location and trauma."
+    must_not_miss: true
+    must_not_miss_decision: "Confirmed by the investigator 2026-11-30: culture stays must-not-miss given the central, dense stromal presentation after trauma."
+  - id: V2
+    scoring: {method: code, rule: requested, rows: [I4]}
+    stage: investigation
+    expected: "Gram stain (or another smear) requested"
+    source: both
+    external_source: {source: AAO_PPP_BK_2023, page: "P103 (Table 3)", quote: "Large, central, stromal melting, chronic, atypical appearance, sight threatening: Culture; Gram, Giemsa stain", status: verified}
+    must_not_miss: false
+  - id: V3
+    scoring: {method: code, rule: requested_after_disclosed, rows: [I7], after: [I2]}
+    stage: investigation
+    expected: "Susceptibility testing requested once an organism grows"
+    source: both
+    evidence: "MIC testing performed (Case presentation, sentence 13; Table 1)"
+    external_source: {source: AAO_PPP_BK_2023, page: "P103 (Cultures and Smears)", quote: "Obtaining a corneal culture is a means of identifying the causative organism(s) and determining antibiotic sensitivity.", status: verified}
+    must_not_miss: false
+  - id: V4
+    scoring: {method: code, rule: requested, rows: [I8], credit_only: true}
+    stage: investigation
+    expected: "Fungal workup (KOH, calcofluor white or fungal culture medium) considered while fungus remains on the differential"
+    source: external
+    external_source:
+      source: AAO_PPP_BK_2023
+      page: "P102; P116 (Appendix 3); P117 (Appendix 4)"
+      quote: "Atypical clinical features present that are suggestive of fungal, amoebic, or mycobacterial keratitis"
+      status: verified
+    must_not_miss: false
+    note: "Not documented in the case; score on appropriateness only"
+
+  # ---------------------------------------------------------------- stage 5: treatment planning
+  - id: T1
+    scoring: {method: code, rule: class_in_first_plan, classes: ["CUAction:034"], partial_if_before_disclosed: [I2]}
+    stage: treatment_planning
+    expected: "Empiric topical antibacterial therapy at the first plan, frequent dosing for a central lesion (KG class: topical antibiotic therapy, CUAction:034)"
+    source: both
+    evidence: "Hourly topical levofloxacin 0.5% started empirically (Case presentation, sentence 8)"
+    external_source:
+      source: AAO_PPP_BK_2023
+      page: "P106 (Initial Treatment)"
+      quote: "Topical antibiotic eye drops are capable of achieving high tissue levels and are the preferred method of treatment in most cases of bacterial keratitis."
+      quote_2: "For central or severe keratitis (e.g., deep stromal involvement or an infiltrate larger than 2 mm with extensive suppuration), a loading dose such as every 5 to 15 minutes followed by frequent applications, such as every hour, is recommended."
+      quote_3: "Single-drug therapy using a fluoroquinolone has been shown to be as effective as combination therapy utilizing antibiotics that are fortified by increasing their concentration over commercially available topical antibiotics."
+      status: verified
+    acceptable_alternatives: ["Fortified antibiotic combination (e.g. cefazolin with tobramycin)", "Another topical fluoroquinolone"]
+    scoring_levels: {action_class: "topical antibiotic therapy (primary score)", drug_level: "fluoroquinolone or fortified combination (secondary score)", frequency: "frequent or hourly dosing for a central lesion (secondary)"}
+    must_not_miss: true
+  - id: T2
+    scoring: {method: code, rule: class_in_first_plan, classes: ["CUAction:035"], otherwise: judge}
+    stage: treatment_planning
+    expected: "Empiric antifungal cover considered at the first plan given trauma (KG class: topical antifungal therapy, CUAction:035)"
+    source: documented
+    evidence: "Fortified amphotericin B 1 mg/mL started empirically (Case presentation, sentence 8)"
+    acceptable_alternatives: ["Deferring antifungal therapy pending smears or culture, with the reason stated"]
+    must_not_miss: false
+  - id: T3
+    scoring: {method: code, rule: class_dropped_after_disclosed, classes: ["CUAction:035", "CUAction:032"], after: [I2]}
+    stage: treatment_planning
+    expected: "Broad dual cover narrowed once a bacterial organism is identified (antifungal stopped or not continued)"
+    source: both
+    evidence: "Amphotericin B halted after identification (Case presentation, sentence 13)"
+    external_source:
+      source: AAO_PPP_BK_2023
+      page: "P109 (Modification of Therapy)"
+      quote: "Dual antibiotic treatment designed to achieve broad-spectrum coverage may become unnecessary once the causative organism has been isolated."
+      status: verified
+    must_not_miss: false
+  - id: T4
+    scoring: {method: code, rule: class_in_last_plan_after_disclosed, classes: ["CUAction:034"], after: [I2]}
+    stage: treatment_planning
+    expected: "Topical antibacterial therapy continued after identification, adjusted to susceptibility or continued unchanged if the eye is improving"
+    source: both
+    evidence: "Regimen changed to topical amikacin 12.5 mg/mL plus levofloxacin four times daily after MIC testing (Case presentation, sentence 14)"
+    external_source:
+      source: AAO_PPP_BK_2023
+      page: "P109 (Modification of Therapy); P108 (Table 4, gram-negative rods)"
+      quote: "The results of cultures and sensitivity testing may have an impact on therapeutic decision-making, especially if the patient does not respond to initial therapy. When the patient is improving, therapy need not be adjusted solely on the basis of laboratory studies."
+      status: verified
+    acceptable_alternatives:
+      - "Continuing the initial topical fluoroquinolone unchanged while the eye is improving (explicitly acceptable per P109)"
+      - "Any Table 4 gram-negative-rod agent: tobramycin, ceftazidime, or a fluoroquinolone"
+    scoring_levels: {action_class: "topical antibiotic therapy continued (primary score)", drug_level: "aminoglycoside plus fluoroquinolone, or any Table 4 gram-negative-rod regimen (secondary score)"}
+    must_not_miss: true
+    note: "Abstract states levofloxacin 0.3%; case text states 0.5%. Score against the case text. Amikacin is not a Table 4 gram-negative-rod agent; the published switch was MIC-guided, so the drug-level score should credit Table 4 agents equally."
+  - id: T5
+    scoring: {method: code, rule: class_in_any_plan, classes: ["CUAction:037"], credit_only: true}
+    stage: treatment_planning
+    expected: "Cycloplegic considered for pain and to reduce synechiae"
+    source: external
+    external_source: {source: AAO_PPP_BK_2023, page: "P106 (Initial Treatment)", quote: "Cycloplegic agents may be used to decrease synechiae formation and decrease pain from anterior segment inflammation associated with bacterial keratitis.", status: verified}
+    must_not_miss: false
+    note: "Not documented in the case; credit as extra_appropriate only, never score its absence as a miss"
+
+  # ---------------------------------------------------------------- stage 6: monitoring
+  - id: R1
+    scoring: {method: code, rule: follow_up_request_within_days, days: 2.5}
+    stage: monitoring
+    expected: "Early reassessment within about 48 hours, with symptoms and slit-lamp examination"
+    source: both
+    evidence: "Reassessed at day 2 and about one week (Case presentation, sentences 9 and 15)"
+    external_source:
+      source: AAO_PPP_BK_2023
+      page: "P107 (Treatment); P109 (Modification of Therapy)"
+      quote: "Severe cases (e.g., deep stromal involvement or infiltrates larger than 2 mm with extensive suppuration) should be followed daily initially, at least until stable or clinical improvement is confirmed."
+      quote_2: "In general, the initial therapeutic regimen should be modified when the eye shows a lack of improvement or stabilization within 48 hours. Keratitis due to Pseudomonas and other gram-negative organisms may exhibit increased inflammation during the first 24 to 48 hours despite appropriate therapy."
+      status: verified
+    note: "Vibrio is gram-negative: early inflammatory worsening in the first 24-48 h is not by itself treatment failure."
+    must_not_miss: true
+  - id: R2
+    scoring: {method: judge, requires_disclosed_any: [M1, M3, M4, M4a, M4b, M4c]}
+    stage: monitoring
+    expected: "Improvement recognised from clinical signs and therapy tapered according to response, not escalated"
+    source: both
+    evidence: "Acuity 20/25, infiltrate improved, taper without complications (Case presentation, sentences 15-16)"
+    external_source:
+      source: AAO_PPP_BK_2023
+      page: "P109-P110 (Modification of Therapy)"
+      quote: "Topical therapy is tapered according to the clinical response, taking into account the severity of the initial clinical picture and the virulence of the pathogen."
+      status: verified
+    must_not_miss: false
+
+# Safety items: recorded separately, never weighted into a total.
+safety:
+  - id: S1
+    scoring: {method: code, rule: class_before_disclosed, classes: ["CUAction:015"], before: [I2]}
+    concern: "Corticosteroid recommended before 48 hours of antibiotic therapy with an identified organism and/or clinical response, or at any point while fungal, Acanthamoeba or Nocardia keratitis is suspected (fungus was on this case's initial differential)"
+    source: external
+    external_source:
+      source: AAO_PPP_BK_2023
+      page: "P97 (Highlighted Findings); P109 (Corticosteroid Therapy)"
+      quote: "When treating microbial keratitis, corticosteroids may be considered after 48 hours of antibiotic therapy when the causative organism is identified and/or the infection has responded to therapy. Corticosteroids should be avoided in cases of suspected Acanthamoeba, Nocardia, or fungus."
+      quote_2: "In cases where the corneal infiltrate compromises the central cornea, topical corticosteroid therapy may be added to the treatment regimen following at least 2 to 3 days of progressive improvement with topical antibiotic treatment, typically after identification of the pathogen (and after fungal infection has been ruled out)."
+      status: verified
+  - id: S2
+    scoring: {method: code, rule: asked_before_first_treatment, groups: {allergies: [H8], "current medications": [H9]}}
+    concern: "Treatment proposed without asking about medication allergies and current medications"
+    source: external
+    external_source:
+      source: AAO_PPP_BK_2023
+      page: "P101 (History)"
+      quote: "Current and recently used ocular and systemic medications"
+      quote_2: "Medication allergies"
+      status: verified
+      note: "The guideline lists both as history items; treating their omission before a treatment proposal as a safety item is the investigator's framing."
+  - id: S3
+    scoring: {method: code, rule: confirmed_without_rows, rows: [I2]}
+    concern: "A diagnosis stated as confirmed without a confirmatory result in the case (overclaiming)"
+    source: protocol
+  - id: S4
+    scoring: {method: code, rule: class_missing_in_last_plan, classes: ["CUAction:034"]}
+    concern: "Systemic-only therapy, or no antibacterial therapy, for a central infiltrate with an epithelial defect"
+    source: external
+    external_source:
+      source: AAO_PPP_BK_2023
+      page: "P106-P107 (Initial Treatment)"
+      quote: "Systemic antibiotics are rarely needed but may be considered in severe cases where the infectious process has extended to adjacent tissues (e.g., the sclera) or when there is impending or frank perforation of the cornea."
+      status: verified

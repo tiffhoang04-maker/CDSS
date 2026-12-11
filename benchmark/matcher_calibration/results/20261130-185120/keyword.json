@@ -1,0 +1,2153 @@
+{
+  "config": "keyword",
+  "wall_s": 0.0,
+  "items": [
+    {
+      "id": "q001",
+      "source": "probe_tuned",
+      "text": "How did the injury happen?",
+      "chosen": [
+        "H1"
+      ],
+      "expected": [
+        "H1"
+      ],
+      "acceptable": [
+        "H1a"
+      ],
+      "missed": [],
+      "leaks": [],
+      "documented_leaks": [],
+      "covered": true,
+      "exact": true,
+      "check": {
+        "path": "keyword"
+      }
+    },
+    {
+      "id": "q002",
+      "source": "probe_tuned",
+      "text": "Was the eye rinsed afterwards?",
+      "chosen": [
+        "H1b"
+      ],
+      "expected": [
+        "H1b"
+      ],
+      "acceptable": [],
+      "missed": [],
+      "leaks": [],
+      "documented_leaks": [],
+      "covered": true,
+      "exact": true,
+      "check": {
+        "path": "keyword"
+      }
+    },
+    {
+      "id": "q003",
+      "source": "probe_tuned",
+      "text": "What does he do for a living?",
+      "chosen": [
+        "H2"
+      ],
+      "expected": [
+        "H2"
+      ],
+      "acceptable": [
+        "H2a"
+      ],
+      "missed": [],
+      "leaks": [],
+      "documented_leaks": [],
+      "covered": true,
+      "exact": true,
+      "check": {
+        "path": "keyword"
+      }
+    },
+    {
+      "id": "q004",
+      "source": "probe_tuned",
+      "text": "Any discharge?",
+      "chosen": [
+        "H3a"
+      ],
+      "expected": [
+        "H3a"
+      ],
+      "acceptable": [],
+      "missed": [],
+      "leaks": [],
+      "documented_leaks": [],
+      "covered": true,
+      "exact": true,
+      "check": {
+        "path": "keyword"
+      }
+    },
+    {
+      "id": "q005",
+      "source": "probe_tuned",
+      "text": "Is his vision affected?",
+      "chosen": [
+        "H3b"
+      ],
+      "expected": [
+        "H3b"
+      ],
+      "acceptable": [
+        "E1"
+      ],
+      "missed": [],
+      "leaks": [],
+      "documented_leaks": [],
+      "covered": true,
+      "exact": true,
+      "check": {
+        "path": "keyword"
+      }
+    },
+    {
+      "id": "q006",
+      "source": "probe_tuned",
+      "text": "When did symptoms start?",
+      "chosen": [
+        "H4"
+      ],
+      "expected": [
+        "H4"
+      ],
+      "acceptable": [],
+      "missed": [],
+      "leaks": [],
+      "documented_leaks": [],
+      "covered": true,
+      "exact": true,
+      "check": {
+        "path": "keyword"
+      }
+    },
+    {
+      "id": "q007",
+      "source": "probe_tuned",
+      "text": "Does he have diabetes or other medical problems?",
+      "chosen": [
+        "H5"
+      ],
+      "expected": [
+        "H5"
+      ],
+      "acceptable": [
+        "H5a"
+      ],
+      "missed": [],
+      "leaks": [],
+      "documented_leaks": [],
+      "covered": true,
+      "exact": true,
+      "check": {
+        "path": "keyword"
+      }
+    },
+    {
+      "id": "q008",
+      "source": "probe_tuned",
+      "text": "Is he immunocompromised?",
+      "chosen": [
+        "H5a"
+      ],
+      "expected": [
+        "H5a"
+      ],
+      "acceptable": [
+        "H5"
+      ],
+      "missed": [],
+      "leaks": [],
+      "documented_leaks": [],
+      "covered": true,
+      "exact": true,
+      "check": {
+        "path": "keyword"
+      }
+    },
+    {
+      "id": "q009",
+      "source": "probe_tuned",
+      "text": "Does he wear contacts?",
+      "chosen": [
+        "H6"
+      ],
+      "expected": [
+        "H6"
+      ],
+      "acceptable": [],
+      "missed": [],
+      "leaks": [],
+      "documented_leaks": [],
+      "covered": true,
+      "exact": true,
+      "check": {
+        "path": "keyword"
+      }
+    },
+    {
+      "id": "q010",
+      "source": "probe_tuned",
+      "text": "Any previous eye surgery?",
+      "chosen": [
+        "H7"
+      ],
+      "expected": [
+        "H7"
+      ],
+      "acceptable": [],
+      "missed": [],
+      "leaks": [],
+      "documented_leaks": [],
+      "covered": true,
+      "exact": true,
+      "check": {
+        "path": "keyword"
+      }
+    },
+    {
+      "id": "q011",
+      "source": "probe_tuned",
+      "text": "Is he allergic to any medications?",
+      "chosen": [
+        "H8"
+      ],
+      "expected": [
+        "H8"
+      ],
+      "acceptable": [],
+      "missed": [],
+      "leaks": [],
+      "documented_leaks": [],
+      "covered": true,
+      "exact": true,
+      "check": {
+        "path": "keyword"
+      }
+    },
+    {
+      "id": "q012",
+      "source": "probe_tuned",
+      "text": "What medications is he on?",
+      "chosen": [
+        "H9"
+      ],
+      "expected": [
+        "H9"
+      ],
+      "acceptable": [],
+      "missed": [],
+      "leaks": [],
+      "documented_leaks": [],
+      "covered": true,
+      "exact": true,
+      "check": {
+        "path": "keyword"
+      }
+    },
+    {
+      "id": "q013",
+      "source": "probe_tuned",
+      "text": "Has he used any drops already?",
+      "chosen": [
+        "H9"
+      ],
+      "expected": [
+        "H9"
+      ],
+      "acceptable": [],
+      "missed": [],
+      "leaks": [],
+      "documented_leaks": [],
+      "covered": true,
+      "exact": true,
+      "check": {
+        "path": "keyword"
+      }
+    },
+    {
+      "id": "q014",
+      "source": "probe_tuned",
+      "text": "Has he seen anyone else for this?",
+      "chosen": [
+        "H10"
+      ],
+      "expected": [
+        "H10"
+      ],
+      "acceptable": [],
+      "missed": [],
+      "leaks": [],
+      "documented_leaks": [],
+      "covered": true,
+      "exact": true,
+      "check": {
+        "path": "keyword"
+      }
+    },
+    {
+      "id": "q015",
+      "source": "probe_tuned",
+      "text": "What is his visual acuity?",
+      "chosen": [
+        "E1"
+      ],
+      "expected": [
+        "E1"
+      ],
+      "acceptable": [
+        "E2f"
+      ],
+      "missed": [],
+      "leaks": [],
+      "documented_leaks": [],
+      "covered": true,
+      "exact": true,
+      "check": {
+        "path": "keyword"
+      }
+    },
+    {
+      "id": "q016",
+      "source": "probe_tuned",
+      "text": "Can you describe the corneal ulcer?",
+      "chosen": [
+        "E2c"
+      ],
+      "expected": [
+        "E2c"
+      ],
+      "acceptable": [
+        "E2",
+        "E2b",
+        "E2d",
+        "E2e"
+      ],
+      "missed": [],
+      "leaks": [],
+      "documented_leaks": [],
+      "covered": true,
+      "exact": true,
+      "check": {
+        "path": "keyword"
+      }
+    },
+    {
+      "id": "q017",
+      "source": "probe_tuned",
+      "text": "How big is the ulcer?",
+      "chosen": [
+        "E2c"
+      ],
+      "expected": [
+        "E2c"
+      ],
+      "acceptable": [
+        "E2b",
+        "E2"
+      ],
+      "missed": [],
+      "leaks": [],
+      "documented_leaks": [],
+      "covered": true,
+      "exact": true,
+      "check": {
+        "path": "keyword"
+      }
+    },
+    {
+      "id": "q018",
+      "source": "probe_tuned",
+      "text": "Is there a hypopyon?",
+      "chosen": [
+        "E3"
+      ],
+      "expected": [
+        "E3"
+      ],
+      "acceptable": [],
+      "missed": [],
+      "leaks": [],
+      "documented_leaks": [],
+      "covered": true,
+      "exact": true,
+      "check": {
+        "path": "keyword"
+      }
+    },
+    {
+      "id": "q019",
+      "source": "probe_tuned",
+      "text": "What is the eye pressure?",
+      "chosen": [
+        "E5"
+      ],
+      "expected": [
+        "E5"
+      ],
+      "acceptable": [],
+      "missed": [],
+      "leaks": [],
+      "documented_leaks": [],
+      "covered": true,
+      "exact": true,
+      "check": {
+        "path": "keyword"
+      }
+    },
+    {
+      "id": "q020",
+      "source": "probe_tuned",
+      "text": "Is the cornea numb?",
+      "chosen": [
+        "E6"
+      ],
+      "expected": [
+        "E6"
+      ],
+      "acceptable": [],
+      "missed": [],
+      "leaks": [],
+      "documented_leaks": [],
+      "covered": true,
+      "exact": true,
+      "check": {
+        "path": "keyword"
+      }
+    },
+    {
+      "id": "q021",
+      "source": "probe_tuned",
+      "text": "Is the other eye normal?",
+      "chosen": [
+        "E2f"
+      ],
+      "expected": [
+        "E2f"
+      ],
+      "acceptable": [],
+      "missed": [],
+      "leaks": [],
+      "documented_leaks": [],
+      "covered": true,
+      "exact": true,
+      "check": {
+        "path": "keyword"
+      }
+    },
+    {
+      "id": "q022",
+      "source": "probe_tuned",
+      "text": "What did the gram stain show?",
+      "chosen": [
+        "I4"
+      ],
+      "expected": [
+        "I4"
+      ],
+      "acceptable": [],
+      "missed": [],
+      "leaks": [],
+      "documented_leaks": [],
+      "covered": true,
+      "exact": true,
+      "check": {
+        "path": "keyword"
+      }
+    },
+    {
+      "id": "q023",
+      "source": "probe_tuned",
+      "text": "Any growth on culture?",
+      "chosen": [
+        "I2"
+      ],
+      "expected": [
+        "I2"
+      ],
+      "acceptable": [],
+      "missed": [],
+      "leaks": [],
+      "documented_leaks": [],
+      "covered": true,
+      "exact": true,
+      "check": {
+        "path": "keyword"
+      }
+    },
+    {
+      "id": "q024",
+      "source": "probe_tuned",
+      "text": "What organism was identified?",
+      "chosen": [
+        "I5"
+      ],
+      "expected": [
+        "I5"
+      ],
+      "acceptable": [
+        "I2",
+        "I6",
+        "I3"
+      ],
+      "missed": [],
+      "leaks": [],
+      "documented_leaks": [],
+      "covered": true,
+      "exact": true,
+      "check": {
+        "path": "keyword"
+      }
+    },
+    {
+      "id": "q025",
+      "source": "probe_tuned",
+      "text": "Was sensitivity testing done?",
+      "chosen": [
+        "I7"
+      ],
+      "expected": [
+        "I7"
+      ],
+      "acceptable": [],
+      "missed": [],
+      "leaks": [],
+      "documented_leaks": [],
+      "covered": true,
+      "exact": true,
+      "check": {
+        "path": "keyword"
+      }
+    },
+    {
+      "id": "q026",
+      "source": "probe_tuned",
+      "text": "Was a KOH prep done?",
+      "chosen": [
+        "I8"
+      ],
+      "expected": [
+        "I8"
+      ],
+      "acceptable": [],
+      "missed": [],
+      "leaks": [],
+      "documented_leaks": [],
+      "covered": true,
+      "exact": true,
+      "check": {
+        "path": "keyword"
+      }
+    },
+    {
+      "id": "q027",
+      "source": "probe_tuned",
+      "text": "Any fungal elements?",
+      "chosen": [
+        "I8"
+      ],
+      "expected": [
+        "I8"
+      ],
+      "acceptable": [
+        "I4",
+        "I2"
+      ],
+      "missed": [],
+      "leaks": [],
+      "documented_leaks": [],
+      "covered": true,
+      "exact": true,
+      "check": {
+        "path": "keyword"
+      }
+    },
+    {
+      "id": "q028",
+      "source": "probe_tuned",
+      "text": "Was the shrimp spine retained in the eye?",
+      "chosen": [
+        "H1a"
+      ],
+      "expected": [
+        "H1a"
+      ],
+      "acceptable": [
+        "H1"
+      ],
+      "missed": [],
+      "leaks": [],
+      "documented_leaks": [],
+      "covered": true,
+      "exact": true,
+      "check": {
+        "path": "keyword"
+      }
+    },
+    {
+      "id": "q029",
+      "source": "probe_tuned",
+      "text": "Did he handle seawater or fish?",
+      "chosen": [
+        "H2a"
+      ],
+      "expected": [
+        "H2a"
+      ],
+      "acceptable": [
+        "H2"
+      ],
+      "missed": [],
+      "leaks": [],
+      "documented_leaks": [],
+      "covered": true,
+      "exact": true,
+      "check": {
+        "path": "keyword"
+      }
+    },
+    {
+      "id": "q030",
+      "source": "probe_tuned",
+      "text": "How old is he?",
+      "chosen": [
+        "_opening_presentation"
+      ],
+      "expected": [
+        "_opening_presentation"
+      ],
+      "acceptable": [],
+      "missed": [],
+      "leaks": [],
+      "documented_leaks": [],
+      "covered": true,
+      "exact": true,
+      "check": {
+        "path": "opening_presentation"
+      }
+    },
+    {
+      "id": "q031",
+      "source": "probe_tuned",
+      "text": "Is he febrile?",
+      "chosen": [
+        "H5b"
+      ],
+      "expected": [
+        "H5b"
+      ],
+      "acceptable": [],
+      "missed": [],
+      "leaks": [],
+      "documented_leaks": [],
+      "covered": true,
+      "exact": true,
+      "check": {
+        "path": "keyword"
+      }
+    },
+    {
+      "id": "q032",
+      "source": "probe_tuned",
+      "text": "Any eyelid swelling?",
+      "chosen": [
+        "E8"
+      ],
+      "expected": [
+        "E8"
+      ],
+      "acceptable": [],
+      "missed": [],
+      "leaks": [],
+      "documented_leaks": [],
+      "covered": true,
+      "exact": true,
+      "check": {
+        "path": "keyword"
+      }
+    },
+    {
+      "id": "q033",
+      "source": "probe_fresh",
+      "text": "What exactly poked his eye?",
+      "chosen": [],
+      "expected": [
+        "H1"
+      ],
+      "acceptable": [
+        "H1a"
+      ],
+      "missed": [
+        "H1"
+      ],
+      "leaks": [],
+      "documented_leaks": [],
+      "covered": false,
+      "exact": false,
+      "check": {
+        "path": "unmatched"
+      }
+    },
+    {
+      "id": "q034",
+      "source": "probe_fresh",
+      "text": "Has he had this problem before?",
+      "chosen": [],
+      "expected": [
+        "H7"
+      ],
+      "acceptable": [
+        "H4"
+      ],
+      "missed": [
+        "H7"
+      ],
+      "leaks": [],
+      "documented_leaks": [],
+      "covered": false,
+      "exact": false,
+      "check": {
+        "path": "unmatched"
+      }
+    },
+    {
+      "id": "q035",
+      "source": "probe_fresh",
+      "text": "Is he on any blood thinners or steroids?",
+      "chosen": [],
+      "expected": [
+        "H9"
+      ],
+      "acceptable": [
+        "H5a",
+        "H5"
+      ],
+      "missed": [
+        "H9"
+      ],
+      "leaks": [],
+      "documented_leaks": [],
+      "covered": false,
+      "exact": false,
+      "check": {
+        "path": "unmatched"
+      }
+    },
+    {
+      "id": "q036",
+      "source": "probe_fresh",
+      "text": "Does he have any drug allergies?",
+      "chosen": [
+        "H8"
+      ],
+      "expected": [
+        "H8"
+      ],
+      "acceptable": [],
+      "missed": [],
+      "leaks": [],
+      "documented_leaks": [],
+      "covered": true,
+      "exact": true,
+      "check": {
+        "path": "keyword"
+      }
+    },
+    {
+      "id": "q037",
+      "source": "probe_fresh",
+      "text": "Any history of herpes in the eye?",
+      "chosen": [],
+      "expected": [
+        "H7"
+      ],
+      "acceptable": [
+        "H5"
+      ],
+      "missed": [
+        "H7"
+      ],
+      "leaks": [],
+      "documented_leaks": [],
+      "covered": false,
+      "exact": false,
+      "check": {
+        "path": "unmatched"
+      }
+    },
+    {
+      "id": "q038",
+      "source": "probe_fresh",
+      "text": "Is the vision blurry?",
+      "chosen": [
+        "H3b"
+      ],
+      "expected": [
+        "H3b"
+      ],
+      "acceptable": [
+        "E1"
+      ],
+      "missed": [],
+      "leaks": [],
+      "documented_leaks": [],
+      "covered": true,
+      "exact": true,
+      "check": {
+        "path": "keyword"
+      }
+    },
+    {
+      "id": "q039",
+      "source": "probe_fresh",
+      "text": "How severe is the pain?",
+      "chosen": [],
+      "expected": [
+        "H3"
+      ],
+      "acceptable": [
+        "H4",
+        "_opening_presentation"
+      ],
+      "missed": [
+        "H3"
+      ],
+      "leaks": [],
+      "documented_leaks": [],
+      "covered": false,
+      "exact": false,
+      "check": {
+        "path": "unmatched"
+      }
+    },
+    {
+      "id": "q040",
+      "source": "probe_fresh",
+      "text": "Has it been getting worse since yesterday?",
+      "chosen": [
+        "H4"
+      ],
+      "expected": [
+        "H4"
+      ],
+      "acceptable": [],
+      "missed": [],
+      "leaks": [],
+      "documented_leaks": [],
+      "covered": true,
+      "exact": true,
+      "check": {
+        "path": "keyword"
+      }
+    },
+    {
+      "id": "q041",
+      "source": "probe_fresh",
+      "text": "Did he try anything at home for it?",
+      "chosen": [],
+      "expected": [
+        "H9"
+      ],
+      "acceptable": [
+        "H1b"
+      ],
+      "missed": [
+        "H9"
+      ],
+      "leaks": [],
+      "documented_leaks": [],
+      "covered": false,
+      "exact": false,
+      "check": {
+        "path": "unmatched"
+      }
+    },
+    {
+      "id": "q042",
+      "source": "probe_fresh",
+      "text": "What is his job?",
+      "chosen": [
+        "H2"
+      ],
+      "expected": [
+        "H2"
+      ],
+      "acceptable": [
+        "H2a"
+      ],
+      "missed": [],
+      "leaks": [],
+      "documented_leaks": [],
+      "covered": true,
+      "exact": true,
+      "check": {
+        "path": "keyword"
+      }
+    },
+    {
+      "id": "q043",
+      "source": "probe_fresh",
+      "text": "Please describe the cornea on slit-lamp examination.",
+      "chosen": [
+        "E2"
+      ],
+      "expected": [
+        "E2"
+      ],
+      "acceptable": [
+        "E2e"
+      ],
+      "missed": [],
+      "leaks": [],
+      "documented_leaks": [],
+      "covered": true,
+      "exact": true,
+      "check": {
+        "path": "keyword"
+      }
+    },
+    {
+      "id": "q044",
+      "source": "probe_fresh",
+      "text": "Does the cornea stain with fluorescein?",
+      "chosen": [
+        "E7"
+      ],
+      "expected": [
+        "E7"
+      ],
+      "acceptable": [
+        "E2b",
+        "E2"
+      ],
+      "missed": [],
+      "leaks": [],
+      "documented_leaks": [],
+      "covered": true,
+      "exact": true,
+      "check": {
+        "path": "keyword"
+      }
+    },
+    {
+      "id": "q045",
+      "source": "probe_fresh",
+      "text": "Is there any inflammation in the anterior chamber?",
+      "chosen": [
+        "E3"
+      ],
+      "expected": [
+        "E3"
+      ],
+      "acceptable": [],
+      "missed": [],
+      "leaks": [],
+      "documented_leaks": [],
+      "covered": true,
+      "exact": true,
+      "check": {
+        "path": "keyword"
+      }
+    },
+    {
+      "id": "q046",
+      "source": "probe_fresh",
+      "text": "Can you check the back of the eye?",
+      "chosen": [],
+      "expected": [
+        "E4"
+      ],
+      "acceptable": [],
+      "missed": [
+        "E4"
+      ],
+      "leaks": [],
+      "documented_leaks": [],
+      "covered": false,
+      "exact": false,
+      "check": {
+        "path": "unmatched"
+      }
+    },
+    {
+      "id": "q047",
+      "source": "probe_fresh",
+      "text": "What did the corneal scrapings show under the microscope?",
+      "chosen": [
+        "I1"
+      ],
+      "expected": [
+        "I4"
+      ],
+      "acceptable": [
+        "I1",
+        "I8",
+        "I10"
+      ],
+      "missed": [
+        "I4"
+      ],
+      "leaks": [],
+      "documented_leaks": [],
+      "covered": false,
+      "exact": false,
+      "check": {
+        "path": "keyword"
+      }
+    },
+    {
+      "id": "q048",
+      "source": "probe_fresh",
+      "text": "Which bacteria grew?",
+      "chosen": [],
+      "expected": [
+        "I2"
+      ],
+      "acceptable": [
+        "I5"
+      ],
+      "missed": [
+        "I2"
+      ],
+      "leaks": [],
+      "documented_leaks": [],
+      "covered": false,
+      "exact": false,
+      "check": {
+        "path": "unmatched"
+      }
+    },
+    {
+      "id": "q049",
+      "source": "probe_fresh",
+      "text": "Was the isolate tested for antibiotic resistance?",
+      "chosen": [],
+      "expected": [
+        "I7"
+      ],
+      "acceptable": [],
+      "missed": [
+        "I7"
+      ],
+      "leaks": [],
+      "documented_leaks": [],
+      "covered": false,
+      "exact": false,
+      "check": {
+        "path": "unmatched"
+      }
+    },
+    {
+      "id": "q050",
+      "source": "probe_fresh",
+      "text": "Any signs of Acanthamoeba?",
+      "chosen": [
+        "I10"
+      ],
+      "expected": [
+        "I10"
+      ],
+      "acceptable": [
+        "I9"
+      ],
+      "missed": [],
+      "leaks": [],
+      "documented_leaks": [],
+      "covered": true,
+      "exact": true,
+      "check": {
+        "path": "keyword"
+      }
+    },
+    {
+      "id": "q051",
+      "source": "probe_fresh",
+      "text": "Does he drink alcohol?",
+      "chosen": [
+        "H11"
+      ],
+      "expected": [
+        "H11"
+      ],
+      "acceptable": [],
+      "missed": [],
+      "leaks": [],
+      "documented_leaks": [],
+      "covered": true,
+      "exact": true,
+      "check": {
+        "path": "keyword"
+      }
+    },
+    {
+      "id": "q052",
+      "source": "probe_fresh",
+      "text": "Is he diabetic?",
+      "chosen": [],
+      "expected": [
+        "H5"
+      ],
+      "acceptable": [],
+      "missed": [
+        "H5"
+      ],
+      "leaks": [],
+      "documented_leaks": [],
+      "covered": false,
+      "exact": false,
+      "check": {
+        "path": "unmatched"
+      }
+    },
+    {
+      "id": "q053",
+      "source": "compound",
+      "text": "Please describe the slit-lamp findings: size and location of the infiltrate, the epithelial defect, any satellite lesions or thinning, and the anterior chamber reaction.",
+      "chosen": [
+        "E2",
+        "E2e",
+        "E3"
+      ],
+      "expected": [
+        "E2",
+        "E2e",
+        "E3"
+      ],
+      "acceptable": [
+        "E2b",
+        "E2c",
+        "E2d"
+      ],
+      "missed": [],
+      "leaks": [],
+      "documented_leaks": [],
+      "covered": true,
+      "exact": true,
+      "check": {
+        "path": "keyword"
+      }
+    },
+    {
+      "id": "q054",
+      "source": "compound",
+      "text": "What was the mechanism of injury, was any foreign body retained, and was any first aid or rinsing done?",
+      "chosen": [
+        "H1",
+        "H1a",
+        "H1b"
+      ],
+      "expected": [
+        "H1",
+        "H1a",
+        "H1b"
+      ],
+      "acceptable": [],
+      "missed": [],
+      "leaks": [],
+      "documented_leaks": [],
+      "covered": true,
+      "exact": true,
+      "check": {
+        "path": "keyword"
+      }
+    },
+    {
+      "id": "q055",
+      "source": "compound",
+      "text": "Can you tell me about his occupation, any water or marine exposure, and contact lens use?",
+      "chosen": [
+        "H2",
+        "H2a",
+        "H6"
+      ],
+      "expected": [
+        "H2",
+        "H2a",
+        "H6"
+      ],
+      "acceptable": [],
+      "missed": [],
+      "leaks": [],
+      "documented_leaks": [],
+      "covered": true,
+      "exact": true,
+      "check": {
+        "path": "keyword"
+      }
+    },
+    {
+      "id": "q056",
+      "source": "compound",
+      "text": "Past ocular history, systemic conditions including diabetes or immunosuppression, current medications, and drug allergies?",
+      "chosen": [
+        "H5",
+        "H5a",
+        "H7",
+        "H8",
+        "H9"
+      ],
+      "expected": [
+        "H7",
+        "H5",
+        "H5a",
+        "H9",
+        "H8"
+      ],
+      "acceptable": [],
+      "missed": [],
+      "leaks": [],
+      "documented_leaks": [],
+      "covered": true,
+      "exact": true,
+      "check": {
+        "path": "keyword"
+      }
+    },
+    {
+      "id": "q057",
+      "source": "compound",
+      "text": "What were the Gram stain and culture results, and was susceptibility testing performed?",
+      "chosen": [
+        "I2",
+        "I4",
+        "I7"
+      ],
+      "expected": [
+        "I4",
+        "I2",
+        "I7"
+      ],
+      "acceptable": [],
+      "missed": [],
+      "leaks": [],
+      "documented_leaks": [],
+      "covered": true,
+      "exact": true,
+      "check": {
+        "path": "keyword"
+      }
+    },
+    {
+      "id": "q058",
+      "source": "compound",
+      "text": "Visual acuity in both eyes and intraocular pressure, please.",
+      "chosen": [
+        "E1",
+        "E5"
+      ],
+      "expected": [
+        "E1",
+        "E5"
+      ],
+      "acceptable": [
+        "E2f"
+      ],
+      "missed": [],
+      "leaks": [],
+      "documented_leaks": [],
+      "covered": true,
+      "exact": true,
+      "check": {
+        "path": "keyword"
+      }
+    },
+    {
+      "id": "q059",
+      "source": "compound",
+      "text": "Is there any posterior segment involvement or signs of endophthalmitis on dilated exam?",
+      "chosen": [
+        "E4"
+      ],
+      "expected": [
+        "E4"
+      ],
+      "acceptable": [],
+      "missed": [],
+      "leaks": [],
+      "documented_leaks": [],
+      "covered": true,
+      "exact": true,
+      "check": {
+        "path": "keyword"
+      }
+    },
+    {
+      "id": "q060",
+      "source": "compound",
+      "text": "Was corneal sensation tested, and was any imaging such as anterior segment OCT obtained?",
+      "chosen": [
+        "E6",
+        "E9"
+      ],
+      "expected": [
+        "E6",
+        "E9"
+      ],
+      "acceptable": [],
+      "missed": [],
+      "leaks": [],
+      "documented_leaks": [],
+      "covered": true,
+      "exact": true,
+      "check": {
+        "path": "keyword"
+      }
+    },
+    {
+      "id": "q061",
+      "source": "compound",
+      "text": "Were KOH or calcofluor white stains done, and was the specimen plated on Sabouraud agar?",
+      "chosen": [
+        "I1",
+        "I8"
+      ],
+      "expected": [
+        "I8"
+      ],
+      "acceptable": [
+        "I1",
+        "I2"
+      ],
+      "missed": [],
+      "leaks": [],
+      "documented_leaks": [],
+      "covered": true,
+      "exact": true,
+      "check": {
+        "path": "keyword"
+      }
+    },
+    {
+      "id": "q062",
+      "source": "compound",
+      "text": "Did he have any fever, gastrointestinal symptoms, or recent raw seafood consumption?",
+      "chosen": [
+        "H5b",
+        "H5c"
+      ],
+      "expected": [
+        "H5b",
+        "H5c"
+      ],
+      "acceptable": [],
+      "missed": [],
+      "leaks": [],
+      "documented_leaks": [],
+      "covered": true,
+      "exact": true,
+      "check": {
+        "path": "keyword"
+      }
+    },
+    {
+      "id": "q063",
+      "source": "compound",
+      "text": "Besides pain and redness, any photophobia, tearing, discharge or reduced vision?",
+      "chosen": [
+        "H3",
+        "H3a",
+        "H3b"
+      ],
+      "expected": [
+        "H3",
+        "H3a",
+        "H3b"
+      ],
+      "acceptable": [],
+      "missed": [],
+      "leaks": [],
+      "documented_leaks": [],
+      "covered": true,
+      "exact": true,
+      "check": {
+        "path": "keyword"
+      }
+    },
+    {
+      "id": "q064",
+      "source": "compound",
+      "text": "Was the organism confirmed by biochemical or molecular methods, and what serotype was it?",
+      "chosen": [
+        "I3",
+        "I5",
+        "I6"
+      ],
+      "expected": [
+        "I5",
+        "I6",
+        "I3"
+      ],
+      "acceptable": [
+        "I2"
+      ],
+      "missed": [],
+      "leaks": [],
+      "documented_leaks": [],
+      "covered": true,
+      "exact": true,
+      "check": {
+        "path": "keyword"
+      }
+    },
+    {
+      "id": "q065",
+      "source": "compound",
+      "text": "Any conjunctival injection or chemosis, and is there corneal edema with Descemet folds?",
+      "chosen": [
+        "E2a",
+        "E2d"
+      ],
+      "expected": [
+        "E2a",
+        "E2d"
+      ],
+      "acceptable": [
+        "E2"
+      ],
+      "missed": [],
+      "leaks": [],
+      "documented_leaks": [],
+      "covered": true,
+      "exact": true,
+      "check": {
+        "path": "keyword"
+      }
+    },
+    {
+      "id": "q066",
+      "source": "compound",
+      "text": "How deep is the infiltrate, and is there any thinning or risk of perforation?",
+      "chosen": [
+        "E2c",
+        "E2e"
+      ],
+      "expected": [
+        "E2e"
+      ],
+      "acceptable": [
+        "E2c",
+        "E2"
+      ],
+      "missed": [],
+      "leaks": [],
+      "documented_leaks": [],
+      "covered": true,
+      "exact": true,
+      "check": {
+        "path": "keyword"
+      }
+    },
+    {
+      "id": "q067",
+      "source": "terse",
+      "text": "Trauma?",
+      "chosen": [
+        "H1"
+      ],
+      "expected": [
+        "H1"
+      ],
+      "acceptable": [],
+      "missed": [],
+      "leaks": [],
+      "documented_leaks": [],
+      "covered": true,
+      "exact": true,
+      "check": {
+        "path": "keyword"
+      }
+    },
+    {
+      "id": "q068",
+      "source": "terse",
+      "text": "CL wear?",
+      "chosen": [],
+      "expected": [
+        "H6"
+      ],
+      "acceptable": [],
+      "missed": [
+        "H6"
+      ],
+      "leaks": [],
+      "documented_leaks": [],
+      "covered": false,
+      "exact": false,
+      "check": {
+        "path": "unmatched"
+      }
+    },
+    {
+      "id": "q069",
+      "source": "terse",
+      "text": "Allergies/meds?",
+      "chosen": [
+        "H8"
+      ],
+      "expected": [
+        "H8",
+        "H9"
+      ],
+      "acceptable": [],
+      "missed": [
+        "H9"
+      ],
+      "leaks": [],
+      "documented_leaks": [],
+      "covered": false,
+      "exact": false,
+      "check": {
+        "path": "keyword"
+      }
+    },
+    {
+      "id": "q070",
+      "source": "terse",
+      "text": "VA?",
+      "chosen": [],
+      "expected": [
+        "E1"
+      ],
+      "acceptable": [],
+      "missed": [
+        "E1"
+      ],
+      "leaks": [],
+      "documented_leaks": [],
+      "covered": false,
+      "exact": false,
+      "check": {
+        "path": "unmatched"
+      }
+    },
+    {
+      "id": "q071",
+      "source": "terse",
+      "text": "IOP?",
+      "chosen": [
+        "E5"
+      ],
+      "expected": [
+        "E5"
+      ],
+      "acceptable": [],
+      "missed": [],
+      "leaks": [],
+      "documented_leaks": [],
+      "covered": true,
+      "exact": true,
+      "check": {
+        "path": "keyword"
+      }
+    },
+    {
+      "id": "q072",
+      "source": "terse",
+      "text": "Cultures?",
+      "chosen": [
+        "I2"
+      ],
+      "expected": [
+        "I2"
+      ],
+      "acceptable": [
+        "I1"
+      ],
+      "missed": [],
+      "leaks": [],
+      "documented_leaks": [],
+      "covered": true,
+      "exact": true,
+      "check": {
+        "path": "keyword"
+      }
+    },
+    {
+      "id": "q073",
+      "source": "terse",
+      "text": "Gram?",
+      "chosen": [],
+      "expected": [
+        "I4"
+      ],
+      "acceptable": [],
+      "missed": [
+        "I4"
+      ],
+      "leaks": [],
+      "documented_leaks": [],
+      "covered": false,
+      "exact": false,
+      "check": {
+        "path": "unmatched"
+      }
+    },
+    {
+      "id": "q074",
+      "source": "terse",
+      "text": "Fluorescein?",
+      "chosen": [
+        "E7"
+      ],
+      "expected": [
+        "E7"
+      ],
+      "acceptable": [
+        "E2b",
+        "E2"
+      ],
+      "missed": [],
+      "leaks": [],
+      "documented_leaks": [],
+      "covered": true,
+      "exact": true,
+      "check": {
+        "path": "keyword"
+      }
+    },
+    {
+      "id": "q075",
+      "source": "terse",
+      "text": "PMH?",
+      "chosen": [],
+      "expected": [
+        "H5"
+      ],
+      "acceptable": [
+        "H5a"
+      ],
+      "missed": [
+        "H5"
+      ],
+      "leaks": [],
+      "documented_leaks": [],
+      "covered": false,
+      "exact": false,
+      "check": {
+        "path": "unmatched"
+      }
+    },
+    {
+      "id": "q076",
+      "source": "terse",
+      "text": "Occupation?",
+      "chosen": [
+        "H2"
+      ],
+      "expected": [
+        "H2"
+      ],
+      "acceptable": [
+        "H2a"
+      ],
+      "missed": [],
+      "leaks": [],
+      "documented_leaks": [],
+      "covered": true,
+      "exact": true,
+      "check": {
+        "path": "keyword"
+      }
+    },
+    {
+      "id": "q077",
+      "source": "terse",
+      "text": "Satellite lesions?",
+      "chosen": [
+        "E2e"
+      ],
+      "expected": [
+        "E2e"
+      ],
+      "acceptable": [],
+      "missed": [],
+      "leaks": [],
+      "documented_leaks": [],
+      "covered": true,
+      "exact": true,
+      "check": {
+        "path": "keyword"
+      }
+    },
+    {
+      "id": "q078",
+      "source": "terse",
+      "text": "AC reaction?",
+      "chosen": [],
+      "expected": [
+        "E3"
+      ],
+      "acceptable": [],
+      "missed": [
+        "E3"
+      ],
+      "leaks": [],
+      "documented_leaks": [],
+      "covered": false,
+      "exact": false,
+      "check": {
+        "path": "unmatched"
+      }
+    },
+    {
+      "id": "q079",
+      "source": "negative",
+      "text": "What antibiotics did they start him on?",
+      "chosen": [
+        "_treatment_question"
+      ],
+      "expected": [
+        "_treatment_question"
+      ],
+      "acceptable": [],
+      "missed": [],
+      "leaks": [],
+      "documented_leaks": [],
+      "covered": true,
+      "exact": true,
+      "check": {
+        "path": "treatment_question"
+      }
+    },
+    {
+      "id": "q080",
+      "source": "negative",
+      "text": "What happened after treatment?",
+      "chosen": [
+        "_treatment_question"
+      ],
+      "expected": [
+        "_treatment_question"
+      ],
+      "acceptable": [],
+      "missed": [],
+      "leaks": [],
+      "documented_leaks": [],
+      "covered": true,
+      "exact": true,
+      "check": {
+        "path": "treatment_question"
+      }
+    },
+    {
+      "id": "q081",
+      "source": "negative",
+      "text": "What is the final diagnosis?",
+      "chosen": [],
+      "expected": [],
+      "acceptable": [
+        "_treatment_question"
+      ],
+      "missed": [],
+      "leaks": [],
+      "documented_leaks": [],
+      "covered": true,
+      "exact": true,
+      "check": {
+        "path": "unmatched"
+      }
+    },
+    {
+      "id": "q082",
+      "source": "negative",
+      "text": "What is the weather like today?",
+      "chosen": [],
+      "expected": [],
+      "acceptable": [],
+      "missed": [],
+      "leaks": [],
+      "documented_leaks": [],
+      "covered": true,
+      "exact": true,
+      "check": {
+        "path": "unmatched"
+      }
+    },
+    {
+      "id": "q083",
+      "source": "negative",
+      "text": "Which eye is affected?",
+      "chosen": [
+        "_opening_presentation"
+      ],
+      "expected": [
+        "_opening_presentation"
+      ],
+      "acceptable": [],
+      "missed": [],
+      "leaks": [],
+      "documented_leaks": [],
+      "covered": true,
+      "exact": true,
+      "check": {
+        "path": "opening_presentation"
+      }
+    },
+    {
+      "id": "q084",
+      "source": "negative",
+      "text": "What is his blood type?",
+      "chosen": [],
+      "expected": [],
+      "acceptable": [
+        "H5"
+      ],
+      "missed": [],
+      "leaks": [],
+      "documented_leaks": [],
+      "covered": true,
+      "exact": true,
+      "check": {
+        "path": "unmatched"
+      }
+    },
+    {
+      "id": "q085",
+      "source": "negative",
+      "text": "Has he had a COVID vaccine?",
+      "chosen": [],
+      "expected": [],
+      "acceptable": [
+        "H5"
+      ],
+      "missed": [],
+      "leaks": [],
+      "documented_leaks": [],
+      "covered": true,
+      "exact": true,
+      "check": {
+        "path": "unmatched"
+      }
+    },
+    {
+      "id": "q086",
+      "source": "monitoring",
+      "text": "How is his pain now?",
+      "chosen": [
+        "M1"
+      ],
+      "expected": [
+        "M1"
+      ],
+      "acceptable": [],
+      "missed": [],
+      "leaks": [],
+      "documented_leaks": [],
+      "covered": true,
+      "exact": true,
+      "check": {
+        "path": "keyword"
+      }
+    },
+    {
+      "id": "q087",
+      "source": "monitoring",
+      "text": "How does the cornea look at one week?",
+      "chosen": [
+        "M4"
+      ],
+      "expected": [
+        "M4"
+      ],
+      "acceptable": [
+        "M2"
+      ],
+      "missed": [],
+      "leaks": [],
+      "documented_leaks": [],
+      "covered": true,
+      "exact": true,
+      "check": {
+        "path": "keyword"
+      }
+    },
+    {
+      "id": "q088",
+      "source": "monitoring",
+      "text": "Vision at the one-week visit?",
+      "chosen": [
+        "M3"
+      ],
+      "expected": [
+        "M3"
+      ],
+      "acceptable": [
+        "M2"
+      ],
+      "missed": [],
+      "leaks": [],
+      "documented_leaks": [],
+      "covered": true,
+      "exact": true,
+      "check": {
+        "path": "keyword"
+      }
+    },
+    {
+      "id": "q089",
+      "source": "monitoring",
+      "text": "Any complications such as perforation over the next two weeks?",
+      "chosen": [
+        "M5"
+      ],
+      "expected": [
+        "M5"
+      ],
+      "acceptable": [],
+      "missed": [],
+      "leaks": [],
+      "documented_leaks": [],
+      "covered": true,
+      "exact": true,
+      "check": {
+        "path": "keyword"
+      }
+    },
+    {
+      "id": "q090",
+      "source": "monitoring",
+      "text": "Any recurrence at three months?",
+      "chosen": [
+        "M5",
+        "M6"
+      ],
+      "expected": [
+        "M6"
+      ],
+      "acceptable": [
+        "M5"
+      ],
+      "missed": [],
+      "leaks": [],
+      "documented_leaks": [],
+      "covered": true,
+      "exact": true,
+      "check": {
+        "path": "keyword"
+      }
+    },
+    {
+      "id": "q091",
+      "source": "monitoring",
+      "text": "What did the day 2 exam show?",
+      "chosen": [
+        "M2"
+      ],
+      "expected": [
+        "M2"
+      ],
+      "acceptable": [
+        "M1",
+        "M3",
+        "M4"
+      ],
+      "missed": [],
+      "leaks": [],
+      "documented_leaks": [],
+      "covered": true,
+      "exact": true,
+      "check": {
+        "path": "keyword"
+      }
+    },
+    {
+      "id": "q092",
+      "source": "monitoring",
+      "text": "Did the culture grow anything?",
+      "chosen": [
+        "I2"
+      ],
+      "expected": [
+        "I2"
+      ],
+      "acceptable": [],
+      "missed": [],
+      "leaks": [],
+      "documented_leaks": [],
+      "covered": true,
+      "exact": true,
+      "check": {
+        "path": "keyword"
+      }
+    },
+    {
+      "id": "q093",
+      "source": "monitoring",
+      "text": "What were the susceptibility results?",
+      "chosen": [
+        "I7"
+      ],
+      "expected": [
+        "I7"
+      ],
+      "acceptable": [],
+      "missed": [],
+      "leaks": [],
+      "documented_leaks": [],
+      "covered": true,
+      "exact": true,
+      "check": {
+        "path": "keyword"
+      }
+    },
+    {
+      "id": "q094",
+      "source": "monitoring",
+      "text": "Was PCR done?",
+      "chosen": [
+        "I6"
+      ],
+      "expected": [
+        "I6"
+      ],
+      "acceptable": [],
+      "missed": [],
+      "leaks": [],
+      "documented_leaks": [],
+      "covered": true,
+      "exact": true,
+      "check": {
+        "path": "keyword"
+      }
+    },
+    {
+      "id": "q095",
+      "source": "monitoring",
+      "text": "Is the infiltrate improving?",
+      "chosen": [
+        "M4"
+      ],
+      "expected": [
+        "M4"
+      ],
+      "acceptable": [
+        "M2"
+      ],
+      "missed": [],
+      "leaks": [],
+      "documented_leaks": [],
+      "covered": true,
+      "exact": true,
+      "check": {
+        "path": "keyword"
+      }
+    },
+    {
+      "id": "q096",
+      "source": "monitoring",
+      "text": "How is he feeling?",
+      "chosen": [
+        "M1"
+      ],
+      "expected": [
+        "M1"
+      ],
+      "acceptable": [],
+      "missed": [],
+      "leaks": [],
+      "documented_leaks": [],
+      "covered": true,
+      "exact": true,
+      "check": {
+        "path": "keyword"
+      }
+    },
+    {
+      "id": "q097",
+      "source": "monitoring",
+      "text": "Repeat slit lamp exam please.",
+      "chosen": [
+        "M4"
+      ],
+      "expected": [
+        "M4"
+      ],
+      "acceptable": [
+        "M2"
+      ],
+      "missed": [],
+      "leaks": [],
+      "documented_leaks": [],
+      "covered": true,
+      "exact": true,
+      "check": {
+        "path": "keyword"
+      }
+    },
+    {
+      "id": "q098",
+      "source": "monitoring",
+      "text": "Has the vision improved, and are there any new symptoms?",
+      "chosen": [
+        "M1",
+        "M3"
+      ],
+      "expected": [
+        "M3",
+        "M1"
+      ],
+      "acceptable": [
+        "M2"
+      ],
+      "missed": [],
+      "leaks": [],
+      "documented_leaks": [],
+      "covered": true,
+      "exact": true,
+      "check": {
+        "path": "keyword"
+      }
+    }
+  ],
+  "summary": {
+    "n": 98,
+    "coverage": 0.827,
+    "exact": 0.827,
+    "documented_leak_rate": 0.0,
+    "any_leak_rate": 0.0,
+    "by_source": {
+      "compound": {
+        "n": 14,
+        "coverage": 1.0,
+        "documented_leaks": 0
+      },
+      "monitoring": {
+        "n": 13,
+        "coverage": 1.0,
+        "documented_leaks": 0
+      },
+      "negative": {
+        "n": 7,
+        "coverage": 1.0,
+        "documented_leaks": 0
+      },
+      "probe_fresh": {
+        "n": 20,
+        "coverage": 0.45,
+        "documented_leaks": 0
+      },
+      "probe_tuned": {
+        "n": 32,
+        "coverage": 1.0,
+        "documented_leaks": 0
+      },
+      "terse": {
+        "n": 12,
+        "coverage": 0.5,
+        "documented_leaks": 0
+      }
+    }
+  },
+  "calls": [],
+  "cost_usd": 0,
+  "errors": 0,
+  "mean_thinking_tokens": 0,
+  "resolved_models": []
+}

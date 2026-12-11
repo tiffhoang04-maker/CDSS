@@ -1,0 +1,92 @@
+{
+  "case_id": "case_002_vibrio_shrimp",
+  "case_role": "development",
+  "answer_bank_sha256": "95b37b423b6ddff79cbf4b7b52bcd398f3c674025910257972ca272ed56c1d0a",
+  "answer_bank_status": "draft",
+  "arm": "kg",
+  "tested_model": {
+    "model": "claude-haiku-5-5",
+    "effort": null
+  },
+  "matcher": {
+    "kind": "claude_cli",
+    "model": "claude-sonnet-5-5",
+    "effort": "low",
+    "cli_version": "2.1.322 (Claude Code)",
+    "prompt_sha256": "e6f903fd9a74c97ebcf329a4cf26157468e940f9f0715b0cb2f4cb6508f504d9",
+    "retries": 1
+  },
+  "match_mode": "semantic_first",
+  "routing_cache_scope": "per_run",
+  "limits": {
+    "max_model_turns": 24,
+    "max_cost_usd": 4.0,
+    "turn_timeout_s": 900,
+    "max_consecutive_problems": 3
+  },
+  "code_version": "1087d99-dirty",
+  "label": "audit2",
+  "status": "completed",
+  "started_at": "2026-12-09T13:21:16-0800",
+  "system_prompt_sha256": "7edd358453ff121b55a16dccb2c941388acce9c7de17964e42563c763ceb10fa",
+  "end_reason": "case_finalized",
+  "end_message": "The model finalised the case on the server.",
+  "ended_at": "2026-12-09T13:25:00-0800",
+  "model_turns": 5,
+  "tested_model_cost_usd": 0.116,
+  "plans_committed": 3,
+  "request_turns": 4,
+  "encounter_count": 1,
+  "startup": {
+    "tools": [
+      "mcp__cdss-kg__action_propose",
+      "mcp__cdss-kg__action_set_status",
+      "mcp__cdss-kg__audit_trail",
+      "mcp__cdss-kg__case_finalize",
+      "mcp__cdss-kg__dx_coverage_report",
+      "mcp__cdss-kg__dx_propose_differential",
+      "mcp__cdss-kg__dx_readiness_check",
+      "mcp__cdss-kg__dx_record_evidence",
+      "mcp__cdss-kg__encounter_close",
+      "mcp__cdss-kg__encounter_open",
+      "mcp__cdss-kg__encounter_state",
+      "mcp__cdss-kg__information_request",
+      "mcp__cdss-kg__kg_actions_for_targets",
+      "mcp__cdss-kg__kg_alternatives_for_action",
+      "mcp__cdss-kg__kg_condition_evidence",
+      "mcp__cdss-kg__kg_cypher",
+      "mcp__cdss-kg__kg_differentiating_actions",
+      "mcp__cdss-kg__kg_disease_hierarchy",
+      "mcp__cdss-kg__kg_diseases_for_findings",
+      "mcp__cdss-kg__kg_resources_for_action",
+      "mcp__cdss-kg__kg_schema",
+      "mcp__cdss-kg__kg_treatments_for_disease",
+      "mcp__cdss-kg__obs_correct",
+      "mcp__cdss-kg__obs_submit",
+      "mcp__cdss-kg__obs_submit_result",
+      "mcp__cdss-kg__patient_create",
+      "mcp__cdss-kg__patient_lookup",
+      "mcp__cdss-kg__patient_update",
+      "mcp__cdss-kg__plan_commit",
+      "mcp__cdss-kg__resolve_disease",
+      "mcp__cdss-kg__resolve_phenotype",
+      "mcp__cdss-kg__resolve_term",
+      "mcp__cdss-kg__rx_recommend",
+      "mcp__cdss-kg__workflow_escalate",
+      "mcp__cdss-kg__workflow_set_uncertainty",
+      "mcp__cdss-kg__workflow_transition"
+    ],
+    "mcp_servers": [
+      {
+        "name": "cdss-kg",
+        "status": "connected",
+        "source": "dynamic"
+      }
+    ],
+    "model": "claude-haiku-5-5",
+    "claude_code_version": "2.1.322",
+    "permissionMode": "default"
+  },
+  "matcher_calls": 16,
+  "matcher_cost_usd": 0.0952
+}

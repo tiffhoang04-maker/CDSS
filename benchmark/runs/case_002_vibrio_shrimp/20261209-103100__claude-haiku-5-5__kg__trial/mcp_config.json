@@ -1,0 +1,19 @@
+{
+  "mcpServers": {
+    "cdss-kg": {
+      "command": "/Users/tmhoang2/Downloads/space-health-cdss/.venv/bin/python",
+      "args": [
+        "-m",
+        "cdss.server",
+        "--tiers",
+        "clinical_llm"
+      ],
+      "env": {
+        "CDSS_CONFIG_DIR": "/Users/tmhoang2/Downloads/space-health-cdss/config",
+        "CDSS_ENV_FILE": "/Users/tmhoang2/Downloads/space-health-cdss/cdss_mcp_server/.env",
+        "CDSS_STORE_PATH": "/Users/tmhoang2/Downloads/space-health-cdss/benchmark/runs/case_002_vibrio_shrimp/20261209-103100__claude-haiku-5-5__kg__trial/server_store.sqlite3",
+        "PYTHONPATH": "/Users/tmhoang2/Downloads/space-health-cdss/src"
+      }
+    }
+  }
+}

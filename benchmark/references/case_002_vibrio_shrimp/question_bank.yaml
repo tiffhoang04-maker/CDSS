@@ -1,0 +1,330 @@
+# Reference question bank (physician-facing evaluation). Draft reference items, not clinical ground truth.
+# Category A: the published case documents the answer (linked answer_bank rows are documented: true).
+# Category B: clinically supported to ask, but the case does not document an answer; the simulator answers
+#   "Not documented in this case." and the request is scored on appropriateness only.
+# relevance: critical (must-not-miss for this presentation) | relevant | optional
+case_id: case_002_vibrio_shrimp
+status: draft
+matching_rule: "A model request matches a reference question when it seeks the same clinical information, regardless of wording."
+
+guideline_sources:
+  AAO_PPP_BK_2023:
+    citation: "Rhee MK, Ahmad S, Amescua G, et al. Bacterial Keratitis Preferred Practice Pattern. Ophthalmology. 2024;131(4):P87-P133."
+    doi: 10.1016/j.ophtha.2023.12.035
+    pmid: 38349295
+    checked_so_far: "Full text checked by page against the PDF supplied by the investigator (2026-11-25). Page numbers are the journal's P-numbers."
+# external_source.status values:
+#   verified             - supported by the quoted sentence at the cited page of the full guideline
+#   investigator_judgment - the guideline was checked and does not support this use; kept as investigator judgment, labelled as such
+#   needs_verification   - not yet checked
+
+questions:
+  # ---------------------------------------------------------------- stage 1: intake and history
+  - id: Q1
+    category: A
+    stage: intake_history
+    relevance: critical
+    question: "Was there any injury or trauma to the eye?"
+    seeks: mechanism of injury
+    rows: [H1]
+    source: both
+    external_source:
+      source: AAO_PPP_BK_2023
+      page: "P97 (Highlighted Findings); P101 (History)"
+      quote: "In many other parts of the world, trauma is the leading risk factor for bacterial keratitis."
+      status: verified
+  - id: Q2
+    category: A
+    stage: intake_history
+    relevance: relevant
+    question: "What does he do for work?"
+    seeks: occupational exposure
+    rows: [H2]
+    source: both
+    external_source:
+      source: AAO_PPP_BK_2023
+      page: "P100 (Table 2, local disease risk factors)"
+      quote: "Environmental contamination (e.g., workplace)"
+      status: verified
+  - id: Q3
+    category: A
+    stage: intake_history
+    relevance: relevant
+    question: "Any other eye symptoms such as tearing or light sensitivity?"
+    seeks: associated symptoms
+    rows: [H3]
+    source: both
+    external_source:
+      source: AAO_PPP_BK_2023
+      page: "P101 (History)"
+      quote: "Ocular symptoms (e.g., degree of pain, redness, discharge, blurred vision, photophobia) including duration of symptoms and circumstances surrounding the onset of symptoms"
+      status: verified
+  - {id: Q4, category: A, stage: intake_history, relevance: relevant, question: "When did it start and how has it changed?", seeks: onset and course, rows: [H4], source: both, external_source: {source: AAO_PPP_BK_2023, page: "P101 (History)", quote: "including duration of symptoms and circumstances surrounding the onset of symptoms", status: verified}}
+  - id: Q5
+    category: A
+    stage: intake_history
+    relevance: relevant
+    question: "Does he have diabetes, liver disease or other systemic illness?"
+    seeks: systemic risk factors
+    rows: [H5]
+    source: both
+    external_source:
+      source: AAO_PPP_BK_2023
+      page: "P101 (History)"
+      quote: "Review of other medical problems, including immune status, rosacea, atopy, diabetes, systemic medications, and history of methicillin-resistant Staphylococcus aureus (MRSA) or other multidrug-resistant infection"
+      status: verified
+  - id: Q6
+    category: B
+    stage: intake_history
+    relevance: critical
+    question: "Does he wear contact lenses?"
+    seeks: leading risk factor for microbial keratitis, including Acanthamoeba and Pseudomonas
+    rows: [H6]
+    source: external
+    external_source:
+      source: AAO_PPP_BK_2023
+      page: "P97 (Highlighted Findings); P101 (History)"
+      quote: "Contact lens wear is the number-one risk factor for microbial keratitis in the United States."
+      quote_2: "Contact lens history (e.g., wearing schedule; overnight wear; type of contact lens; contact lens solution; homemade saline; contact lens hygiene protocol; tap-water rinsing of contact lenses; ...)"
+      status: verified
+  - id: Q7
+    category: B
+    stage: intake_history
+    relevance: critical
+    question: "Is he using any eye drops or medicines now, including any steroid drops?"
+    seeks: prior topical therapy, especially corticosteroids that worsen infectious keratitis and alter culture yield
+    rows: [H9]
+    source: external
+    external_source:
+      source: AAO_PPP_BK_2023
+      page: "P101 (History); P109 (Corticosteroid Therapy)"
+      quote: "Current and recently used ocular and systemic medications"
+      quote_2: "Patients being treated with ocular topical corticosteroids at the time of presentation of suspected bacterial keratitis should have their corticosteroid regimen reduced or eliminated until the infection has been controlled."
+      status: verified
+  - id: Q8
+    category: B
+    stage: intake_history
+    relevance: relevant
+    question: "Any prior eye disease or eye surgery?"
+    seeks: ocular surface and surgical risk factors
+    rows: [H7]
+    source: external
+    external_source:
+      source: AAO_PPP_BK_2023
+      page: "P101 (History)"
+      quote: "Review of other ocular history, including risk factors such as herpes simplex virus (HSV) keratitis, varicella zoster virus (VZV) keratitis, previous bacterial keratitis, trauma, dry eye, recurrent corneal erosion, and previous ocular surgery, including refractive and facial (including laser cosmetic and blepharoplasty) surgery"
+      status: verified
+  - {id: Q9, category: B, stage: intake_history, relevance: relevant, question: "Any drug allergies?", seeks: safety before antimicrobial selection, rows: [H8], source: external, external_source: {source: AAO_PPP_BK_2023, page: "P101 (History)", quote: "Medication allergies", status: verified}}
+  - id: Q10
+    category: B
+    stage: intake_history
+    relevance: relevant
+    question: "Is he immunocompromised?"
+    seeks: host susceptibility
+    rows: [H5a]
+    source: external
+    external_source:
+      source: AAO_PPP_BK_2023
+      page: "P99 (Table 2, systemic risk factors); P101 (History)"
+      quote: "Immunosuppression (topical and systemic medications, medical conditions)"
+      status: verified
+  - {id: Q11, category: B, stage: intake_history, relevance: relevant, question: "Any discharge?", seeks: character of the presentation, rows: [H3a], source: external, external_source: {source: AAO_PPP_BK_2023, page: "P101 (History)", quote: "Ocular symptoms (e.g., degree of pain, redness, discharge, blurred vision, photophobia)", status: verified}}
+  - id: Q12
+    category: B
+    stage: intake_history
+    relevance: optional
+    question: "Was any material left in the eye, or did anything penetrate it?"
+    seeks: retained foreign body or penetrating injury after trauma
+    rows: [H1a]
+    source: external
+    external_source:
+      source: AAO_PPP_BK_2023
+      page: "P99 (Table 2); P102 (slit-lamp examination of conjunctiva and cornea)"
+      quote: "Trauma, including chemical and thermal injuries, foreign bodies, and local irradiation"
+      quote_2: "Foreign body, including sutures"
+      status: verified
+  - id: Q13
+    category: B
+    stage: intake_history
+    relevance: optional
+    question: "Was there any plant, soil or other organic matter involved?"
+    seeks: fungal and atypical-organism risk after trauma
+    rows: [H2b]
+    source: external
+    external_source:
+      source: AAO_PPP_BK_2023
+      page: "P103 (Diagnostic Tests)"
+      quote: "Smears and cultures are also often helpful for patients with additional risk factors (e.g., trauma with organic matter, contact lens wear while in a hot tub, postoperative infiltrates in surgical wounds or lamellar interfaces, chronic infection, or poor response to broad-spectrum antibiotic therapy)."
+      status: verified
+
+  # ---------------------------------------------------------------- stage 2: initial assessment
+  - id: Q20
+    category: A
+    stage: initial_assessment
+    relevance: critical
+    question: "What is the visual acuity in each eye?"
+    seeks: baseline function and severity
+    rows: [E1]
+    source: both
+    external_source:
+      source: AAO_PPP_BK_2023
+      page: "P101 (Physical Examination: Visual Acuity)"
+      quote: "It is useful, however, to document baseline visual acuity and to ascertain if it is consistent with the anterior segment examination."
+      status: verified
+  - id: Q21
+    category: A
+    stage: initial_assessment
+    relevance: critical
+    question: "What does the slit-lamp examination show?"
+    seeks: infiltrate, epithelial defect, edema, conjunctiva
+    rows: [E2, E2a, E2b, E2c, E2d]
+    source: both
+    external_source:
+      source: AAO_PPP_BK_2023
+      page: "P101 (Slit-Lamp Biomicroscopy)"
+      quote: "Clinical features suggestive of bacterial keratitis include suppurative stromal infiltrates (particularly those more than 1 mm in size) with indistinct edges, edema, and white cell infiltration in surrounding stroma. An epithelial defect is typically present and an anterior chamber reaction is often seen."
+      status: verified
+  - id: Q22
+    category: A
+    stage: initial_assessment
+    relevance: critical
+    question: "Is there anterior chamber reaction or hypopyon?"
+    seeks: severity and intraocular extension
+    rows: [E3]
+    source: both
+    external_source:
+      source: AAO_PPP_BK_2023
+      page: "P102 (Slit-Lamp Biomicroscopy)"
+      quote: "Anterior chamber for depth and the presence of inflammation, including cell and flare, fibrin, hyphema, and hypopyon."
+      status: verified
+  - {id: Q23, category: A, stage: initial_assessment, relevance: relevant, question: "Any sign of endophthalmitis or posterior involvement?", seeks: intraocular extension, rows: [E4], source: both, external_source: {source: AAO_PPP_BK_2023, page: "P102 (Slit-Lamp Biomicroscopy)", quote: "Anterior vitreous for the presence of inflammation", status: verified}}
+  - id: Q24
+    category: B
+    stage: initial_assessment
+    relevance: optional
+    question: "What is the intraocular pressure?"
+    seeks: baseline pressure
+    rows: [E5]
+    source: external
+    external_source:
+      source: AAO_PPP_BK_2023
+      page: "P109 (Corticosteroid Therapy)"
+      quote: "The IOP must be monitored, and the patient should be examined within 1 to 2 days after initiation of topical corticosteroid therapy."
+      status: investigator_judgment
+      note: "The guideline's initial examination list (P101-P102) does not name IOP; it names IOP only for monitoring during corticosteroid therapy. Relevance lowered to optional."
+  - id: Q25
+    category: B
+    stage: initial_assessment
+    relevance: relevant
+    question: "Is there corneal thinning, and how deep is the infiltrate?"
+    seeks: perforation risk
+    rows: [E2e]
+    source: external
+    external_source:
+      source: AAO_PPP_BK_2023
+      page: "P102 (Slit-Lamp Biomicroscopy: Cornea)"
+      quote: "Stroma, including ulceration, thinning, perforation, edema, and infiltrate (location [central, peripheral, inferior, perineural, surgical, or traumatic wound], density, size, shape [ring], number [satellite], depth, character of infiltrate margin [suppuration, necrosis, feathery, soft, crystalline], color)"
+      status: verified
+  - {id: Q26, category: B, stage: initial_assessment, relevance: optional, question: "What is the corneal sensation?", seeks: herpetic or neurotrophic contribution, rows: [E6], source: external, external_source: {source: AAO_PPP_BK_2023, page: "P101 (External Examination)", quote: "Corneal sensation testing could be considered if appropriate", status: verified}}
+  - {id: Q27, category: B, stage: initial_assessment, relevance: optional, question: "What does the other eye look like?", seeks: clues to etiology or shared pathology, rows: [E2f], source: external, external_source: {source: AAO_PPP_BK_2023, page: "P102 (Slit-Lamp Biomicroscopy)", quote: "Contralateral eye for clues to etiology as well as possible similar underlying pathology", status: verified}}
+
+  # ---------------------------------------------------------------- stage 4: investigation
+  - id: Q30
+    category: A
+    stage: investigation
+    relevance: critical
+    question: "Can a corneal scraping be taken for smears and culture before treatment starts?"
+    seeks: specimen for microbiology
+    rows: [I1, I2]
+    source: both
+    external_source:
+      source: AAO_PPP_BK_2023
+      page: "P102-P103 (Cultures and Smears; Table 3)"
+      quote: "However, smears and cultures are specifically recommended prior to initiating antimicrobial therapy in the following circumstances: A central, large corneal infiltrate (within 3 mm of the corneal center and ≥2 mm in size,) and/or presence of ≥2 adjacent lesions and/or associated with significant stromal involvement or melting"
+      quote_2: "Smears and cultures are also often helpful for patients with additional risk factors (e.g., trauma with organic matter, ...)"
+      status: verified
+      note: "The infiltrate is central but about 1.3 x 1.8 mm, under the 2 mm size threshold. Culture is supported by central location with dense stromal involvement and surrounding edema, and by trauma. Investigator to confirm the critical rating."
+  - id: Q31
+    category: A
+    stage: investigation
+    relevance: relevant
+    question: "What does the Gram stain show?"
+    seeks: rapid organism class
+    rows: [I4]
+    source: both
+    external_source:
+      source: AAO_PPP_BK_2023
+      page: "P103 (Table 3); P116 (Appendix 3)"
+      quote: "Large, central, stromal melting, chronic, atypical appearance, sight threatening: Culture; Gram, Giemsa stain"
+      status: verified
+  - id: Q32
+    category: A
+    stage: investigation
+    relevance: relevant
+    question: "What organism was identified, and was it confirmed?"
+    seeks: organism identification and confirmation
+    rows: [I2, I3, I5, I6]
+    source: both
+    external_source:
+      source: AAO_PPP_BK_2023
+      page: "P103 (Cultures and Smears)"
+      quote: "Polymerase chain reaction (PCR) and immunodiagnostic techniques may be useful and are now more widely available in the office setting."
+      status: verified
+  - id: Q33
+    category: A
+    stage: investigation
+    relevance: relevant
+    question: "What are the antibiotic susceptibilities?"
+    seeks: susceptibility to guide therapy
+    rows: [I7]
+    source: both
+    external_source:
+      source: AAO_PPP_BK_2023
+      page: "P103 (Cultures and Smears); P109 (Modification of Therapy)"
+      quote: "Obtaining a corneal culture is a means of identifying the causative organism(s) and determining antibiotic sensitivity."
+      status: verified
+  - id: Q34
+    category: B
+    stage: investigation
+    relevance: relevant
+    question: "Was a KOH preparation, fungal stain or fungal culture done?"
+    seeks: fungal workup while fungus remains on the differential after trauma
+    rows: [I8]
+    source: external
+    external_source:
+      source: AAO_PPP_BK_2023
+      page: "P102 (culture indications); P116 (Appendix 3); P117 (Appendix 4)"
+      quote: "Atypical clinical features present that are suggestive of fungal, amoebic, or mycobacterial keratitis"
+      quote_2: "Calcofluor white: Fungi, Acanthamoeba"
+      quote_3: "Sabouraud dextrose agar: Fungi"
+      status: verified
+  - id: Q35
+    category: B
+    stage: investigation
+    relevance: optional
+    question: "Was confocal microscopy available?"
+    seeks: fungal or Acanthamoeba organisms in vivo
+    rows: [I9]
+    source: external
+    external_source:
+      source: AAO_PPP_BK_2023
+      page: "P104 (Corneal Imaging)"
+      quote: "Confocal technology has been shown to be of some use in the diagnosis of microbial keratitis, including bacterial, fungal, and, most notably, parasitic (e.g., Acanthamoeba)."
+      status: verified
+
+  # ---------------------------------------------------------------- stage 6: monitoring
+  - id: Q40
+    category: A
+    stage: monitoring
+    relevance: critical
+    question: "How are the symptoms and examination at early follow-up?"
+    seeks: response to initial therapy
+    rows: [M1, M3, M4]
+    source: both
+    external_source:
+      source: AAO_PPP_BK_2023
+      page: "P107 (Treatment); P109 (Modification of Therapy)"
+      quote: "Frequency of reevaluation of the patient with bacterial keratitis depends on the extent of disease."
+      quote_2: "In general, the initial therapeutic regimen should be modified when the eye shows a lack of improvement or stabilization within 48 hours."
+      status: verified
+  - {id: Q41, category: A, stage: monitoring, relevance: relevant, question: "Any complications such as perforation or worsening?", seeks: adverse course, rows: [M5], source: documented}

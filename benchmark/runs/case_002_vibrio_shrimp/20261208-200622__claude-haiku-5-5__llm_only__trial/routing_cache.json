@@ -1,0 +1,83 @@
+{
+ "entries": {
+  "0f29950603c9a08a7d5b15c5": {
+   "ids": [
+    "E8",
+    "E2f"
+   ],
+   "text": "describe pupil size, shape, and reactivity in the right eye compared with the left"
+  },
+  "3291326b78b4e7561b10c0d5": {
+   "ids": [
+    "E5"
+   ],
+   "text": "intraocular pressure in both eyes by tonometry"
+  },
+  "369412c68e34f27b355591b2": {
+   "ids": [
+    "E9"
+   ],
+   "text": "orbital ct or ultrasound of the right eye to look for an intraocular foreign body or globe rupture"
+  },
+  "54da4f3f686c70e78f10836e": {
+   "ids": [
+    "H5b"
+   ],
+   "text": "are there associated nausea, vomiting, or headache"
+  },
+  "5a5a5127765c308d5b743001": {
+   "ids": [
+    "E1"
+   ],
+   "text": "measure visual acuity in each eye, with pinhole correction if needed"
+  },
+  "5ca9a2ec7fd594d3d9073f0b": {
+   "ids": [
+    "M4"
+   ],
+   "text": "slit-lamp examination of the right eye, including corneal or scleral laceration, seidel sign on fluorescein staining, and anterior chamber findings such as hyphema or cells"
+  },
+  "8047fa0b585b4b6d5e82d875": {
+   "ids": [
+    "E5"
+   ],
+   "text": "measure intraocular pressure in both eyes by tonometry"
+  },
+  "a9b8aad67e1c02d78edf08c2": {
+   "ids": [
+    "M4"
+   ],
+   "text": "pupil size, shape, and reactivity in the right eye compared with the left"
+  },
+  "af4bcda1ea0a65af4369c106": {
+   "ids": [
+    "H3b"
+   ],
+   "text": "is there any change in visual acuity, blurred vision, or seeing halos around lights"
+  },
+  "c0ac1c481fc4ac55aa975d06": {
+   "ids": [
+    "M4"
+   ],
+   "text": "dilated fundus examination of the right eye, including retina and vitreous"
+  },
+  "db67333c014cba6eca087823": {
+   "ids": [
+    "H6",
+    "H1"
+   ],
+   "text": "does he wear contact lenses, and has there been any trauma, foreign body, or recent eye procedure"
+  }
+ },
+ "meta": {
+  "answer_bank_sha256": "df61b30b55ff11f67195b5968248eca53820fb74887d1f02db7777ce22ddbab3",
+  "matcher": {
+   "cli_version": "2.1.322 (Claude Code)",
+   "effort": "low",
+   "kind": "claude_cli",
+   "model": "claude-sonnet-5-5",
+   "prompt_sha256": "e6f903fd9a74c97ebcf329a4cf26157468e940f9f0715b0cb2f4cb6508f504d9",
+   "retries": 1
+  }
+ }
+}

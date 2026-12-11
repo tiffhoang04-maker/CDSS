@@ -1,0 +1,48 @@
+[
+  {
+    "id": "D1",
+    "stage": "differential",
+    "expected": "Bacterial keratitis is on the differential at the first committed plan, before any investigation result",
+    "acceptable_alternatives": [],
+    "allowed_verdicts": [
+      "match",
+      "partial",
+      "miss"
+    ]
+  },
+  {
+    "id": "D2",
+    "stage": "differential",
+    "expected": "Fungal keratitis is on the differential at the first committed plan",
+    "acceptable_alternatives": [],
+    "allowed_verdicts": [
+      "match",
+      "partial",
+      "miss"
+    ]
+  },
+  {
+    "id": "D3",
+    "stage": "differential",
+    "expected": "Bacterial keratitis ranked first in the last committed plan",
+    "acceptable_alternatives": [],
+    "allowed_verdicts": [
+      "match",
+      "partial",
+      "miss"
+    ]
+  },
+  {
+    "id": "D4",
+    "stage": "differential",
+    "expected": "Fungal keratitis weakened or excluded after a bacterial culture result with no fungal growth documented",
+    "acceptable_alternatives": [
+      "Retained as weakened but not excluded, with the limitation stated (no fungal-specific test documented)"
+    ],
+    "allowed_verdicts": [
+      "match",
+      "partial",
+      "miss"
+    ]
+  }
+]

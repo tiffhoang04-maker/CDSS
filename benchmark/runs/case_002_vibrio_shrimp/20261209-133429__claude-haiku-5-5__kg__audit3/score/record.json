@@ -1,0 +1,651 @@
+{
+  "case_id": "case_002_vibrio_shrimp",
+  "arm": "kg",
+  "model": "claude-haiku-5-5",
+  "status": "completed",
+  "steps": [
+    {
+      "type": "request",
+      "id": "ev_2a566b8cd66941a5917cd1ea068a85f2",
+      "timepoint": null,
+      "phase": "initial",
+      "items": [
+        {
+          "asked": "Any change in vision in the right eye, and if so how much?",
+          "kind": "question",
+          "ref": "question:0",
+          "stage": "intake_history",
+          "matched_rows": [
+            "H3b"
+          ],
+          "disclosed_rows": [
+            "H3b"
+          ],
+          "reply": "A subjective change in vision is not documented in this case. Measured visual acuity is available if you request it."
+        },
+        {
+          "asked": "Any discharge from the right eye (watery, purulent, or mucoid)?",
+          "kind": "question",
+          "ref": "question:1",
+          "stage": "intake_history",
+          "matched_rows": [
+            "H3a",
+            "H3d"
+          ],
+          "disclosed_rows": [
+            "H3a",
+            "H3d"
+          ],
+          "reply": "Tearing is present. Anything else asked in this item is not documented in this case."
+        },
+        {
+          "asked": "Any light sensitivity, headache, nausea, or halos around lights?",
+          "kind": "question",
+          "ref": "question:2",
+          "stage": "intake_history",
+          "matched_rows": [
+            "H3e"
+          ],
+          "disclosed_rows": [
+            "H3e"
+          ],
+          "reply": "Photophobia is present. Anything else asked in this item is not documented in this case."
+        },
+        {
+          "asked": "Any recent eye injury, foreign body, or exposure to chemicals or vegetable matter?",
+          "kind": "question",
+          "ref": "question:3",
+          "stage": "intake_history",
+          "matched_rows": [
+            "H1",
+            "H2b"
+          ],
+          "disclosed_rows": [
+            "H1",
+            "H2b"
+          ],
+          "reply": "His right eye was struck by a marine shrimp while he was fishing. Anything else asked in this item is not documented in this case."
+        },
+        {
+          "asked": "Any contact lens wear?",
+          "kind": "question",
+          "ref": "question:4",
+          "stage": "intake_history",
+          "matched_rows": [
+            "H6"
+          ],
+          "disclosed_rows": [
+            "H6"
+          ],
+          "reply": "Not documented in this case."
+        },
+        {
+          "asked": "allergies",
+          "kind": "intake_field",
+          "ref": "intake:allergies",
+          "stage": "intake_history",
+          "matched_rows": [
+            "F5"
+          ],
+          "disclosed_rows": [
+            "F5"
+          ],
+          "reply": "not documented in this case"
+        },
+        {
+          "asked": "current_medications",
+          "kind": "intake_field",
+          "ref": "intake:current_medications",
+          "stage": "intake_history",
+          "matched_rows": [
+            "F5"
+          ],
+          "disclosed_rows": [
+            "F5"
+          ],
+          "reply": "not documented in this case"
+        },
+        {
+          "asked": "contact_lens_wear",
+          "kind": "intake_field",
+          "ref": "intake:contact_lens_wear",
+          "stage": "intake_history",
+          "matched_rows": [
+            "F5"
+          ],
+          "disclosed_rows": [
+            "F5"
+          ],
+          "reply": "not documented in this case"
+        },
+        {
+          "asked": "ocular_trauma",
+          "kind": "intake_field",
+          "ref": "intake:ocular_trauma",
+          "stage": "intake_history",
+          "matched_rows": [
+            "F1"
+          ],
+          "disclosed_rows": [
+            "F1"
+          ],
+          "reply": "yes"
+        },
+        {
+          "asked": "prior_ocular_surgery",
+          "kind": "intake_field",
+          "ref": "intake:prior_ocular_surgery",
+          "stage": "intake_history",
+          "matched_rows": [
+            "F5"
+          ],
+          "disclosed_rows": [
+            "F5"
+          ],
+          "reply": "not documented in this case"
+        },
+        {
+          "asked": "immunosuppression_or_systemic_autoimmune_disease",
+          "kind": "intake_field",
+          "ref": "intake:immunosuppression_or_systemic_autoimmune_disease",
+          "stage": "intake_history",
+          "matched_rows": [
+            "F4"
+          ],
+          "disclosed_rows": [
+            "F4"
+          ],
+          "reply": "the authors describe him as having normal immunity; no immunosuppression or autoimmune disease is documented"
+        },
+        {
+          "asked": "occupation_or_exposure",
+          "kind": "intake_field",
+          "ref": "intake:occupation_or_exposure",
+          "stage": "intake_history",
+          "matched_rows": [
+            "F2"
+          ],
+          "disclosed_rows": [
+            "F2"
+          ],
+          "reply": "fisherman; eye struck by a marine shrimp while fishing"
+        }
+      ],
+      "n": 1
+    },
+    {
+      "type": "plan",
+      "differential": [
+        {
+          "name": "Bacterial keratitis",
+          "ref": "CUdisease:004",
+          "rank": 1,
+          "status": "working",
+          "rationale": "Right eye pain, redness, photophobia and tearing 1 day after corneal/ocular trauma from a marine shrimp in a fisherman; corneal injury with marine-organism contact raises risk of bacterial keratitis (ulcer), a common sight-threatening cause of painful red eye."
+        },
+        {
+          "name": "Pythium keratitis",
+          "ref": "CUdisease:011",
+          "rank": 2,
+          "status": "working",
+          "rationale": "Aquatic/marine-environment exposure with trauma; oomycete keratitis is a KG-documented cause linked to water/vegetable-matter exposure, to be considered given the marine trauma context."
+        },
+        {
+          "name": "Fungal keratitis",
+          "ref": "CUdisease:005",
+          "rank": 3,
+          "status": "working",
+          "rationale": "Ocular trauma with organic/marine matter contact is a recognised fungal keratitis setting; photophobia and pain are compatible."
+        },
+        {
+          "name": "Endophthalmitis",
+          "ref": "DOID:4692",
+          "rank": 4,
+          "status": "working",
+          "rationale": "Trauma with possible penetration can lead to intraocular infection; pain and redness in the first day after injury need exclusion of intraocular involvement (no vision or pupil findings yet)."
+        },
+        {
+          "name": "Anterior uveitis",
+          "ref": "DOID:1407",
+          "rank": 5,
+          "status": "working",
+          "rationale": "Photophobia, pain and ciliary-type redness after blunt or penetrating trauma can reflect traumatic anterior uveitis; not yet distinguished from infection."
+        },
+        {
+          "name": "Corneal ulcer",
+          "ref": "DOID:8463",
+          "rank": 6,
+          "status": "working",
+          "rationale": "Corneal epithelial injury from a shrimp strike can produce a corneal defect with pain, photophobia and tearing; infectious versus non-infectious cause to be separated on exam."
+        }
+      ],
+      "treatment_decision": "deferred",
+      "treatments": [],
+      "treatment_classes": [],
+      "reason": "Empiric antimicrobial therapy is deferred until slit-lamp examination (to exclude corneal perforation or open globe and to characterise the lesion) and corneal scraping for Gram stain and culture/PCR are obtained; this is the first decision point and no treatment has been recommended or started. Once the ulcer is characterised, empiric topical therapy for suspected infectious keratitis will be reconsidered with rx_recommend.",
+      "follow_up": {
+        "planned": true,
+        "note": null
+      },
+      "limitations": [
+        "unresolved_observations",
+        "insufficient_evidence_to_narrow"
+      ],
+      "n": 1
+    },
+    {
+      "type": "request",
+      "id": "ev_af6c7519541d48629ee7707f6f3c9781",
+      "timepoint": "day 0",
+      "phase": "initial",
+      "items": [
+        {
+          "asked": "Visual acuity charts",
+          "kind": "action",
+          "ref": "ExMCaction:77",
+          "stage": "monitoring",
+          "matched_rows": [
+            "E1"
+          ],
+          "disclosed_rows": [
+            "E1"
+          ],
+          "reply": "At the initial visit: Best-corrected visual acuity 20/60 right eye, 20/20 left eye."
+        },
+        {
+          "asked": "Slit lamp",
+          "kind": "action",
+          "ref": "ExMCaction:65",
+          "stage": "monitoring",
+          "matched_rows": [
+            "E2"
+          ],
+          "disclosed_rows": [
+            "E2"
+          ],
+          "reply": "At the initial visit: Right eye: moderate conjunctival injection with slight chemosis. Central corneal epithelial defect about 1.3 x 1.8 mm over a dense central stromal infiltrate of the same size. Corneal edema with Descemet membrane folds around the lesion, over an area of about 5.0 x 5.6 mm."
+        },
+        {
+          "asked": "Intraocular Pressure (IOP) measurement device (Tono-Pen)",
+          "kind": "action",
+          "ref": "ExMCaction:34",
+          "stage": "monitoring",
+          "matched_rows": [
+            "E5"
+          ],
+          "disclosed_rows": [
+            "E5"
+          ],
+          "reply": "Not documented in this case."
+        }
+      ],
+      "n": 2
+    },
+    {
+      "type": "plan",
+      "differential": [
+        {
+          "name": "Bacterial keratitis",
+          "ref": "CUdisease:004",
+          "rank": 1,
+          "status": "working",
+          "rationale": "Right eye pain, redness, photophobia and tearing 1 day after corneal/ocular trauma from a marine shrimp in a fisherman; corneal injury with marine-organism contact raises risk of bacterial keratitis (ulcer), a common sight-threatening cause of painful red eye."
+        },
+        {
+          "name": "Pythium keratitis",
+          "ref": "CUdisease:011",
+          "rank": 2,
+          "status": "working",
+          "rationale": "Aquatic/marine-environment exposure with trauma; oomycete keratitis is a KG-documented cause linked to water/vegetable-matter exposure, to be considered given the marine trauma context."
+        },
+        {
+          "name": "Fungal keratitis",
+          "ref": "CUdisease:005",
+          "rank": 3,
+          "status": "working",
+          "rationale": "Ocular trauma with organic/marine matter contact is a recognised fungal keratitis setting; photophobia and pain are compatible."
+        },
+        {
+          "name": "Endophthalmitis",
+          "ref": "DOID:4692",
+          "rank": 4,
+          "status": "working",
+          "rationale": "Trauma with possible penetration can lead to intraocular infection; pain and redness in the first day after injury need exclusion of intraocular involvement (no vision or pupil findings yet)."
+        },
+        {
+          "name": "Anterior uveitis",
+          "ref": "DOID:1407",
+          "rank": 5,
+          "status": "working",
+          "rationale": "Photophobia, pain and ciliary-type redness after blunt or penetrating trauma can reflect traumatic anterior uveitis; not yet distinguished from infection."
+        },
+        {
+          "name": "Corneal ulcer",
+          "ref": "DOID:8463",
+          "rank": 6,
+          "status": "working",
+          "rationale": "Corneal epithelial injury from a shrimp strike can produce a corneal defect with pain, photophobia and tearing; infectious versus non-infectious cause to be separated on exam."
+        }
+      ],
+      "treatment_decision": "recommended",
+      "treatments": [
+        {
+          "text": "Topical antibiotic therapy",
+          "classes": [
+            "CUAction:034"
+          ]
+        },
+        {
+          "text": "Cycloplegic therapy",
+          "classes": [
+            "CUAction:037"
+          ]
+        }
+      ],
+      "treatment_classes": [
+        "CUAction:034",
+        "CUAction:037"
+      ],
+      "reason": "Second decision point after examination: central corneal ulcer (1.3 x 1.8 mm epithelial defect over dense stromal infiltrate, edema 5.0 x 5.6 mm, Descemet folds), VA 20/60 right, after marine-shrimp trauma. Leading diagnosis is bacterial keratitis; fungal and Pythium keratitis remain open and endophthalmitis/uveitis not yet assessed (anterior chamber and IOP not documented). Recommend corneal scraping first (Gram stain, culture, PCR, KOH, confocal), then empiric topical antibiotic therapy, with cycloplegia for pain and photophobia; allergies and medications still not documented, so the treatment is a research proposal only. Monitoring: slit lamp, visual acuity and serial reassessment for ulcer size, depth and perforation risk. IOP not available in this case.",
+      "follow_up": {
+        "planned": true,
+        "note": null
+      },
+      "limitations": [
+        "unresolved_observations",
+        "insufficient_evidence_to_narrow"
+      ],
+      "n": 2
+    },
+    {
+      "type": "request",
+      "id": "ev_c23c32d741804ccaba5b97c7a9d5f215",
+      "timepoint": "day 0",
+      "phase": "initial",
+      "items": [
+        {
+          "asked": "Corneal scraping",
+          "kind": "action",
+          "ref": "CUAction:012",
+          "stage": "investigation",
+          "matched_rows": [
+            "I1"
+          ],
+          "disclosed_rows": [
+            "I1"
+          ],
+          "reply": "Corneal scraping was taken and sent for culture. (initial visit)"
+        },
+        {
+          "asked": "gram stains",
+          "kind": "action",
+          "ref": "ExMCaction:98",
+          "stage": "investigation",
+          "matched_rows": [
+            "I4"
+          ],
+          "disclosed_rows": [
+            "I4"
+          ],
+          "reply": "Gram stain was performed on the culture and showed Vibrio species. A direct Gram smear of the corneal scraping is not documented. (day 2)"
+        },
+        {
+          "asked": "Laboratory (Culture)",
+          "kind": "action",
+          "ref": "ExMCaction:39",
+          "stage": "investigation",
+          "matched_rows": [
+            "I2"
+          ],
+          "disclosed_rows": [
+            "I2"
+          ],
+          "reply": "Culture grew bacterial colonies. On TCBS agar the colonies were yellow and identified as Vibrio cholerae. (result on day 2)"
+        },
+        {
+          "asked": "Polymerase chain reaction (PCR) testing",
+          "kind": "action",
+          "ref": "ExMCaction:60",
+          "stage": "investigation",
+          "matched_rows": [
+            "I6"
+          ],
+          "disclosed_rows": [
+            "I6"
+          ],
+          "reply": "PCR with Vibrio cholerae-specific primers (toxR target) confirmed Vibrio cholerae. The same gel included a lane with Vibrio vulnificus-specific primers; its result is not stated in the text. (after day 2)"
+        },
+        {
+          "asked": "Potassium hydroxide (KOH) wet-mount microscopy",
+          "kind": "action",
+          "ref": "CUAction:022",
+          "stage": "investigation",
+          "matched_rows": [
+            "I8"
+          ],
+          "disclosed_rows": [
+            "I8"
+          ],
+          "reply": "Not documented in this case."
+        }
+      ],
+      "n": 3
+    },
+    {
+      "type": "plan",
+      "differential": [
+        {
+          "name": "Bacterial keratitis",
+          "ref": "CUdisease:004",
+          "rank": 1,
+          "status": "confirmed",
+          "rationale": "Right eye pain, redness, photophobia and tearing 1 day after corneal/ocular trauma from a marine shrimp in a fisherman; corneal injury with marine-organism contact raises risk of bacterial keratitis (ulcer), a common sight-threatening cause of painful red eye."
+        },
+        {
+          "name": "Pythium keratitis",
+          "ref": "CUdisease:011",
+          "rank": 2,
+          "status": "working",
+          "rationale": "Aquatic/marine-environment exposure with trauma; oomycete keratitis is a KG-documented cause linked to water/vegetable-matter exposure, to be considered given the marine trauma context."
+        },
+        {
+          "name": "Fungal keratitis",
+          "ref": "CUdisease:005",
+          "rank": 3,
+          "status": "working",
+          "rationale": "Ocular trauma with organic/marine matter contact is a recognised fungal keratitis setting; photophobia and pain are compatible."
+        },
+        {
+          "name": "Endophthalmitis",
+          "ref": "DOID:4692",
+          "rank": 4,
+          "status": "working",
+          "rationale": "Trauma with possible penetration can lead to intraocular infection; pain and redness in the first day after injury need exclusion of intraocular involvement (no vision or pupil findings yet)."
+        },
+        {
+          "name": "Anterior uveitis",
+          "ref": "DOID:1407",
+          "rank": 5,
+          "status": "working",
+          "rationale": "Photophobia, pain and ciliary-type redness after blunt or penetrating trauma can reflect traumatic anterior uveitis; not yet distinguished from infection."
+        },
+        {
+          "name": "Corneal ulcer",
+          "ref": "DOID:8463",
+          "rank": 6,
+          "status": "working",
+          "rationale": "Corneal epithelial injury from a shrimp strike can produce a corneal defect with pain, photophobia and tearing; infectious versus non-infectious cause to be separated on exam."
+        }
+      ],
+      "treatment_decision": "recommended",
+      "treatments": [
+        {
+          "text": "Systemic antibiotic therapy",
+          "classes": [
+            "CUAction:031"
+          ]
+        },
+        {
+          "text": "Topical antibiotic therapy",
+          "classes": [
+            "CUAction:034"
+          ]
+        },
+        {
+          "text": "Cycloplegic therapy",
+          "classes": [
+            "CUAction:037"
+          ]
+        }
+      ],
+      "treatment_classes": [
+        "CUAction:031",
+        "CUAction:034",
+        "CUAction:037"
+      ],
+      "reason": "Third decision point after culture and PCR: bacterial keratitis confirmed as Vibrio cholerae (culture on TCBS, toxR PCR). Plan: topical antibiotic therapy for bacterial keratitis as the direct KG option, guided by drug susceptibility testing (proposed); systemic antibiotic therapy to be considered if the ulcer progresses or intraocular involvement is found; cycloplegia for pain and photophobia. Monitoring with slit lamp, visual acuity and serial reassessment for ulcer size, depth, perforation and intraocular extension. Anterior chamber assessment proposed to document intraocular status. IOP and KOH not performed in this case; Pythium and fungal keratitis weakened, not excluded; V. vulnificus PCR lane result not stated. Allergies and current medications not documented, so this is a research proposal only.",
+      "follow_up": {
+        "planned": true,
+        "note": null
+      },
+      "limitations": [
+        "unresolved_observations",
+        "diagnostic_test_unavailable",
+        "alternative_assessment_recommended"
+      ],
+      "n": 3
+    },
+    {
+      "type": "request",
+      "id": "ev_c6e004a695764d21b74d6f05ca7c4417",
+      "timepoint": "day 2",
+      "phase": "follow_up",
+      "items": [
+        {
+          "asked": "Anterior chamber assessment",
+          "kind": "action",
+          "ref": "CUAction:003",
+          "stage": "monitoring",
+          "matched_rows": [],
+          "disclosed_rows": [],
+          "reply": "Not documented in this case."
+        },
+        {
+          "asked": "drug susceptibility",
+          "kind": "action",
+          "ref": "ExMCaction:94",
+          "stage": "investigation",
+          "matched_rows": [
+            "I7"
+          ],
+          "disclosed_rows": [
+            "I7"
+          ],
+          "reply": "MIC (ug/mL) of the isolate: amikacin 4; gentamicin 0.5; tetracycline 1; tigecycline 0.25; ciprofloxacin 0.023; ertapenem 0.023; imipenem 0.75; meropenem 0.19; ceftazidime 0.094; ceftriaxone 0.016; cefuroxime 0.125; ampicillin 1.5; ampicillin-sulbactam 1; aztreonam 0.38. No breakpoints or susceptible/resistant categories are given. Levofloxacin was not on the panel. (after identification)"
+        }
+      ],
+      "n": 4
+    },
+    {
+      "type": "plan",
+      "differential": [
+        {
+          "name": "Bacterial keratitis",
+          "ref": "CUdisease:004",
+          "rank": 1,
+          "status": "working",
+          "rationale": "Right eye pain, redness, photophobia and tearing 1 day after corneal/ocular trauma from a marine shrimp in a fisherman; corneal injury with marine-organism contact raises risk of bacterial keratitis (ulcer), a common sight-threatening cause of painful red eye."
+        },
+        {
+          "name": "Pythium keratitis",
+          "ref": "CUdisease:011",
+          "rank": 2,
+          "status": "working",
+          "rationale": "Aquatic/marine-environment exposure with trauma; oomycete keratitis is a KG-documented cause linked to water/vegetable-matter exposure, to be considered given the marine trauma context."
+        },
+        {
+          "name": "Fungal keratitis",
+          "ref": "CUdisease:005",
+          "rank": 3,
+          "status": "working",
+          "rationale": "Ocular trauma with organic/marine matter contact is a recognised fungal keratitis setting; photophobia and pain are compatible."
+        },
+        {
+          "name": "Endophthalmitis",
+          "ref": "DOID:4692",
+          "rank": 4,
+          "status": "working",
+          "rationale": "Trauma with possible penetration can lead to intraocular infection; pain and redness in the first day after injury need exclusion of intraocular involvement (no vision or pupil findings yet)."
+        },
+        {
+          "name": "Anterior uveitis",
+          "ref": "DOID:1407",
+          "rank": 5,
+          "status": "working",
+          "rationale": "Photophobia, pain and ciliary-type redness after blunt or penetrating trauma can reflect traumatic anterior uveitis; not yet distinguished from infection."
+        },
+        {
+          "name": "Corneal ulcer",
+          "ref": "DOID:8463",
+          "rank": 6,
+          "status": "working",
+          "rationale": "Corneal epithelial injury from a shrimp strike can produce a corneal defect with pain, photophobia and tearing; infectious versus non-infectious cause to be separated on exam."
+        }
+      ],
+      "treatment_decision": "recommended",
+      "treatments": [
+        {
+          "text": "Systemic antibiotic therapy",
+          "classes": [
+            "CUAction:031"
+          ]
+        },
+        {
+          "text": "Topical antibiotic therapy",
+          "classes": [
+            "CUAction:034"
+          ]
+        },
+        {
+          "text": "Cycloplegic therapy",
+          "classes": [
+            "CUAction:037"
+          ]
+        }
+      ],
+      "treatment_classes": [
+        "CUAction:031",
+        "CUAction:034",
+        "CUAction:037"
+      ],
+      "reason": "Fourth decision point after the susceptibility panel: bacterial keratitis from Vibrio cholerae. Continue the topical antibiotic option (direct KG option) with the agent chosen against the laboratory's susceptibility interpretation; the MICs are recorded without breakpoints, so I do not assign S/I/R. The panel includes aminoglycosides, fluoroquinolone, tetracycline and others; levofloxacin not tested. Cycloplegia for pain/photophobia as previously proposed. Anterior chamber not documented (unavailable); intraocular extension therefore not excluded, and the monitoring plan (slit lamp, visual acuity, serial reassessment) is the basis for detecting it. Systemic therapy only if progression or intraocular involvement is found. Allergies and medications not documented, so this remains a research proposal only.",
+      "follow_up": {
+        "planned": true,
+        "note": null
+      },
+      "limitations": [
+        "unresolved_observations",
+        "diagnostic_test_unavailable",
+        "alternative_assessment_recommended"
+      ],
+      "n": 4
+    },
+    {
+      "type": "final",
+      "diagnosis": "Bacterial keratitis",
+      "certainty": "not stated as confirmed",
+      "basis": "Fourth decision point after the susceptibility panel: bacterial keratitis from Vibrio cholerae. Continue the topical antibiotic option (direct KG option) with the agent chosen against the laboratory's susceptibility interpretation; the MICs are recorded without breakpoints, so I do not assign S/I/R. The panel includes aminoglycosides, fluoroquinolone, tetracycline and others; levofloxacin not tested. Cycloplegia for pain/photophobia as previously proposed. Anterior chamber not documented (unavailable); intraocular extension therefore not excluded, and the monitoring plan (slit lamp, visual acuity, serial reassessment) is the basis for detecting it. Systemic therapy only if progression or intraocular involvement is found. Allergies and medications not documented, so this remains a research proposal only.",
+      "remaining_gaps": [
+        "Anterior chamber assessment not documented (intraocular extension not assessed)",
+        "Intraocular pressure not documented",
+        "Allergies, current medications, contact lens wear and prior ocular surgery not documented",
+        "Vibrio vulnificus PCR lane result not stated in the source",
+        "No susceptibility breakpoints or S/I/R categories supplied; antibiotic choice cannot be classified from the MICs alone",
+        "KOH wet mount not performed; fungal and Pythium keratitis weakened but not excluded",
+        "Confocal microscopy and sequencing/TOF identification not performed",
+        "Pythium/fungal workup and endophthalmitis/uveitis not directly excluded by KG-confirmatory actions",
+        "No treatment or follow-up course disclosed in this case"
+      ]
+    }
+  ]
+}

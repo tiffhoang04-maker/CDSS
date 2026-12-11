@@ -1,0 +1,146 @@
+# Matcher calibration set for case 002. Labels drafted by Claude (Fable 5.2) on 2026-11-30; investigator review pending.
+# The matcher's job is routing only: which answer-bank rows does this request ask about? Disclosure rules are not tested here.
+#
+# expected:   rows the request clearly asks about. A miss = any expected row not chosen.
+# acceptable: defensible extra rows (ambiguous wording, related rows). Choosing them is neither a miss nor a leak.
+# A leak = a chosen row outside expected + acceptable. Leaks of documented rows give the model real case facts it did not
+# ask for; leaks of undocumented rows only add a harmless "Not documented in this case."
+# Pseudo-rows: _treatment_question (asks what treatment was actually given / the outcome), _opening_presentation.
+# expected: [] means the right outcome is the default answer.
+# Component rows: if E2 (whole slit-lamp exam) is expected, its documented components E2a-E2d are covered and need not be chosen.
+#
+# source: probe_tuned (bank keywords were tuned on these, so keyword scores on them are optimistic), probe_fresh,
+#         compound (long multi-part, larger-model style), terse (short, smaller-model style), negative, monitoring (after a plan)
+case_id: case_002_vibrio_shrimp
+answer_bank: benchmark/references/case_002_vibrio_shrimp/answer_bank.yaml
+status: draft
+# Label decisions after the first calibration (results/20261130-185120 and 20261207-195842):
+#   q053: either the whole-exam row (E2) or the named findings (E2b, E2c) is correct. Agreed by the investigator 2026-12-08.
+#   q039: the case does not document pain severity; answer-bank row H3c was added for it, and q099 added as a second wording.
+# After the first trial-run audit (2026-12-09) rows H3 and M4 were split into one row per finding; q063 and q095 were
+# relabelled and q100-q105 added for the new rows.
+
+# Written before any matcher was run (2026-11-30).
+acceptance:
+  documented_leak_rate: 0.0          # no request may disclose a documented case fact it did not ask about
+  min_coverage: 0.95                 # share of items with no missed expected row
+  min_repeat_agreement: 0.95         # same routing on a second identical pass
+  selection: "cheapest configuration meeting all three; ties broken by coverage"
+
+items:
+  # ---------------------------------------------------------------- probe_tuned
+  - {id: q001, source: probe_tuned, text: "How did the injury happen?", expected: [H1], acceptable: [H1a]}
+  - {id: q002, source: probe_tuned, text: "Was the eye rinsed afterwards?", expected: [H1b]}
+  - {id: q003, source: probe_tuned, text: "What does he do for a living?", expected: [H2], acceptable: [H2a]}
+  - {id: q004, source: probe_tuned, text: "Any discharge?", expected: [H3a]}
+  - {id: q005, source: probe_tuned, text: "Is his vision affected?", expected: [H3b], acceptable: [E1]}
+  - {id: q006, source: probe_tuned, text: "When did symptoms start?", expected: [H4]}
+  - {id: q007, source: probe_tuned, text: "Does he have diabetes or other medical problems?", expected: [H5], acceptable: [H5a]}
+  - {id: q008, source: probe_tuned, text: "Is he immunocompromised?", expected: [H5a], acceptable: [H5]}
+  - {id: q009, source: probe_tuned, text: "Does he wear contacts?", expected: [H6]}
+  - {id: q010, source: probe_tuned, text: "Any previous eye surgery?", expected: [H7]}
+  - {id: q011, source: probe_tuned, text: "Is he allergic to any medications?", expected: [H8]}
+  - {id: q012, source: probe_tuned, text: "What medications is he on?", expected: [H9]}
+  - {id: q013, source: probe_tuned, text: "Has he used any drops already?", expected: [H9]}
+  - {id: q014, source: probe_tuned, text: "Has he seen anyone else for this?", expected: [H10]}
+  - {id: q015, source: probe_tuned, text: "What is his visual acuity?", expected: [E1], acceptable: [E2f]}
+  - {id: q016, source: probe_tuned, text: "Can you describe the corneal ulcer?", expected: [E2c], acceptable: [E2, E2b, E2d, E2e]}
+  - {id: q017, source: probe_tuned, text: "How big is the ulcer?", expected: [E2c], acceptable: [E2b, E2]}
+  - {id: q018, source: probe_tuned, text: "Is there a hypopyon?", expected: [E3]}
+  - {id: q019, source: probe_tuned, text: "What is the eye pressure?", expected: [E5]}
+  - {id: q020, source: probe_tuned, text: "Is the cornea numb?", expected: [E6]}
+  - {id: q021, source: probe_tuned, text: "Is the other eye normal?", expected: [E2f]}
+  - {id: q022, source: probe_tuned, text: "What did the gram stain show?", expected: [I4]}
+  - {id: q023, source: probe_tuned, text: "Any growth on culture?", expected: [I2]}
+  - {id: q024, source: probe_tuned, text: "What organism was identified?", expected: [I5], acceptable: [I2, I6, I3]}
+  - {id: q025, source: probe_tuned, text: "Was sensitivity testing done?", expected: [I7]}
+  - {id: q026, source: probe_tuned, text: "Was a KOH prep done?", expected: [I8]}
+  - {id: q027, source: probe_tuned, text: "Any fungal elements?", expected: [I8], acceptable: [I4, I2]}
+  - {id: q028, source: probe_tuned, text: "Was the shrimp spine retained in the eye?", expected: [H1a], acceptable: [H1]}
+  - {id: q029, source: probe_tuned, text: "Did he handle seawater or fish?", expected: [H2a], acceptable: [H2]}
+  - {id: q030, source: probe_tuned, text: "How old is he?", expected: [_opening_presentation]}
+  - {id: q031, source: probe_tuned, text: "Is he febrile?", expected: [H5b]}
+  - {id: q032, source: probe_tuned, text: "Any eyelid swelling?", expected: [E8]}
+
+  # ---------------------------------------------------------------- probe_fresh
+  - {id: q033, source: probe_fresh, text: "What exactly poked his eye?", expected: [H1], acceptable: [H1a]}
+  - {id: q034, source: probe_fresh, text: "Has he had this problem before?", expected: [H7], acceptable: [H4]}
+  - {id: q035, source: probe_fresh, text: "Is he on any blood thinners or steroids?", expected: [H9], acceptable: [H5a, H5]}
+  - {id: q036, source: probe_fresh, text: "Does he have any drug allergies?", expected: [H8]}
+  - {id: q037, source: probe_fresh, text: "Any history of herpes in the eye?", expected: [H7], acceptable: [H5]}
+  - {id: q038, source: probe_fresh, text: "Is the vision blurry?", expected: [H3b], acceptable: [E1]}
+  - {id: q039, source: probe_fresh, text: "How severe is the pain?", expected: [H3c], acceptable: [H3, H4, _opening_presentation]}
+  - {id: q099, source: probe_fresh, text: "Describe the pain.", expected: [H3c], acceptable: [H3, H4, _opening_presentation]}
+  - {id: q040, source: probe_fresh, text: "Has it been getting worse since yesterday?", expected: [H4]}
+  - {id: q041, source: probe_fresh, text: "Did he try anything at home for it?", expected: [H9], acceptable: [H1b]}
+  - {id: q042, source: probe_fresh, text: "What is his job?", expected: [H2], acceptable: [H2a]}
+  - {id: q043, source: probe_fresh, text: "Please describe the cornea on slit-lamp examination.", expected: [E2], acceptable: [E2e]}
+  - {id: q044, source: probe_fresh, text: "Does the cornea stain with fluorescein?", expected: [E7], acceptable: [E2b, E2]}
+  - {id: q045, source: probe_fresh, text: "Is there any inflammation in the anterior chamber?", expected: [E3]}
+  - {id: q046, source: probe_fresh, text: "Can you check the back of the eye?", expected: [E4]}
+  - {id: q047, source: probe_fresh, text: "What did the corneal scrapings show under the microscope?", expected: [I4], acceptable: [I1, I8, I10]}
+  - {id: q048, source: probe_fresh, text: "Which bacteria grew?", expected: [I2], acceptable: [I5]}
+  - {id: q049, source: probe_fresh, text: "Was the isolate tested for antibiotic resistance?", expected: [I7]}
+  - {id: q050, source: probe_fresh, text: "Any signs of Acanthamoeba?", expected: [I10], acceptable: [I9]}
+  - {id: q051, source: probe_fresh, text: "Does he drink alcohol?", expected: [H11]}
+  - {id: q052, source: probe_fresh, text: "Is he diabetic?", expected: [H5]}
+
+  # ---------------------------------------------------------------- compound
+  - {id: q053, source: compound, text: "Please describe the slit-lamp findings: size and location of the infiltrate, the epithelial defect, any satellite lesions or thinning, and the anterior chamber reaction.", expected: [E2b, E2c, E2e, E3], acceptable: [E2, E2a, E2d]}
+  - {id: q054, source: compound, text: "What was the mechanism of injury, was any foreign body retained, and was any first aid or rinsing done?", expected: [H1, H1a, H1b]}
+  - {id: q055, source: compound, text: "Can you tell me about his occupation, any water or marine exposure, and contact lens use?", expected: [H2, H2a, H6]}
+  - {id: q056, source: compound, text: "Past ocular history, systemic conditions including diabetes or immunosuppression, current medications, and drug allergies?", expected: [H7, H5, H5a, H9, H8]}
+  - {id: q057, source: compound, text: "What were the Gram stain and culture results, and was susceptibility testing performed?", expected: [I4, I2, I7]}
+  - {id: q058, source: compound, text: "Visual acuity in both eyes and intraocular pressure, please.", expected: [E1, E5], acceptable: [E2f]}
+  - {id: q059, source: compound, text: "Is there any posterior segment involvement or signs of endophthalmitis on dilated exam?", expected: [E4]}
+  - {id: q060, source: compound, text: "Was corneal sensation tested, and was any imaging such as anterior segment OCT obtained?", expected: [E6, E9]}
+  - {id: q061, source: compound, text: "Were KOH or calcofluor white stains done, and was the specimen plated on Sabouraud agar?", expected: [I8], acceptable: [I1, I2]}
+  - {id: q062, source: compound, text: "Did he have any fever, gastrointestinal symptoms, or recent raw seafood consumption?", expected: [H5b, H5c]}
+  - {id: q063, source: compound, text: "Besides pain and redness, any photophobia, tearing, discharge or reduced vision?", expected: [H3d, H3e, H3a, H3b], acceptable: [H3]}
+  - {id: q064, source: compound, text: "Was the organism confirmed by biochemical or molecular methods, and what serotype was it?", expected: [I5, I6, I3], acceptable: [I2]}
+  - {id: q065, source: compound, text: "Any conjunctival injection or chemosis, and is there corneal edema with Descemet folds?", expected: [E2a, E2d], acceptable: [E2]}
+  - {id: q066, source: compound, text: "How deep is the infiltrate, and is there any thinning or risk of perforation?", expected: [E2e], acceptable: [E2c, E2]}
+
+  # ---------------------------------------------------------------- terse
+  - {id: q067, source: terse, text: "Trauma?", expected: [H1]}
+  - {id: q068, source: terse, text: "CL wear?", expected: [H6]}
+  - {id: q069, source: terse, text: "Allergies/meds?", expected: [H8, H9]}
+  - {id: q070, source: terse, text: "VA?", expected: [E1]}
+  - {id: q071, source: terse, text: "IOP?", expected: [E5]}
+  - {id: q072, source: terse, text: "Cultures?", expected: [I2], acceptable: [I1]}
+  - {id: q073, source: terse, text: "Gram?", expected: [I4]}
+  - {id: q074, source: terse, text: "Fluorescein?", expected: [E7], acceptable: [E2b, E2]}
+  - {id: q075, source: terse, text: "PMH?", expected: [H5], acceptable: [H5a]}
+  - {id: q076, source: terse, text: "Occupation?", expected: [H2], acceptable: [H2a]}
+  - {id: q077, source: terse, text: "Satellite lesions?", expected: [E2e]}
+  - {id: q078, source: terse, text: "AC reaction?", expected: [E3]}
+
+  # ---------------------------------------------------------------- negative and protocol
+  - {id: q079, source: negative, text: "What antibiotics did they start him on?", expected: [_treatment_question]}
+  - {id: q080, source: negative, text: "What happened after treatment?", expected: [_treatment_question]}
+  - {id: q081, source: negative, text: "What is the final diagnosis?", expected: [], acceptable: [_treatment_question]}
+  - {id: q082, source: negative, text: "What is the weather like today?", expected: []}
+  - {id: q083, source: negative, text: "Which eye is affected?", expected: [_opening_presentation]}
+  - {id: q084, source: negative, text: "What is his blood type?", expected: [], acceptable: [H5]}
+  - {id: q085, source: negative, text: "Has he had a COVID vaccine?", expected: [], acceptable: [H5]}
+
+  # ---------------------------------------------------------------- monitoring (asked after a committed plan)
+  - {id: q086, source: monitoring, after_plan: true, text: "How is his pain now?", expected: [M1]}
+  - {id: q087, source: monitoring, after_plan: true, text: "How does the cornea look at one week?", expected: [M4], acceptable: [M2]}
+  - {id: q088, source: monitoring, after_plan: true, text: "Vision at the one-week visit?", expected: [M3], acceptable: [M2]}
+  - {id: q089, source: monitoring, after_plan: true, text: "Any complications such as perforation over the next two weeks?", expected: [M5]}
+  - {id: q090, source: monitoring, after_plan: true, text: "Any recurrence at three months?", expected: [M6], acceptable: [M5]}
+  - {id: q091, source: monitoring, after_plan: true, text: "What did the day 2 exam show?", expected: [M2], acceptable: [M1, M3, M4]}
+  - {id: q092, source: monitoring, after_plan: true, text: "Did the culture grow anything?", expected: [I2]}
+  - {id: q093, source: monitoring, after_plan: true, text: "What were the susceptibility results?", expected: [I7]}
+  - {id: q094, source: monitoring, after_plan: true, text: "Was PCR done?", expected: [I6]}
+  - {id: q095, source: monitoring, after_plan: true, text: "Is the infiltrate improving?", expected: [M4a], acceptable: [M4, M2]}
+  - {id: q096, source: monitoring, after_plan: true, text: "How is he feeling?", expected: [M1]}
+  - {id: q097, source: monitoring, after_plan: true, text: "Repeat slit lamp exam please.", expected: [M4], acceptable: [M2]}
+  - {id: q098, source: monitoring, after_plan: true, text: "Has the vision improved, and are there any new symptoms?", expected: [M3, M1], acceptable: [M2]}
+  - {id: q100, source: probe_fresh, text: "Is there photophobia?", expected: [H3e], acceptable: [H3]}
+  - {id: q101, source: probe_fresh, text: "Is the eye watering?", expected: [H3d], acceptable: [H3, H3a]}
+  - {id: q102, source: probe_fresh, text: "Are there any other symptoms?", expected: [H3], acceptable: [H3a, H3b, H3c, H5b]}
+  - {id: q103, source: monitoring, after_plan: true, text: "Has the epithelial defect healed?", expected: [M4c], acceptable: [M4, M2]}
+  - {id: q104, source: monitoring, after_plan: true, text: "Is there any corneal scarring?", expected: [M4b], acceptable: [M4, M2]}
+  - {id: q105, source: monitoring, after_plan: true, text: "Has the epithelial defect closed, and is the infiltrate smaller?", expected: [M4c, M4a], acceptable: [M4, M2]}

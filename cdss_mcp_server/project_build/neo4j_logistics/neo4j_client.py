@@ -20,10 +20,10 @@ class Neo4jClientError(RuntimeError):
 
 class Neo4jClient: 
     def __init__(self) -> None:
-        self.uri = os.getenv("NEO4J_URI", "bolt://localhost:7687")
+        self.uri = os.getenv("NEO4J_URI", "neo4j://127.0.0.1:7687") 
         self.username = os.getenv("NEO4J_USERNAME", "neo4j")
         self.password = os.getenv("NEO4J_PASSWORD")
-        self.database = os.getenv("NEO4J_DATABASE", "integrated")
+        self.database = os.getenv("NEO4J_DATABASE", "integrated2")
 
         if not self.password:
             raise Neo4jClientError(

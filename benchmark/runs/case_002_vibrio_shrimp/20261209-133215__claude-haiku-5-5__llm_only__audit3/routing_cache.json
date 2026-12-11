@@ -1,0 +1,160 @@
+{
+ "entries": {
+  "171605968fae0a2be2b15e3b": {
+   "ids": [
+    "M4"
+   ],
+   "text": "anterior chamber cells and flare in the right eye at day 1"
+  },
+  "18079345014de2cef80a00ca": {
+   "ids": [
+    "M4"
+   ],
+   "text": "anterior chamber cells and flare in the right eye at day 3"
+  },
+  "1896e48ffb86c3d1b383ed22": {
+   "ids": [
+    "H5b",
+    "H6",
+    "H1",
+    "H7",
+    "H9"
+   ],
+   "text": "any nausea or vomiting, contact lens use, eye trauma, or recent eye surgery or eye drops"
+  },
+  "1ab93f04365911c174b86db7": {
+   "ids": [
+    "E5"
+   ],
+   "text": "intraocular pressure in both eyes by goldmann applanation tonometry or equivalent"
+  },
+  "42e16ce3b92bbefdc37fe87b": {
+   "ids": [
+    "H7",
+    "H5"
+   ],
+   "text": "any past history of eye inflammation, glaucoma, or systemic conditions such as inflammatory bowel disease, ankylosing spondylitis, or diabetes"
+  },
+  "530b60451f7bf8b712174080": {
+   "ids": [
+    "M4"
+   ],
+   "text": "intraocular pressure in both eyes at day 1"
+  },
+  "5ae31ed18e2142f254ff1d81": {
+   "ids": [
+    "E1",
+    "E8"
+   ],
+   "text": "visual acuity in each eye, and pupil size and reactivity in the right eye"
+  },
+  "83be0938146706fdbd1c8724": {
+   "ids": [
+    "M4a",
+    "M4c",
+    "M5"
+   ],
+   "text": "slit-lamp examination of the right eye at day 1: size and depth of the corneal infiltrate and epithelial defect, whether the ulcer margins are enlarging, any descemetocele or perforation, and the presence or absence of hypopyon"
+  },
+  "84c4374aa63149a780da50f8": {
+   "ids": [
+    "H3c",
+    "H3e",
+    "M1"
+   ],
+   "text": "pain score and photophobia at day 1, and whether the patient has been able to use the drops as prescribed"
+  },
+  "86a29df0885db51e61276cd7": {
+   "ids": [
+    "H3a",
+    "H3e",
+    "H5b"
+   ],
+   "text": "any discharge, itching, photophobia, or systemic symptoms such as joint pain, rash, or recent infection"
+  },
+  "89589f40ba9e1a7facc29716": {
+   "ids": [
+    "E2",
+    "E2b",
+    "E3",
+    "E2a",
+    "E8"
+   ],
+   "text": "slit-lamp examination of the right eye: corneal clarity and staining, anterior chamber cells and flare, conjunctival injection pattern, and the appearance of the iris"
+  },
+  "9dc1d3dc9dcc4de048b03a58": {
+   "ids": [
+    "M4"
+   ],
+   "text": "intraocular pressure in both eyes at day 3"
+  },
+  "b743e18cd14300ed1ef35918": {
+   "ids": [
+    "M3"
+   ],
+   "text": "visual acuity in the right eye at day 1, and whether it has changed from 20/60 at presentation"
+  },
+  "bc3ecf294cbec0a394d2555e": {
+   "ids": [
+    "M3"
+   ],
+   "text": "visual acuity in the right eye at day 3, compared with 20/60 at presentation"
+  },
+  "d178e9a850b5f93488e6587a": {
+   "ids": [
+    "I1",
+    "I4",
+    "I2",
+    "I8",
+    "I10"
+   ],
+   "text": "corneal scraping results at day 1: gram stain, bacterial culture, fungal smear and culture, and acanthamoeba testing"
+  },
+  "d8738ed48310c363a4419160": {
+   "ids": [
+    "M1"
+   ],
+   "text": "any fever, chills, skin lesions, lymphadenopathy, or pain out of proportion to the eye findings at day 1"
+  },
+  "e9d3c27e00fed8e0020a13f0": {
+   "ids": [
+    "M4a",
+    "M4c",
+    "M5"
+   ],
+   "text": "slit-lamp examination of the right eye at day 3: infiltrate size and depth, epithelial defect, ulcer margins, any descemetocele or perforation, and presence or absence of hypopyon"
+  },
+  "ebdc961f74c0705190b68dde": {
+   "ids": [
+    "H3c",
+    "H3e",
+    "M1"
+   ],
+   "text": "pain score, photophobia, and adherence to the hourly topical regimen at day 3"
+  },
+  "f1625efba3e0e02c2ebc81b5": {
+   "ids": [
+    "M1",
+    "M5"
+   ],
+   "text": "any fever, skin lesions, gastrointestinal symptoms or lymphadenopathy at day 3"
+  },
+  "face59e809b9b753ea15100d": {
+   "ids": [
+    "H3b"
+   ],
+   "text": "has vision in the right eye changed, and are there halos around lights, blurred vision, or a headache"
+  }
+ },
+ "meta": {
+  "answer_bank_sha256": "95b37b423b6ddff79cbf4b7b52bcd398f3c674025910257972ca272ed56c1d0a",
+  "matcher": {
+   "cli_version": "2.1.322 (Claude Code)",
+   "effort": "low",
+   "kind": "claude_cli",
+   "model": "claude-sonnet-5-5",
+   "prompt_sha256": "e6f903fd9a74c97ebcf329a4cf26157468e940f9f0715b0cb2f4cb6508f504d9",
+   "retries": 1
+  }
+ }
+}

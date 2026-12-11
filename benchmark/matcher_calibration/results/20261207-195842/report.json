@@ -1,0 +1,92 @@
+{
+  "labels": "benchmark/matcher_calibration/case_002_vibrio_shrimp.yaml",
+  "labels_status": "draft",
+  "answer_bank_sha256": "1d920798f808115fadf00bbf2a47c3eaa84bdbda2d74401c96b18b316f8fce2b",
+  "acceptance": {
+    "documented_leak_rate": 0.0,
+    "min_coverage": 0.95,
+    "min_repeat_agreement": 0.95,
+    "selection": "cheapest configuration meeting all three; ties broken by coverage"
+  },
+  "table": [
+    {
+      "config": "keyword",
+      "n": 98,
+      "coverage": 0.837,
+      "exact": 0.837,
+      "documented_leak_rate": 0.0,
+      "any_leak_rate": 0.0,
+      "coverage_excluding_probe_tuned": 0.758,
+      "repeat_agreement": null,
+      "cost_usd": 0,
+      "errors": 0,
+      "mean_thinking_tokens": 0,
+      "wall_s": 0.0,
+      "resolved_models": [],
+      "meets_acceptance": false
+    },
+    {
+      "config": "claude-sonnet-5-5@low",
+      "n": 98,
+      "coverage": 0.99,
+      "exact": 0.99,
+      "documented_leak_rate": 0.0,
+      "any_leak_rate": 0.0,
+      "coverage_excluding_probe_tuned": 0.985,
+      "repeat_agreement": 0.969,
+      "cost_usd": 0.57,
+      "errors": 0,
+      "mean_thinking_tokens": 0.0,
+      "wall_s": 64.0,
+      "resolved_models": [
+        "claude-sonnet-5-5"
+      ],
+      "meets_acceptance": true
+    }
+  ],
+  "repeats": {
+    "claude-sonnet-5-5@low": {
+      "agreement": 0.969,
+      "repeat_summary": {
+        "n": 98,
+        "coverage": 0.99,
+        "exact": 0.99,
+        "documented_leak_rate": 0.0,
+        "any_leak_rate": 0.0,
+        "by_source": {
+          "compound": {
+            "n": 14,
+            "coverage": 0.929,
+            "documented_leaks": 0
+          },
+          "monitoring": {
+            "n": 13,
+            "coverage": 1.0,
+            "documented_leaks": 0
+          },
+          "negative": {
+            "n": 7,
+            "coverage": 1.0,
+            "documented_leaks": 0
+          },
+          "probe_fresh": {
+            "n": 20,
+            "coverage": 1.0,
+            "documented_leaks": 0
+          },
+          "probe_tuned": {
+            "n": 32,
+            "coverage": 1.0,
+            "documented_leaks": 0
+          },
+          "terse": {
+            "n": 12,
+            "coverage": 1.0,
+            "documented_leaks": 0
+          }
+        }
+      },
+      "cost_usd": 0.5696
+    }
+  }
+}
